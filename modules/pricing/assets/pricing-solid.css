@@ -1,0 +1,62 @@
+/* Pricing table, Solid design (spec §3.7): flat filled panels. Cards in a pale tint of the accent, with
+   no border (a small lift in the light scheme), solid buttons, and the highlighted plan filled with the accent. Loaded after
+   pricing.css, only where the design is chosen. It changes design tokens and our own fallbacks, never
+   a property a Style control writes, so the Style tab still wins. */
+.clad-design-solid .clad-pricing {
+	--clad-shadow: var(--clad-solid-lift);
+	--clad-shadow-up: var(--clad-solid-lift);
+	--clad-radius: 1rem;
+	--clad-pill: 0.75rem;
+	--clad-panel: color-mix(in srgb, var(--clad-accent) 7%, var(--clad-surface));
+	--clad-deep: color-mix(in srgb, var(--clad-accent) 85%, #000);
+}
+
+.clad-design-solid .clad-pricing__billing {
+	border-radius: 1rem;
+	background: var(--clad-panel);
+	box-shadow: none;
+}
+
+.clad-design-solid .clad-pricing__plan {
+	border-color: var(--clad-pricing-border, transparent);
+	background: var(--clad-pricing-bg, var(--clad-panel));
+}
+
+.clad-design-solid .clad-pricing__plan:hover {
+	border-color: var(--clad-pricing-hover-border, var(--clad-pricing-border, transparent));
+}
+
+.clad-design-solid .clad-pricing__plan:not(.is-highlighted) .clad-pricing__button {
+	background: var(--clad-pricing-button-bg, var(--clad-accent));
+	color: var(--clad-pricing-button-color, var(--clad-on-accent));
+}
+
+.clad-design-solid .clad-pricing__plan:not(.is-highlighted) .clad-pricing__button:hover {
+	background: var(--clad-pricing-button-hover-bg, var(--clad-deep));
+	color: var(--clad-pricing-button-hover-color, var(--clad-pricing-button-color, var(--clad-on-accent)));
+}
+
+/* The highlighted plan is the accent itself: its text, lines and ticks turn light. */
+.clad-design-solid .clad-pricing__plan.is-highlighted {
+	--clad-ink: var(--clad-on-accent);
+	/* Softer text is the same white: any tint of it falls under 4.5:1 on the accent (2026-11-29). */
+	--clad-ink-soft: var(--clad-on-accent);
+	--clad-line: rgb(255 255 255 / 25%);
+	--clad-tint: rgb(255 255 255 / 18%);
+	--clad-accent-ink: var(--clad-on-accent);
+	background: var(--clad-pricing-highlight-bg, var(--clad-accent));
+}
+
+.clad-design-solid .clad-pricing__badge {
+	background: var(--clad-deep);
+}
+
+.clad-design-solid .is-highlighted .clad-pricing__button {
+	background: var(--clad-pricing-button-bg, var(--clad-on-accent));
+	color: var(--clad-pricing-button-color, var(--clad-deep));
+}
+
+.clad-design-solid .is-highlighted .clad-pricing__button:hover {
+	background: var(--clad-pricing-button-hover-bg, color-mix(in srgb, var(--clad-on-accent) 88%, var(--clad-accent)));
+	color: var(--clad-pricing-button-hover-color, var(--clad-pricing-button-color, var(--clad-deep)));
+}

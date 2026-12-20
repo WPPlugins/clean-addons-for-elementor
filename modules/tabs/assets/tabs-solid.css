@@ -1,0 +1,27 @@
+/* Tabs, Solid design (spec §3.7): flat filled shapes. Tabs in a pale tint of the accent, the chosen
+   one filled with the accent; the content a tinted panel with larger corners, no border and a small
+   lift in the light scheme. Loaded after tabs.css, only where the design is chosen. It changes tokens only, on
+   .clad-tabs itself, so the Style tab still wins. */
+.clad-design-solid .clad-tabs {
+	--clad-tabs-d-fill: color-mix(in srgb, var(--clad-accent) 7%, var(--clad-surface));
+	--clad-tabs-d-track: transparent;
+	--clad-tabs-d-track-pad: 0;
+	--clad-tabs-d-gap: 0.5rem;
+	--clad-tabs-d-space: 0.5rem;
+	--clad-tabs-d-tab-bg: var(--clad-tabs-d-fill);
+	--clad-tabs-d-tab-ink: var(--clad-ink);
+	--clad-tabs-d-tab-radius: 0.75rem;
+	--clad-tabs-d-hover-bg: var(--clad-tint);
+	--clad-tabs-d-active-bg: var(--clad-accent);
+	--clad-tabs-d-active-ink: var(--clad-on-accent);
+	--clad-tabs-d-active-shadow: none;
+	--clad-tabs-d-panel-bg: var(--clad-tabs-d-fill);
+	--clad-tabs-d-line: transparent;
+	--clad-tabs-d-radius: 1rem;
+	--clad-tabs-d-shadow: var(--clad-solid-lift);
+	--clad-tabs-d-sep: var(--clad-surface);
+}
+
+.clad-scheme-dark.clad-design-solid .clad-tabs {
+	--clad-tabs-d-fill: color-mix(in srgb, var(--clad-accent) 14%, var(--clad-surface));
+}

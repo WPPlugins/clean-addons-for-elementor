@@ -1,0 +1,30 @@
+/* Table, Outline design (spec §3.7): drawn with lines. A framed card with the soft shadow and small
+   corners, a grid of lines between rows and columns, no band behind the header but a line in the
+   accent under it, outlined buttons in cells, and controls with small corners. Loaded after
+   table.css, only where the design is chosen. It changes design tokens and our own fallbacks, never
+   a property a Style control writes, so the Style tab still wins. */
+.clad-design-outline .clad-table {
+	--clad-radius: 0.5rem;
+	--clad-radius-sm: 0.375rem;
+	--clad-pill: 0.375rem;
+}
+
+.clad-design-outline .clad-table {
+	--clad-table-head: var(--clad-table-bg, var(--clad-surface));
+	--clad-table-cols: var(--clad-table-line-width, 1px);
+}
+
+/* Twice a row's line, in the accent unless the lines have a colour of their own. */
+.clad-design-outline .clad-table .clad-table__table > thead > tr > th {
+	border-block-end-width: calc(2 * var(--clad-table-line, var(--clad-table-rows)));
+	border-block-end-color: var(--clad-table-line-color, var(--clad-accent));
+}
+
+.clad-design-outline .clad-table .clad-table__button {
+	border-color: var(--clad-table-button-bg, var(--clad-accent));
+	background: var(--clad-table-button-bg, none);
+}
+
+.clad-design-outline .clad-table .clad-table__button:hover {
+	background: var(--clad-table-button-bg, var(--clad-tint));
+}

@@ -1,0 +1,19 @@
+/* Heading, Solid design (spec §3.7): filled with the accent. Highlighted words on an accent band,
+   the text above and the icon on solid accent, a thick separator and a stronger word behind.
+   Loaded after heading.css, only where the design is chosen. It changes tokens only, on
+   .clad-heading itself, so the Style tab still wins. */
+.clad-design-solid .clad-heading {
+	--clad-heading-d-hl-bg: var(--clad-accent);
+	--clad-heading-d-hl-ink: var(--clad-on-accent);
+	--clad-heading-d-hl-pad: 0.2em;
+	--clad-heading-d-above: var(--clad-accent);
+	--clad-heading-d-above-ink: var(--clad-on-accent);
+	--clad-heading-d-icon: var(--clad-accent);
+	--clad-heading-d-icon-ink: var(--clad-on-accent);
+	--clad-heading-d-sep-thick: 5px;
+	--clad-heading-d-back: color-mix(in srgb, var(--clad-accent) 14%, transparent);
+}
+
+.clad-scheme-dark.clad-design-solid .clad-heading {
+	--clad-heading-d-back: color-mix(in srgb, var(--clad-accent) 30%, transparent);
+}

@@ -1,0 +1,20 @@
+/* Accordion and FAQ, Solid design (spec §3.7): flat filled panels. Items in a pale tint of the
+   accent with no border (a small lift in the light scheme), a deeper tint when open, larger corners, the icon filled with the
+   accent and a deeper shade of it on hover. Loaded after accordion.css, only where the design is
+   chosen. It changes tokens only, on .clad-acc itself, so the Style tab still wins. */
+.clad-design-solid .clad-acc {
+	--clad-acc-d-bg: color-mix(in srgb, var(--clad-accent) 7%, var(--clad-surface));
+	--clad-acc-d-open-bg: var(--clad-tint);
+	--clad-acc-d-line: transparent;
+	--clad-acc-d-shadow: var(--clad-solid-lift);
+	--clad-acc-d-radius: 1rem;
+	--clad-acc-d-gap: 0.5rem;
+	--clad-acc-d-hover: var(--clad-tint);
+	--clad-acc-d-icon-bg: var(--clad-accent);
+	--clad-acc-d-icon-ink: var(--clad-on-accent);
+	--clad-acc-d-icon-hover: color-mix(in srgb, var(--clad-acc-icon-bg, var(--clad-acc-d-icon-bg)) 82%, #000);
+}
+
+.clad-scheme-dark.clad-design-solid .clad-acc {
+	--clad-acc-d-bg: color-mix(in srgb, var(--clad-accent) 14%, var(--clad-surface));
+}

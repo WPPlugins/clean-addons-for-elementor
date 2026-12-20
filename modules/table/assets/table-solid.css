@@ -1,0 +1,72 @@
+/* Table, Solid design (spec §3.7): flat filled shapes. The table on a pale tint of the accent with no
+   border (a small lift in the light scheme), the header and footer filled with the accent, rows told apart by a deeper tint
+   instead of lines, solid buttons in cells, and filled controls. Loaded after table.css, only where
+   the design is chosen. It changes design tokens and our own fallbacks, never a property a Style
+   control writes, so the Style tab still wins. */
+.clad-design-solid .clad-table {
+	--clad-shadow: var(--clad-solid-lift);
+	--clad-radius: 1rem;
+	--clad-panel: color-mix(in srgb, var(--clad-accent) 7%, var(--clad-surface));
+	--clad-deep: color-mix(in srgb, var(--clad-accent) 85%, #000);
+	--clad-line: color-mix(in srgb, var(--clad-accent) 16%, var(--clad-surface));
+}
+
+.clad-design-solid .clad-table {
+	--clad-table-head: var(--clad-accent);
+	--clad-table-head-ink: var(--clad-on-accent);
+	--clad-table-stripe: color-mix(in srgb, var(--clad-accent) 13%, var(--clad-surface));
+	--clad-table-wash: var(--clad-tint-strong);
+	--clad-table-rows: 0px;
+}
+
+.clad-scheme-dark.clad-design-solid .clad-table {
+	--clad-table-stripe: color-mix(in srgb, var(--clad-accent) 15%, var(--clad-surface));
+	--clad-table-wash: color-mix(in srgb, var(--clad-accent) 24%, var(--clad-surface));
+}
+
+.clad-design-solid .clad-table__frame {
+	border-color: var(--clad-table-border, transparent);
+	background: var(--clad-table-bg, var(--clad-panel));
+}
+
+/* In the header and footer, what would be in the accent turns light. */
+.clad-design-solid .clad-table__table > thead > tr > *,
+.clad-design-solid .clad-table__table > tfoot > tr > * {
+	--clad-accent-ink: var(--clad-on-accent);
+	--clad-line: rgb(255 255 255 / 25%);
+}
+
+.clad-design-solid .clad-table__table > thead :focus-visible,
+.clad-design-solid .clad-table__table > tfoot :focus-visible {
+	outline-color: var(--clad-on-accent);
+}
+
+.clad-design-solid .clad-table .clad-table__button {
+	background: var(--clad-table-button-bg, var(--clad-accent));
+	color: var(--clad-table-button-color, var(--clad-on-accent));
+}
+
+.clad-design-solid .clad-table .clad-table__button:hover {
+	background: var(--clad-table-button-bg, var(--clad-deep));
+}
+
+.clad-design-solid .clad-table .clad-table__table > :is(thead, tfoot) .clad-table__button {
+	background: var(--clad-table-button-bg, var(--clad-on-accent));
+	color: var(--clad-table-button-color, var(--clad-deep));
+}
+
+.clad-design-solid .clad-table .clad-table__search:not(#clad-never),
+.clad-design-solid .clad-table .clad-table__size,
+.clad-design-solid .clad-table .clad-table__page.clad-table__page:not([aria-current="page"]) {
+	border-color: var(--clad-table-tools-border, transparent);
+	background: var(--clad-table-tools-bg, var(--clad-panel));
+}
+
+.clad-design-solid .clad-table .clad-table__page.clad-table__page:not(:disabled, [aria-current="page"]):hover {
+	background: var(--clad-tint-strong);
+}
+
+.clad-design-solid .clad-table .clad-table__search:focus:not(#clad-never),
+.clad-design-solid .clad-table .clad-table__size:focus {
+	border-color: var(--clad-accent);
+}

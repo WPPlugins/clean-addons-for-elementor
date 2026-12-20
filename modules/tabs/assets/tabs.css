@@ -1,0 +1,376 @@
+/* Tabs (docs/widgets/tabs.md), in the design language (spec §3.7). This is Soft, the default: the
+   tabs in a pale track, the chosen one a raised white pill, the content a white card with a thin
+   border and a soft shadow. Fonts come from the theme. tabs-outline.css and tabs-solid.css change
+   only the --clad-tabs-d-* tokens below, so a Style control's own property always wins.
+
+   Each panel is a <details>: the browser opens it from its tab's link, or from its own title where
+   the widget is an accordion. --clad-tabs-list and --clad-tabs-toggle, written per device by the
+   "Show as" setting, show the tabs or the titles. */
+.clad-tabs {
+	--clad-tabs-d-track: color-mix(in srgb, var(--clad-ink) 5%, var(--clad-surface));
+	--clad-tabs-d-track-pad: 0.25rem;
+	--clad-tabs-d-track-radius: var(--clad-radius-sm);
+	--clad-tabs-d-gap: 0.25rem;
+	--clad-tabs-d-space: 0.75rem;
+	--clad-tabs-d-tab-bg: transparent;
+	--clad-tabs-d-tab-ink: var(--clad-ink-soft);
+	--clad-tabs-d-tab-line: transparent;
+	--clad-tabs-d-tab-radius: 0.5rem;
+	--clad-tabs-d-hover-bg: transparent;
+	--clad-tabs-d-active-bg: var(--clad-surface);
+	--clad-tabs-d-active-ink: var(--clad-accent-ink);
+	--clad-tabs-d-active-line: transparent;
+	--clad-tabs-d-active-shadow: 0 1px 2px rgb(16 24 40 / 8%), 0 1px 4px rgb(16 24 40 / 6%);
+	--clad-tabs-d-panel-bg: var(--clad-surface);
+	--clad-tabs-d-line: var(--clad-line);
+	--clad-tabs-d-radius: var(--clad-radius-sm);
+	--clad-tabs-d-shadow: var(--clad-shadow);
+	--clad-tabs-d-toggle-hover: var(--clad-tint);
+	--clad-tabs-d-sep: var(--clad-tabs-line, var(--clad-tabs-d-line));
+	--clad-tabs-d-join: 0;
+	--clad-tabs-d-facing: var(--clad-tabs-d-active-line);
+	--clad-tabs-d-facing-radius: var(--clad-tabs-d-tab-radius);
+	--clad-tabs-panel-ground: var(--clad-tabs-panel-bg, var(--clad-tabs-d-panel-bg));
+	display: flex;
+	flex-direction: column;
+	gap: var(--clad-tabs-space, var(--clad-tabs-d-space));
+	color: var(--clad-ink);
+	interpolate-size: allow-keywords;
+}
+
+.clad-scheme-dark .clad-tabs {
+	--clad-tabs-d-active-bg: color-mix(in srgb, var(--clad-ink) 12%, var(--clad-surface));
+}
+
+.clad-tabs--start {
+	flex-direction: row;
+}
+
+.clad-tabs--end {
+	flex-direction: row-reverse;
+}
+
+/* The tab list: a row above the content, wrapping when it doesn't fit, or a column beside it. */
+.clad-tabs__list {
+	display: var(--clad-tabs-list, flex);
+	flex-wrap: wrap;
+	align-self: flex-start;
+	gap: var(--clad-tabs-gap, var(--clad-tabs-d-gap));
+	box-sizing: border-box;
+	max-inline-size: 100%;
+	padding: var(--clad-tabs-d-track-pad);
+	border-radius: var(--clad-tabs-d-track-radius);
+	background: var(--clad-tabs-d-track);
+}
+
+.clad-tabs--align-center > .clad-tabs__list {
+	align-self: center;
+}
+
+.clad-tabs--align-end > .clad-tabs__list {
+	align-self: flex-end;
+}
+
+.clad-tabs--align-stretch > .clad-tabs__list {
+	align-self: stretch;
+}
+
+.clad-tabs--start > .clad-tabs__list,
+.clad-tabs--end > .clad-tabs__list {
+	flex: none;
+	flex-direction: column;
+	flex-wrap: nowrap;
+	max-inline-size: 40%;
+}
+
+.clad-tabs .clad-tabs__tab {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5em;
+	box-sizing: border-box;
+	min-block-size: 2.75rem;
+	padding: var(--clad-tabs-tab-padding, 0.625em 1.125em);
+	border: 1px solid var(--clad-tabs-d-tab-line);
+	border-radius: var(--clad-tabs-d-tab-radius);
+	background: var(--clad-tabs-bg, var(--clad-tabs-d-tab-bg));
+	color: var(--clad-tabs-ink, var(--clad-tabs-d-tab-ink));
+	font-weight: 600;
+	line-height: 1.4;
+	text-align: center;
+	text-decoration: none;
+	/* Whole words: tabs that don't fit wrap onto another row rather than splitting a title. */
+	overflow-wrap: break-word;
+	transition: color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.clad-tabs--align-stretch .clad-tabs__tab {
+	flex: 1 1 0;
+}
+
+.clad-tabs--start .clad-tabs__tab,
+.clad-tabs--end .clad-tabs__tab {
+	justify-content: flex-start;
+	text-align: start;
+}
+
+.clad-tabs--icon-above .clad-tabs__tab {
+	flex-direction: column;
+	gap: 0.25em;
+}
+
+.clad-tabs .clad-tabs__tab:hover {
+	background: var(--clad-tabs-d-hover-bg);
+	color: var(--clad-tabs-ink, var(--clad-ink));
+}
+
+/* The chosen tab: the one whose panel is open, so it's right with no script too (the first twelve;
+   tabs.js marks any tab with aria-selected). */
+.clad-tabs .clad-tabs__tab[aria-selected="true"],
+.clad-tabs:has(> .clad-tabs__panels > :nth-child(1)[open]) > .clad-tabs__list > :nth-child(1),
+.clad-tabs:has(> .clad-tabs__panels > :nth-child(2)[open]) > .clad-tabs__list > :nth-child(2),
+.clad-tabs:has(> .clad-tabs__panels > :nth-child(3)[open]) > .clad-tabs__list > :nth-child(3),
+.clad-tabs:has(> .clad-tabs__panels > :nth-child(4)[open]) > .clad-tabs__list > :nth-child(4),
+.clad-tabs:has(> .clad-tabs__panels > :nth-child(5)[open]) > .clad-tabs__list > :nth-child(5),
+.clad-tabs:has(> .clad-tabs__panels > :nth-child(6)[open]) > .clad-tabs__list > :nth-child(6),
+.clad-tabs:has(> .clad-tabs__panels > :nth-child(7)[open]) > .clad-tabs__list > :nth-child(7),
+.clad-tabs:has(> .clad-tabs__panels > :nth-child(8)[open]) > .clad-tabs__list > :nth-child(8),
+.clad-tabs:has(> .clad-tabs__panels > :nth-child(9)[open]) > .clad-tabs__list > :nth-child(9),
+.clad-tabs:has(> .clad-tabs__panels > :nth-child(10)[open]) > .clad-tabs__list > :nth-child(10),
+.clad-tabs:has(> .clad-tabs__panels > :nth-child(11)[open]) > .clad-tabs__list > :nth-child(11),
+.clad-tabs:has(> .clad-tabs__panels > :nth-child(12)[open]) > .clad-tabs__list > :nth-child(12) {
+	z-index: 1;
+	border-color: var(--clad-tabs-d-active-line);
+	border-block-end-color: var(--clad-tabs-facing-be, var(--clad-tabs-d-active-line));
+	border-inline-start-color: var(--clad-tabs-facing-is, var(--clad-tabs-d-active-line));
+	border-inline-end-color: var(--clad-tabs-facing-ie, var(--clad-tabs-d-active-line));
+	background: var(--clad-tabs-active-bg, var(--clad-tabs-d-active-bg));
+	box-shadow: var(--clad-tabs-d-active-shadow);
+	color: var(--clad-tabs-active-ink, var(--clad-tabs-d-active-ink));
+}
+
+/* Stated here too: some packs take the outline off every focused control, site-wide. */
+.clad-tabs .clad-tabs__tab:focus-visible,
+.clad-tabs .clad-tabs__panel:focus-visible {
+	z-index: 2;
+	outline: 2px solid var(--clad-accent);
+	outline-offset: 2px;
+}
+
+/* Joined tabs (Outline): the list overlaps the content's border, and the chosen tab's side facing
+   the content takes the content's colour, so the two read as one shape. The corners facing the
+   content are square, and so is the content's corner beside the first tab, where tabs show
+   (--clad-tabs-joined, 0 where the widget is an accordion). */
+.clad-tabs--top > .clad-tabs__list {
+	margin-block-end: calc(-1 * var(--clad-tabs-line-width, 1px) * var(--clad-tabs-d-join));
+}
+
+.clad-tabs--start > .clad-tabs__list {
+	margin-inline-end: calc(-1 * var(--clad-tabs-line-width, 1px) * var(--clad-tabs-d-join));
+}
+
+.clad-tabs--end > .clad-tabs__list {
+	margin-inline-start: calc(-1 * var(--clad-tabs-line-width, 1px) * var(--clad-tabs-d-join));
+}
+
+.clad-tabs--top .clad-tabs__tab {
+	border-end-start-radius: var(--clad-tabs-d-facing-radius);
+	border-end-end-radius: var(--clad-tabs-d-facing-radius);
+}
+
+.clad-tabs--start .clad-tabs__tab {
+	border-start-end-radius: var(--clad-tabs-d-facing-radius);
+	border-end-end-radius: var(--clad-tabs-d-facing-radius);
+}
+
+.clad-tabs--end .clad-tabs__tab {
+	border-start-start-radius: var(--clad-tabs-d-facing-radius);
+	border-end-start-radius: var(--clad-tabs-d-facing-radius);
+}
+
+.clad-tabs--top {
+	--clad-tabs-facing-be: var(--clad-tabs-d-facing);
+}
+
+.clad-tabs--start {
+	--clad-tabs-facing-ie: var(--clad-tabs-d-facing);
+}
+
+.clad-tabs--end {
+	--clad-tabs-facing-is: var(--clad-tabs-d-facing);
+}
+
+.clad-tabs__panels {
+	--clad-tabs-corner: calc(var(--clad-tabs-radius, var(--clad-tabs-d-radius)) * (1 - var(--clad-tabs-d-join) * var(--clad-tabs-joined, 1)));
+}
+
+.clad-tabs--top.clad-tabs--align-start > .clad-tabs__panels,
+.clad-tabs--top.clad-tabs--align-stretch > .clad-tabs__panels,
+.clad-tabs--start > .clad-tabs__panels {
+	border-start-start-radius: var(--clad-tabs-corner);
+}
+
+.clad-tabs--top.clad-tabs--align-end > .clad-tabs__panels,
+.clad-tabs--top.clad-tabs--align-stretch > .clad-tabs__panels,
+.clad-tabs--end > .clad-tabs__panels {
+	border-start-end-radius: var(--clad-tabs-corner);
+}
+
+.clad-tabs__icon {
+	display: inline-flex;
+	flex: none;
+	font-size: var(--clad-tabs-icon-size, 1.25em);
+	line-height: 1;
+}
+
+.clad-tabs__icon svg {
+	inline-size: 1em;
+	block-size: 1em;
+	fill: currentColor;
+}
+
+/* The content: one card holding the panels. Where the widget is an accordion, each title shows
+   above its panel, the titles parted by a line. */
+.clad-tabs__panels {
+	box-sizing: border-box;
+	min-inline-size: 0;
+	overflow: clip;
+	border: var(--clad-tabs-line-width, 1px) solid var(--clad-tabs-line, var(--clad-tabs-d-line));
+	border-radius: var(--clad-tabs-radius, var(--clad-tabs-d-radius));
+	background: var(--clad-tabs-panel-ground);
+	box-shadow: var(--clad-tabs-d-shadow);
+}
+
+.clad-tabs--start > .clad-tabs__panels,
+.clad-tabs--end > .clad-tabs__panels {
+	flex: 1 1 0;
+}
+
+.clad-tabs__item {
+	margin: 0;
+	padding: 0;
+}
+
+.clad-tabs .clad-tabs__toggle {
+	display: var(--clad-tabs-toggle, none);
+	align-items: center;
+	gap: 0.75em;
+	min-block-size: 2.75rem;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 1em 1.5em;
+	/* The tab colours from the Style tab, paired as on the tabs; the design's own stay on the tabs. */
+	background: var(--clad-tabs-bg, transparent);
+	color: var(--clad-tabs-ink, var(--clad-ink));
+	font-weight: 600;
+	line-height: 1.4;
+	list-style: none;
+	cursor: pointer;
+	transition: background-color 0.2s;
+}
+
+.clad-tabs__toggle::-webkit-details-marker {
+	display: none;
+}
+
+.clad-tabs__item + .clad-tabs__item > .clad-tabs__toggle {
+	border-block-start: var(--clad-tabs-line-width, 1px) solid var(--clad-tabs-d-sep);
+}
+
+/* As with the accordion: a closed title tints all over; an open one would be a band on its text. */
+.clad-tabs .clad-tabs__item:not([open]) > .clad-tabs__toggle:hover {
+	background: var(--clad-tabs-d-toggle-hover);
+}
+
+.clad-tabs .clad-tabs__item[open] > .clad-tabs__toggle {
+	background: var(--clad-tabs-active-bg, transparent);
+	color: var(--clad-tabs-active-ink, var(--clad-accent-ink));
+}
+
+.clad-tabs .clad-tabs__item > .clad-tabs__toggle:focus-visible {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: -4px;
+}
+
+.clad-tabs__toggle .clad-tabs__label {
+	flex: 1;
+	min-inline-size: 0;
+	overflow-wrap: break-word;
+}
+
+/* A drawn arrow, which turns as the panel opens. */
+.clad-tabs__chevron {
+	flex: none;
+	inline-size: 0.5em;
+	block-size: 0.5em;
+	margin-inline: 0.25em;
+	border-block-end: 2px solid;
+	border-inline-end: 2px solid;
+	transform: translateY(-25%) rotate(45deg);
+	transition: transform 0.25s;
+}
+
+[open] > .clad-tabs__toggle .clad-tabs__chevron {
+	transform: translateY(25%) rotate(225deg);
+}
+
+.clad-tabs .clad-tabs__panel {
+	padding: var(--clad-tabs-panel-padding, var(--clad-tabs-panel-top, 1.5em) 1.5em 1.5em);
+	color: var(--clad-tabs-panel-ink, var(--clad-ink));
+}
+
+.clad-tabs__panel > :first-child {
+	margin-block-start: 0;
+}
+
+.clad-tabs__panel > :last-child {
+	margin-block-end: 0;
+}
+
+/* A newly chosen tab's panel fades in (tabs.js marks it). As an accordion, the panel slides open
+   where the browser can animate to a height of auto. */
+.clad-tabs__item.is-entering > .clad-tabs__panel {
+	animation: clad-tabs-in 0.2s ease-out;
+}
+
+@keyframes clad-tabs-in {
+	from {
+		opacity: 0;
+	}
+}
+
+.clad-tabs.is-accordion .clad-tabs__item::details-content {
+	block-size: 0;
+	overflow-y: clip;
+	transition: block-size 0.25s ease, content-visibility 0.25s allow-discrete;
+}
+
+.clad-tabs.is-accordion .clad-tabs__item[open]::details-content {
+	block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.clad-tabs .clad-tabs__tab,
+	.clad-tabs .clad-tabs__toggle,
+	.clad-tabs__chevron,
+	.clad-tabs.is-accordion .clad-tabs__item::details-content {
+		transition: none;
+	}
+
+	.clad-tabs__item.is-entering > .clad-tabs__panel {
+		animation: none;
+	}
+}
+
+/* Printed, every panel shows under its title (tabs.js opens them all). */
+@media print {
+	.clad-tabs .clad-tabs__list,
+	.clad-tabs__chevron {
+		display: none;
+	}
+
+	.clad-tabs .clad-tabs__toggle {
+		display: flex;
+	}
+}

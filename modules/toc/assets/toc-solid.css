@@ -1,0 +1,15 @@
+/* Table of contents, Solid design (spec §3.7): flat filled shapes. A card in a pale tint of the
+   accent with no border (a small lift in the light scheme), the title a band in the accent, and the current section filled
+   with the accent. Loaded after toc.css, only where the design is chosen. It changes tokens only,
+   on .clad-toc itself, so the Style tab still wins and no other widget in Solid is touched. */
+.clad-design-solid .clad-toc {
+	--clad-shadow: var(--clad-solid-lift);
+	--clad-radius: 1rem;
+	--clad-toc-d-card: color-mix(in srgb, var(--clad-accent) 7%, var(--clad-surface));
+	--clad-toc-d-edge: transparent;
+	--clad-toc-d-head: var(--clad-accent);
+	--clad-toc-d-head-ink: var(--clad-on-accent);
+	--clad-toc-d-head-lw: 0px;
+	--clad-toc-d-now: var(--clad-accent);
+	--clad-toc-d-now-ink: var(--clad-on-accent);
+}

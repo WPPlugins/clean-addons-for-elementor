@@ -1,0 +1,265 @@
+/* Chart (docs/widgets/chart.md), Soft design (spec §3.7): the chart on a white card with a thin border,
+   rounded corners and a soft shadow; bars with rounded ends and small gaps; filled points with a
+   ring. The drawing is on a canvas, so the script reads its font, colours and shapes from here: the
+   other designs change these tokens, never a property a Style control writes. */
+.clad-chart {
+	/* The colours the Style tab leaves alone: the accent first, then hues checked to stay apart for
+	   colour-blind readers next to each other, and against the card (docs/widgets/chart.md). */
+	--clad-chart-default-1: var(--clad-accent);
+	--clad-chart-default-2: #c27a1c;
+	--clad-chart-default-3: #4f6bd8;
+	--clad-chart-default-4: #c4546b;
+	--clad-chart-default-5: #3594ae;
+	--clad-chart-default-6: #7a5bc0;
+	--clad-chart-default-7: #8a8f3a;
+	--clad-chart-default-8: #4b5563;
+	/* What gaps between shapes and rings round points show: the card. */
+	--clad-chart-paper: var(--clad-chart-bg, var(--clad-surface));
+	--clad-chart-frame: var(--clad-line);
+	--clad-chart-rule: color-mix(in srgb, var(--clad-ink) 10%, transparent);
+	--clad-chart-base: color-mix(in srgb, var(--clad-ink) 28%, transparent);
+	--clad-chart-pad: 1.25rem;
+	/* Shapes, in pixels: bar ends, the outline of a bar, the gap between shapes, a line's width, an
+	   area's fill, hollow points (1) or filled (0), and dashed grid lines. */
+	--clad-chart-corner: 4;
+	--clad-chart-stroke: 0;
+	--clad-chart-gap: 2;
+	--clad-chart-width: 2;
+	--clad-chart-area: 0.18;
+	--clad-chart-tint: 1;
+	--clad-chart-hollow: 0;
+	--clad-chart-dash: 0;
+	--clad-chart-tip: var(--clad-surface);
+	--clad-chart-tip-ink: var(--clad-ink);
+	--clad-chart-tip-line: var(--clad-line);
+	--clad-chart-tip-round: 10;
+	box-sizing: border-box;
+	margin: 0;
+	padding: var(--clad-chart-padding, var(--clad-chart-pad));
+	border: 1px solid var(--clad-chart-border, var(--clad-chart-frame));
+	border-radius: var(--clad-chart-radius, var(--clad-radius));
+	background: var(--clad-chart-paper);
+	box-shadow: var(--clad-shadow);
+	color: var(--clad-ink);
+	overflow-wrap: break-word;
+}
+
+@media (max-width: 767px) {
+
+	.clad-chart {
+		--clad-chart-pad: 1rem 0.75rem;
+	}
+}
+
+/* The dark scheme: lighter steps of the same hues, checked against the dark card. */
+.clad-scheme-dark .clad-chart {
+	--clad-chart-default-1: color-mix(in oklab, var(--clad-accent) 72%, #fff);
+	--clad-chart-default-2: #e0a04a;
+	--clad-chart-default-3: #7f97ec;
+	--clad-chart-default-4: #e0778c;
+	--clad-chart-default-5: #8dcfe0;
+	--clad-chart-default-6: #a58de4;
+	--clad-chart-default-7: #b2b55c;
+	--clad-chart-default-8: #c2c8d2;
+	--clad-chart-rule: rgb(255 255 255 / 9%);
+	--clad-chart-base: rgb(255 255 255 / 28%);
+	color-scheme: dark;
+}
+
+.clad-chart__plot {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75em;
+	height: var(--clad-chart-height, 400px);
+	/* Axis text reads smaller than the page's, and a theme's large text stays in proportion. */
+	font-size: max(0.75em, 12px);
+	color: var(--clad-chart-text, var(--clad-ink-soft));
+}
+
+.clad-chart__plot--start,
+.clad-chart__plot--end {
+	flex-direction: row;
+	align-items: center;
+}
+
+/* Chart.js sizes the canvas from this box, whatever the legend leaves it. */
+.clad-chart__box {
+	position: relative;
+	flex: 1 1 0;
+	align-self: stretch;
+	min-width: 0;
+	min-height: 0;
+}
+
+.clad-chart .clad-chart__legend {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.25em 1em;
+	max-height: 50%;
+	margin: 0;
+	padding: 2px;
+	overflow-y: auto;
+	color: var(--clad-chart-text, var(--clad-ink));
+	list-style: none;
+}
+
+.clad-chart .clad-chart__plot--start .clad-chart__legend,
+.clad-chart .clad-chart__plot--end .clad-chart__legend {
+	flex-direction: column;
+	flex-wrap: nowrap;
+	max-width: 40%;
+	max-height: 100%;
+}
+
+.clad-chart__legend li {
+	margin: 0;
+	padding: 0;
+}
+
+/* Specific enough to beat a theme's or kit's button styles, hover included. */
+.clad-chart .clad-chart__toggle,
+.clad-chart .clad-chart__toggle:hover,
+.clad-chart .clad-chart__toggle:focus {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	min-height: 24px;
+	margin: 0;
+	padding: 0.1em 0.3em;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-align: start;
+	text-transform: none;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.clad-chart .clad-chart__toggle:hover {
+	text-decoration: underline;
+}
+
+.clad-chart .clad-chart__toggle:focus-visible {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: 1px;
+}
+
+.clad-chart .clad-chart__toggle[aria-pressed="false"] {
+	color: var(--clad-chart-text, var(--clad-ink-soft));
+	text-decoration: line-through;
+}
+
+.clad-chart__swatch {
+	box-sizing: border-box;
+	flex: none;
+	width: 0.75em;
+	height: 0.75em;
+	border: 2px solid var(--clad-chart-swatch);
+	border-radius: var(--clad-chart-dot, 50%);
+	background: var(--clad-chart-swatch-fill, var(--clad-chart-swatch));
+}
+
+[aria-pressed="false"] > .clad-chart__swatch {
+	background: none;
+}
+
+/* Until it's drawn (when it comes into view), a canvas is 300px wide: kept inside its box, so a chart
+   lower down doesn't widen a phone's page. */
+.clad-chart__canvas {
+	display: block;
+	max-width: 100%;
+}
+
+.clad-chart__data--visible {
+	margin-block-start: 1.25em;
+	overflow-x: auto;
+}
+
+.clad-chart__table {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+
+.clad-chart .clad-chart__table th,
+.clad-chart .clad-chart__table td {
+	padding: 0.5em 0.75em;
+	border: 0;
+	border-block-start: 1px solid var(--clad-chart-table-border, var(--clad-line));
+	background: none;
+	color: inherit;
+	text-align: end;
+	text-transform: none;
+}
+
+.clad-chart .clad-chart__table thead > tr > * {
+	border-block-start: 0;
+	background: var(--clad-chart-head, color-mix(in srgb, var(--clad-ink) 4%, var(--clad-chart-paper)));
+	font-weight: 600;
+}
+
+.clad-chart .clad-chart__table th:first-child,
+.clad-chart .clad-chart__table tbody th {
+	text-align: start;
+}
+
+.clad-chart__caption,
+.clad-chart__data--sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	border: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* The script couldn't draw: the numbers are what's left. */
+.clad-chart.is-failed .clad-chart__plot {
+	display: none;
+}
+
+.clad-chart.is-failed .clad-chart__data--sr {
+	position: static;
+	width: auto;
+	height: auto;
+	margin: 0;
+	overflow-x: auto;
+	clip-path: none;
+	white-space: normal;
+}
+
+@media (scripting: none) {
+
+	.clad-chart__plot {
+		display: none;
+	}
+
+	.clad-chart__data--sr {
+		position: static;
+		width: auto;
+		height: auto;
+		margin: 0;
+		overflow-x: auto;
+		clip-path: none;
+		white-space: normal;
+	}
+}
+
+@media print {
+
+	.clad-chart {
+		break-inside: avoid;
+		box-shadow: none;
+	}
+}

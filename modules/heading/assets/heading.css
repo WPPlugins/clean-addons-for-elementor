@@ -1,0 +1,278 @@
+/* Heading (docs/widgets/heading.md), in the design language (spec §3.7). This is Soft, the default:
+   highlighted words in the accent, the text above in a pale tint, an accent separator. The title's
+   size and font come from the theme, by its tag. heading-outline.css and heading-solid.css change
+   only the --clad-heading-d-* tokens below, so a Style control's own property always wins over the
+   design. A highlight style chosen in the Style tab sets the span's properties itself, which beats
+   every design. */
+.clad-heading {
+	--clad-heading-d-hl: var(--clad-accent-ink);
+	--clad-heading-d-hl-bg: transparent;
+	--clad-heading-d-hl-ink: var(--clad-accent-ink);
+	--clad-heading-d-hl-pad: 0;
+	--clad-heading-d-hl-deco: none;
+	--clad-heading-d-above: var(--clad-tint);
+	--clad-heading-d-above-ink: var(--clad-accent-ink);
+	--clad-heading-d-above-line: transparent;
+	--clad-heading-d-icon: var(--clad-tint);
+	--clad-heading-d-icon-ink: var(--clad-accent-ink);
+	--clad-heading-d-icon-line: transparent;
+	--clad-heading-d-sep: var(--clad-accent);
+	--clad-heading-d-sep-thick: 3px;
+	--clad-heading-d-back: color-mix(in srgb, var(--clad-accent) 10%, transparent);
+	--clad-heading-d-back-fill: currentColor;
+	--clad-heading-d-back-stroke: 0;
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	align-items: var(--clad-heading-items, flex-start);
+	gap: var(--clad-heading-gap, 0.75em);
+	text-align: var(--clad-heading-align, start);
+}
+
+.clad-scheme-dark .clad-heading {
+	--clad-heading-d-back: color-mix(in srgb, var(--clad-accent) 18%, transparent);
+}
+
+.clad-heading__head,
+.clad-heading__group {
+	display: flex;
+	flex-direction: column;
+	align-items: inherit;
+	gap: inherit;
+	margin: 0;
+}
+
+.clad-heading__head {
+	position: relative;
+	max-inline-size: 100%;
+}
+
+.clad-heading .clad-heading__title {
+	margin: 0;
+	color: var(--clad-heading-title-color, var(--clad-ink));
+}
+
+/* A title that isn't a heading has no size from the theme, so it gets one. */
+.clad-heading p.clad-heading__title,
+.clad-heading div.clad-heading__title {
+	font-size: 1.75em;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.clad-heading__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.clad-heading__title a:hover {
+	color: var(--clad-heading-title-hover-color, inherit);
+	text-decoration: underline;
+	text-decoration-thickness: 0.06em;
+	text-underline-offset: 0.15em;
+}
+
+/* Title fills, from the Style tab: a gradient or outlined letters. */
+.clad-heading-fill-gradient .clad-heading__title {
+	background: linear-gradient(var(--clad-heading-g-angle, 90deg), var(--clad-heading-g1, var(--clad-accent)), var(--clad-heading-g2, var(--clad-ink)));
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.clad-heading-fill-outline .clad-heading__title {
+	-webkit-text-fill-color: transparent;
+	-webkit-text-stroke: var(--clad-heading-stroke, 1px) var(--clad-heading-title-color, var(--clad-ink));
+}
+
+.clad-heading__hl {
+	padding-inline: var(--clad-heading-d-hl-pad);
+	border-radius: 0.15em;
+	background: var(--clad-heading-hl-bg, var(--clad-heading-d-hl-bg));
+	color: var(--clad-heading-hl-color, var(--clad-heading-d-hl-ink));
+	-webkit-text-fill-color: currentColor;
+	text-decoration: var(--clad-heading-d-hl-deco) var(--clad-heading-hl-line, var(--clad-heading-d-hl));
+	text-decoration-thickness: 0.1em;
+	text-underline-offset: 0.12em;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* Highlight styles, from the Style tab. */
+.clad-heading-hl-color .clad-heading__hl,
+.clad-heading-hl-underline .clad-heading__hl,
+.clad-heading-hl-outline .clad-heading__hl,
+.clad-heading-hl-gradient .clad-heading__hl {
+	padding-inline: 0;
+	background: none;
+	text-decoration: none;
+}
+
+.clad-heading-hl-color .clad-heading__hl {
+	color: var(--clad-heading-hl-color, var(--clad-accent-ink));
+}
+
+.clad-heading-hl-underline .clad-heading__hl {
+	color: var(--clad-heading-hl-color, inherit);
+	text-decoration: underline var(--clad-heading-hl-line, var(--clad-accent));
+	text-decoration-thickness: 0.1em;
+}
+
+.clad-heading-hl-band .clad-heading__hl {
+	padding-inline: 0.2em;
+	background: var(--clad-heading-hl-bg, var(--clad-accent));
+	color: var(--clad-heading-hl-color, var(--clad-on-accent));
+	text-decoration: none;
+}
+
+.clad-heading-hl-outline .clad-heading__hl {
+	-webkit-text-fill-color: transparent;
+	-webkit-text-stroke: max(1px, 0.03em) var(--clad-heading-hl-color, var(--clad-accent-ink));
+}
+
+.clad-heading-hl-gradient .clad-heading__hl {
+	background: linear-gradient(var(--clad-heading-hl-g-angle, 90deg), var(--clad-heading-hl-g1, var(--clad-accent)), var(--clad-heading-hl-g2, var(--clad-accent-ink)));
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.clad-heading .clad-heading__above {
+	margin: 0;
+	padding: 0.25em 0.8em;
+	border: 1px solid var(--clad-heading-above-line, var(--clad-heading-d-above-line));
+	border-radius: var(--clad-pill);
+	background: var(--clad-heading-above-bg, var(--clad-heading-d-above));
+	color: var(--clad-heading-above-color, var(--clad-heading-d-above-ink));
+	font-size: 0.85em;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.clad-heading-above-plain .clad-heading__above {
+	padding: 0;
+	border: 0;
+	background: none;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.clad-heading__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	inline-size: calc(var(--clad-heading-icon-size, 1.5em) * 2);
+	block-size: calc(var(--clad-heading-icon-size, 1.5em) * 2);
+	border: 1px solid var(--clad-heading-d-icon-line);
+	border-radius: var(--clad-radius-sm);
+	background: var(--clad-heading-icon-bg, var(--clad-heading-d-icon));
+	color: var(--clad-heading-icon-color, var(--clad-heading-d-icon-ink));
+	font-size: var(--clad-heading-icon-size, 1.5em);
+	line-height: 1;
+}
+
+.clad-heading__icon svg,
+.clad-heading__sep-icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.clad-heading__sep {
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+	inline-size: var(--clad-heading-sep-width, 3em);
+	max-inline-size: 100%;
+	color: var(--clad-heading-sep-color, var(--clad-heading-d-sep));
+}
+
+.clad-heading__sep::before,
+.clad-heading__sep--icon::after {
+	content: "";
+	flex: 1;
+	border-block-start: var(--clad-heading-sep-thick, var(--clad-heading-d-sep-thick)) var(--clad-heading-sep-style, solid);
+}
+
+.clad-heading__sep--icon {
+	inline-size: var(--clad-heading-sep-width, 9em);
+}
+
+/* A line beside the text above and the title: a border on their head. */
+.clad-heading--side .clad-heading__head {
+	padding-inline-start: 0.75em;
+	border-inline-start: var(--clad-heading-sep-thick, var(--clad-heading-d-sep-thick)) var(--clad-heading-sep-style, solid) var(--clad-heading-sep-color, var(--clad-heading-d-sep));
+}
+
+.clad-heading__sep-icon {
+	display: flex;
+	color: var(--clad-heading-sep-icon-color, inherit);
+	font-size: var(--clad-heading-sep-icon, 1em);
+	line-height: 1;
+}
+
+.clad-heading__text {
+	max-inline-size: var(--clad-heading-text-width, 40em);
+	color: var(--clad-heading-text-color, var(--clad-ink-soft));
+}
+
+.clad-heading__text a {
+	text-decoration: underline;
+}
+
+.clad-heading__text > :first-child {
+	margin-block-start: 0;
+}
+
+.clad-heading__text > :last-child {
+	margin-block-end: 0;
+}
+
+/* Decoration behind the text above and the title, centred on them and cut at the widget's
+   sides, so a long word never makes the page scroll sideways. */
+.clad-heading--back {
+	overflow-x: clip;
+	overflow-clip-margin: 0.5em;
+}
+
+.clad-heading__back {
+	position: absolute;
+	z-index: -1;
+	inset-block-start: 50%;
+	inset-inline: 0;
+	display: flex;
+	justify-content: var(--clad-heading-items, flex-start);
+	color: var(--clad-heading-back-color, var(--clad-heading-d-back));
+	-webkit-text-fill-color: var(--clad-heading-d-back-fill);
+	-webkit-text-stroke: var(--clad-heading-d-back-stroke) currentColor;
+	font-size: 5em;
+	font-weight: 800;
+	line-height: 1;
+	white-space: nowrap;
+	transform: translateY(-50%);
+	pointer-events: none;
+	user-select: none;
+}
+
+.clad-empty {
+	margin: 0;
+	padding: 1em;
+	border: 1px dashed currentColor;
+	opacity: 0.7;
+}
+
+/* Windows high contrast: every letter in the system's text colour, with no fill tricks. */
+@media (forced-colors: active) {
+	.clad-heading__title,
+	.clad-heading__hl {
+		background: none;
+		-webkit-text-fill-color: currentColor;
+		-webkit-text-stroke: 0;
+	}
+
+	.clad-heading__back {
+		display: none;
+	}
+}

@@ -1,0 +1,20 @@
+/* Post Grid, Solid design (spec §3.7): blocks of colour. Cards on a pale tint of the accent with
+   no frame and larger corners, the image's corners rounded inside them, the category and
+   "Load more" filled with the accent. Loaded after post-grid.css, only where the design is chosen.
+   It changes tokens only, on .clad-posts itself, so the Style tab still wins. */
+.clad-design-solid .clad-posts {
+	--clad-posts-d-bg: var(--clad-tint);
+	--clad-posts-d-line: transparent;
+	--clad-posts-d-hover-line: transparent;
+	--clad-posts-d-shadow: var(--clad-solid-lift);
+	--clad-posts-d-radius: 1.5rem;
+	--clad-posts-d-mat: 0.625rem;
+	--clad-posts-d-image-radius: 1rem;
+	--clad-posts-d-tile: var(--clad-tint-strong);
+	--clad-posts-d-badge-bg: var(--clad-accent);
+	--clad-posts-d-badge-ink: var(--clad-on-accent);
+	--clad-posts-d-page-bg: var(--clad-tint);
+	--clad-posts-d-page-line: transparent;
+	--clad-posts-d-load-bg: var(--clad-accent);
+	--clad-posts-d-load-ink: var(--clad-on-accent);
+}

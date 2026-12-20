@@ -1,0 +1,27 @@
+/* Info Box, Solid design (spec §3.7): a flat filled panel. The card in a pale tint of the accent with
+   no border (a small lift in the light scheme), the icon on the accent, a solid button and a solid badge. Loaded after
+   info-box.css, only where the design is chosen. It changes tokens only, on .clad-ib itself, so the
+   Style tab still wins. */
+.clad-design-solid .clad-ib {
+	--clad-pill: 0.75rem;
+	--clad-ib-d-bg: color-mix(in srgb, var(--clad-accent) 7%, var(--clad-surface));
+	--clad-ib-d-line: transparent;
+	--clad-ib-d-hover-line: var(--clad-accent);
+	--clad-ib-d-shadow: var(--clad-solid-lift);
+	--clad-ib-d-shadow-up: var(--clad-solid-lift);
+	--clad-ib-d-radius: 1rem;
+	--clad-ib-d-media: var(--clad-accent);
+	--clad-ib-d-media-ink: var(--clad-on-accent);
+	--clad-ib-d-button: var(--clad-accent);
+	--clad-ib-d-button-hover: color-mix(in srgb, var(--clad-accent) 85%, #000);
+	--clad-ib-d-button-ink: var(--clad-on-accent);
+	--clad-ib-d-button-hover-ink: var(--clad-on-accent);
+	--clad-ib-d-badge: var(--clad-accent);
+	--clad-ib-d-badge-ink: var(--clad-on-accent);
+	--clad-ib-d-badge-line: var(--clad-accent);
+}
+
+.clad-scheme-dark.clad-design-solid .clad-ib {
+	--clad-ib-d-bg: color-mix(in srgb, var(--clad-accent) 14%, var(--clad-surface));
+	--clad-ib-d-hover-line: var(--clad-accent-ink);
+}

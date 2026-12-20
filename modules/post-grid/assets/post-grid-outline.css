@@ -1,0 +1,21 @@
+/* Post Grid, Outline design (spec §3.7): drawn with lines. Framed cards with small corners and no
+   shadow, the image on a narrow mat inside the frame, the category and the page numbers outlined
+   in the accent. Loaded after post-grid.css, only where the design is chosen. It changes tokens
+   only, on .clad-posts itself, so the Style tab still wins. */
+.clad-design-outline .clad-posts {
+	--clad-posts-d-shadow: none;
+	--clad-posts-d-shadow-up: none;
+	--clad-posts-d-hover-line: var(--clad-accent);
+	--clad-posts-d-radius: 0.5rem;
+	--clad-posts-d-mat: 0.5rem;
+	--clad-posts-d-image-radius: 0.25rem;
+	--clad-posts-d-badge-bg: transparent;
+	--clad-posts-d-badge-line: var(--clad-accent);
+	--clad-posts-d-load-bg: transparent;
+	--clad-posts-d-load-line: var(--clad-accent);
+}
+
+.clad-scheme-dark.clad-design-outline .clad-posts {
+	--clad-posts-d-badge-line: var(--clad-accent-ink);
+	--clad-posts-d-load-line: var(--clad-accent-ink);
+}

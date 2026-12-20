@@ -1,0 +1,388 @@
+/* Testimonials (docs/widgets/testimonials.md), in the design language (spec §3.7). This is Soft, the
+   default: white cards with a thin border and a soft shadow, a pale quotation mark, stars in the
+   accent. Fonts come from the theme. testimonials-outline.css and testimonials-solid.css change only
+   the --clad-tst-d-* tokens below, so a Style control's own property always wins over the design.
+
+   Cards in a row share its height, with the person at the bottom, so names line up. The carousel is
+   the same row, scrolled by the browser and snapped to a card; the script only adds its controls. */
+.clad-tst {
+	--clad-tst-d-bg: var(--clad-surface);
+	--clad-tst-d-line: var(--clad-line);
+	--clad-tst-d-shadow: var(--clad-shadow);
+	--clad-tst-d-radius: var(--clad-radius);
+	--clad-tst-d-mark: var(--clad-tint-strong);
+	--clad-tst-d-star: var(--clad-accent);
+	--clad-tst-d-star-empty: var(--clad-line);
+	--clad-tst-d-photo-line: transparent;
+	--clad-tst-d-arrow: var(--clad-surface);
+	--clad-tst-d-arrow-ink: var(--clad-ink);
+	--clad-tst-d-arrow-line: var(--clad-line);
+	--clad-tst-d-arrow-hover: var(--clad-tint);
+	--clad-tst-d-arrow-hover-ink: var(--clad-accent-ink);
+	--clad-tst-gap-x: var(--clad-tst-gap, 1.5rem);
+	color: var(--clad-ink);
+}
+
+/* In dark, the stars take the lighter accent, and empty ones a mid grey, so both read on dark cards. */
+.clad-scheme-dark .clad-tst {
+	--clad-tst-d-star: var(--clad-accent-ink);
+	--clad-tst-d-star-empty: color-mix(in srgb, var(--clad-ink-soft) 45%, var(--clad-surface));
+}
+
+.clad-tst__items {
+	display: grid;
+	grid-template-columns: repeat(var(--clad-tst-columns, 3), minmax(0, 1fr));
+	gap: var(--clad-tst-gap-x);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* A carousel: one row, as many cards in view as the grid would have columns. Its padding gives the
+   cards' shadows and focus rings room inside the scrolling area. */
+.clad-tst--carousel .clad-tst__items {
+	grid-template-columns: none;
+	grid-auto-columns: calc((100% - (var(--clad-tst-columns, 3) - 1) * var(--clad-tst-gap-x)) / var(--clad-tst-columns, 3));
+	grid-template-rows: auto auto;
+	grid-auto-flow: column;
+	margin: -0.5rem -0.5rem -2rem;
+	padding: 0.5rem 0.5rem 2rem;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-padding-inline: 0.5rem;
+	scroll-snap-type: x mandatory;
+}
+
+.clad-tst.is-ready .clad-tst__items {
+	scrollbar-width: none;
+}
+
+/* At the edge of the page, the script clips the carousel at its own edges: the list's room for
+   shadows would otherwise let the page scroll sideways. */
+.clad-tst.is-flush {
+	overflow-x: clip;
+}
+
+.clad-tst.is-ready .clad-tst__items::-webkit-scrollbar {
+	display: none;
+}
+
+/* A mouse can drag the cards along (the script turns snapping off while it does): an open hand
+   over a card, a closed one from the press until the drag ends, wherever the pointer goes. */
+.clad-tst.is-ready .clad-tst__items[tabindex] .clad-tst__card {
+	cursor: grab;
+}
+
+.clad-tst.is-ready .clad-tst__items[tabindex] .clad-tst__card:active,
+.clad-tst.is-ready.is-dragging .clad-tst__items,
+.clad-tst.is-ready.is-dragging .clad-tst__items * {
+	cursor: grabbing;
+}
+
+.clad-tst.is-dragging .clad-tst__items {
+	user-select: none;
+}
+
+/* Each card takes two rows of the list's grid, shared with the cards beside it (subgrid): the quote,
+   then the person. So whatever the length of a quote or a role, every name starts at the same height. */
+.clad-tst__item,
+.clad-tst__card {
+	display: grid;
+	grid-row: span 2;
+	grid-template-rows: subgrid;
+	grid-template-columns: minmax(0, 1fr);
+	row-gap: 1.25em;
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.clad-tst__item {
+	scroll-snap-align: start;
+}
+
+.clad-tst__body {
+	display: flex;
+	flex-direction: column;
+	align-items: var(--clad-tst-items, flex-start);
+	gap: 1em;
+}
+
+/* Positioned, so the text hidden for screen readers stays inside the carousel's scrolling area and
+   never widens the page. */
+.clad-tst__card {
+	position: relative;
+	box-sizing: border-box;
+	padding: var(--clad-tst-padding, 1.75em);
+	border: var(--clad-tst-line-width, 1px) solid var(--clad-tst-line, var(--clad-tst-d-line));
+	border-radius: var(--clad-tst-radius, var(--clad-tst-d-radius));
+	background: var(--clad-tst-bg, var(--clad-tst-d-bg));
+	box-shadow: var(--clad-tst-d-shadow);
+	text-align: var(--clad-tst-align, start);
+}
+
+.clad-tst__mark {
+	flex: none;
+	inline-size: var(--clad-tst-mark-size, 2em);
+	block-size: auto;
+	color: var(--clad-tst-mark-color, var(--clad-tst-d-mark));
+}
+
+/* The title is text, not a heading: a page of testimonials shouldn't fill its outline with them. */
+.clad-tst .clad-tst__title {
+	margin: 0;
+	color: var(--clad-tst-title-color, var(--clad-ink));
+	font-size: 1.0625em;
+	font-weight: 600;
+}
+
+/* Themes give blockquotes their own bar, italics and quotation marks; the card is the frame here. */
+.clad-tst .clad-tst__quote {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--clad-tst-quote-color, var(--clad-ink));
+	font-style: normal;
+	quotes: none;
+}
+
+.clad-tst .clad-tst__quote::before,
+.clad-tst .clad-tst__quote::after {
+	content: none;
+}
+
+.clad-tst .clad-tst__quote p {
+	margin: 0 0 0.75em;
+}
+
+.clad-tst .clad-tst__quote p:last-child {
+	margin: 0;
+}
+
+/* A figcaption, which themes colour as a caption: it takes the card's colour. */
+.clad-tst__author {
+	container-type: inline-size;
+	color: inherit;
+	align-self: start;
+	margin: 0;
+	padding: 0;
+}
+
+.clad-tst__person {
+	display: flex;
+	align-items: flex-start;
+	justify-content: var(--clad-tst-items, flex-start);
+	gap: 0.75em;
+}
+
+.clad-tst__photo {
+	box-sizing: border-box;
+	display: block;
+	flex: none;
+	inline-size: var(--clad-tst-photo-size, 3em);
+	block-size: var(--clad-tst-photo-size, 3em);
+	overflow: hidden;
+	border: 1px solid var(--clad-tst-d-photo-line);
+	border-radius: var(--clad-tst-photo-radius, 50%);
+}
+
+.clad-tst--photo-top .clad-tst__photo {
+	inline-size: var(--clad-tst-photo-size, 4em);
+	block-size: var(--clad-tst-photo-size, 4em);
+}
+
+.clad-tst__photo img {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	margin: 0;
+	object-fit: cover;
+}
+
+.clad-tst__who {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15em;
+}
+
+.clad-tst__name {
+	color: var(--clad-tst-name-color, var(--clad-ink));
+	font-weight: 600;
+}
+
+.clad-tst .clad-tst__name a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+.clad-tst__role {
+	color: var(--clad-tst-role-color, var(--clad-ink-soft));
+	font-size: 0.875em;
+}
+
+.clad-tst__rating {
+	margin: 0;
+	line-height: 0;
+}
+
+/* Five stars drawn by a mask, filled to the rating with two flat colours. */
+.clad-tst__stars {
+	--clad-tst-s: var(--clad-tst-star-size, 1.125em);
+	display: inline-block;
+	inline-size: calc(var(--clad-tst-s) * 5);
+	block-size: var(--clad-tst-s);
+	background: linear-gradient(90deg, var(--clad-tst-star, var(--clad-tst-d-star)) var(--clad-tst-rating, 0%), var(--clad-tst-star-empty, var(--clad-tst-d-star-empty)) 0);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'/%3E%3C/svg%3E") 0 0 / var(--clad-tst-s) var(--clad-tst-s) repeat-x;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'/%3E%3C/svg%3E") 0 0 / var(--clad-tst-s) var(--clad-tst-s) repeat-x;
+}
+
+.clad-tst:dir(rtl) .clad-tst__stars {
+	transform: scaleX(-1);
+}
+
+.clad-tst__sr {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* The carousel's controls: arrows above, dots below. */
+.clad-tst__nav {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.5em;
+	margin-block-end: 0.75em;
+}
+
+.clad-tst__nav[hidden],
+.clad-tst__dots[hidden],
+.clad-tst__dot[hidden] {
+	display: none;
+}
+
+/* Hovered and focused too (spec §4). */
+.clad-tst .clad-tst__button,
+.clad-tst .clad-tst__button:is(:hover, :focus) {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 2.75rem;
+	block-size: 2.75rem;
+	padding: 0;
+	border: 1px solid var(--clad-tst-d-arrow-line);
+	border-radius: 50%;
+	background: var(--clad-tst-arrow-bg, var(--clad-tst-d-arrow));
+	box-shadow: none;
+	color: var(--clad-tst-arrow-color, var(--clad-tst-d-arrow-ink));
+	cursor: pointer;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.clad-tst .clad-tst__button:hover {
+	background: var(--clad-tst-arrow-bg, var(--clad-tst-d-arrow-hover));
+	color: var(--clad-tst-arrow-color, var(--clad-tst-d-arrow-hover-ink));
+}
+
+.clad-tst .clad-tst__button[aria-disabled="true"] {
+	opacity: 0.4;
+	cursor: default;
+}
+
+.clad-tst__button svg {
+	inline-size: 1.25em;
+	block-size: 1.25em;
+}
+
+.clad-tst__arrow:dir(rtl) svg {
+	transform: scaleX(-1);
+}
+
+.clad-tst__dots {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.25em;
+	margin-block-start: 1em;
+}
+
+/* Each dot is a 24 px target (WCAG 2.5.8) around a small mark; the current one is a longer pill.
+   The pill is always there, clipped to a dot, so changing dots repaints and never resizes. */
+.clad-tst .clad-tst__dot,
+.clad-tst .clad-tst__dot:is(:hover, :focus) {
+	position: relative;
+	inline-size: 1.5rem;
+	block-size: 1.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	cursor: pointer;
+}
+
+.clad-tst__dot::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	inline-size: 1.25rem;
+	block-size: 0.5rem;
+	margin: auto;
+	background: var(--clad-tst-dot, var(--clad-ink-soft));
+	clip-path: inset(0 0.375rem round var(--clad-pill));
+	transition: clip-path 0.25s, background-color 0.25s;
+}
+
+.clad-tst__dot[aria-current="true"]::before {
+	background: var(--clad-tst-dot-now, var(--clad-accent));
+	clip-path: inset(0 round var(--clad-pill));
+}
+
+/* Stated here too: some packs take the outline off every focused button, site-wide. */
+.clad-tst .clad-tst__button:focus-visible,
+.clad-tst .clad-tst__dot:focus-visible {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: 2px;
+}
+
+.clad-tst__items:focus-visible {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: -2px;
+}
+
+/* High contrast: the system's colours replace backgrounds, so the stars keep their own. */
+@media (forced-colors: active) {
+	.clad-tst__stars {
+		forced-color-adjust: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.clad-tst__dot::before,
+	.clad-tst .clad-tst__button {
+		transition: none;
+	}
+}
+
+.clad-empty {
+	margin: 0;
+	padding: 1em;
+	border: 1px dashed currentColor;
+	opacity: 0.7;
+}
+
+/* A narrow card (four in a row, say) puts the photo above the name, so names don't break up: beside
+   a 3em photo, the name keeps at least 8em. */
+@container (max-width: 12em) {
+	.clad-tst__person {
+		flex-direction: column;
+		align-items: var(--clad-tst-items, flex-start);
+	}
+}

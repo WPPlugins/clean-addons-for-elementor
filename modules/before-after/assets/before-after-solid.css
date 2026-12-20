@@ -1,0 +1,14 @@
+/* Before/after, Solid design (spec §3.7): flat filled shapes. The photo with no border or shadow,
+   the handle filled with the accent, and labels filled with the accent. Loaded after
+   before-after.css, only where the design is chosen. It changes tokens only, so the Style tab
+   still wins. Every token is set on .clad-ba itself, so none reaches other widgets in Solid. */
+.clad-design-solid .clad-ba {
+	--clad-radius: 1rem;
+	--clad-pill: 0.5rem;
+	--clad-shadow: 0 0 #0000;
+	--clad-ba-knob: var(--clad-accent);
+	--clad-ba-arrows: var(--clad-on-accent);
+	--clad-ba-knob-shade: 0 0 #0000;
+	--clad-ba-tag: var(--clad-accent);
+	--clad-ba-tag-ink: var(--clad-on-accent);
+}

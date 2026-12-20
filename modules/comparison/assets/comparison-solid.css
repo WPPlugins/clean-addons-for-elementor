@@ -1,0 +1,74 @@
+/* Comparison table, Solid design (spec §3.7): flat filled shapes. The table on a pale tint of the
+   accent with no border (a small lift in the light scheme), the highlighted plan's column filled with the accent, filled
+   ticks and solid buttons. Loaded after comparison.css, only where the design is chosen. It changes
+   design tokens and our own fallbacks, never a property a Style control writes, so the Style tab
+   still wins. */
+.clad-design-solid .clad-comparison {
+	--clad-shadow: var(--clad-solid-lift);
+	--clad-radius: 1rem;
+	--clad-pill: 0.75rem;
+	--clad-panel: color-mix(in srgb, var(--clad-accent) 7%, var(--clad-surface));
+	--clad-deep: color-mix(in srgb, var(--clad-accent) 85%, #000);
+	--clad-line: color-mix(in srgb, var(--clad-accent) 16%, var(--clad-surface));
+}
+
+.clad-design-solid .clad-comparison__scroll {
+	border-color: var(--clad-comparison-border, transparent);
+	background: var(--clad-comparison-bg, var(--clad-panel));
+}
+
+/* The highlighted column is the accent itself: its text, lines and ticks turn light. */
+.clad-design-solid .clad-comparison__table > * > tr > .is-highlighted {
+	--clad-ink: var(--clad-on-accent);
+	/* Softer text is the same white: any tint of it falls under 4.5:1 on the accent (2026-11-29). */
+	--clad-ink-soft: var(--clad-on-accent);
+	--clad-line: rgb(255 255 255 / 25%);
+	--clad-accent-ink: var(--clad-on-accent);
+	background: var(--clad-comparison-highlight-bg, var(--clad-accent));
+}
+
+.clad-design-solid .clad-comparison__badge {
+	background: var(--clad-deep);
+}
+
+.clad-design-solid .clad-comparison .clad-comparison__button {
+	background: var(--clad-comparison-button-bg, var(--clad-accent));
+	color: var(--clad-comparison-button-color, var(--clad-on-accent));
+}
+
+.clad-design-solid .clad-comparison .clad-comparison__button:hover {
+	background: var(--clad-comparison-button-hover-bg, var(--clad-deep));
+	color: var(--clad-comparison-button-hover-color, var(--clad-comparison-button-color, var(--clad-on-accent)));
+}
+
+.clad-design-solid .clad-comparison .is-highlighted .clad-comparison__button {
+	background: var(--clad-comparison-button-bg, var(--clad-on-accent));
+	color: var(--clad-comparison-button-color, var(--clad-deep));
+}
+
+.clad-design-solid .clad-comparison .is-highlighted .clad-comparison__button:hover {
+	background: var(--clad-comparison-button-hover-bg, color-mix(in srgb, var(--clad-on-accent) 88%, var(--clad-accent)));
+	color: var(--clad-comparison-button-hover-color, var(--clad-comparison-button-color, var(--clad-deep)));
+}
+
+.clad-design-solid .clad-comparison__table > tbody > .clad-comparison__group > th {
+	background: var(--clad-comparison-group-bg, var(--clad-tint));
+	color: var(--clad-comparison-group-color, var(--clad-accent-ink));
+}
+
+/* Filled ticks: the accent, or the surface's light colour in the highlighted column. */
+.clad-design-solid .clad-comparison__mark--check {
+	background: var(--clad-accent);
+	color: var(--clad-comparison-check, var(--clad-on-accent));
+}
+
+.clad-design-solid .is-highlighted .clad-comparison__mark--check {
+	background: var(--clad-on-accent);
+	color: var(--clad-comparison-check, var(--clad-deep));
+}
+
+.clad-design-solid .clad-comparison__switch {
+	border-color: transparent;
+	border-radius: 1rem;
+	background: var(--clad-panel);
+}

@@ -1,0 +1,19 @@
+/* Tabs, Outline design (spec §3.7): drawn with lines. Folder tabs: the chosen one framed and joined
+   to the content's frame, its title in the accent; no track, no shadow. Loaded after tabs.css,
+   only where the design is chosen. It changes tokens only, on .clad-tabs itself, so the Style tab
+   still wins. */
+.clad-design-outline .clad-tabs {
+	--clad-tabs-d-track: transparent;
+	--clad-tabs-d-track-pad: 0;
+	--clad-tabs-d-track-radius: 0;
+	--clad-tabs-d-space: 0;
+	--clad-tabs-d-tab-radius: 0.5rem;
+	--clad-tabs-d-active-bg: var(--clad-tabs-panel-ground);
+	--clad-tabs-d-active-line: var(--clad-tabs-line, var(--clad-line));
+	--clad-tabs-d-active-shadow: none;
+	--clad-tabs-d-radius: 0.5rem;
+	--clad-tabs-d-shadow: none;
+	--clad-tabs-d-join: 1;
+	--clad-tabs-d-facing: var(--clad-tabs-panel-ground);
+	--clad-tabs-d-facing-radius: 0;
+}

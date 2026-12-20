@@ -1,0 +1,300 @@
+/* Before/after (docs/widgets/before-after.md), in the Soft design (spec §3.7): a photo with round corners and a
+   soft shadow, a round white handle with the arrows in the accent, and white pill labels. The
+   before image is the base; the after layer is clipped at the divider, --clad-ba-pos (the share of
+   the before image, from the start or the top).
+
+   Every colour is a token set here; Outline and Solid (before-after-outline.css, -solid.css) change
+   tokens only. The Style tab's controls write their own properties, which win over the tokens. The
+   divider stays light in both schemes, since it sits on photos. */
+.clad-ba {
+	--clad-ba-o: var(--clad-ba-label-offset, 0.75em);
+	--clad-ba-lw: var(--clad-ba-line-width, 2px);
+	--clad-ba-line: #fff;
+	--clad-ba-line-shade: 0 0 3px rgb(0 0 0 / 35%);
+	--clad-ba-knob: var(--clad-surface);
+	--clad-ba-arrows: var(--clad-accent);
+	--clad-ba-knob-line: transparent;
+	--clad-ba-knob-shade: 0 1px 2px rgb(16 24 40 / 15%), 0 6px 16px -4px rgb(16 24 40 / 35%);
+	--clad-ba-tag: var(--clad-surface);
+	--clad-ba-tag-ink: var(--clad-ink);
+	--clad-ba-tag-line: transparent;
+	--clad-ba-edge: 0 solid transparent;
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: var(--clad-ba-ratio, 3 / 2);
+	border: var(--clad-ba-edge);
+	border-radius: var(--clad-ba-radius, var(--clad-radius));
+	box-shadow: var(--clad-shadow);
+	user-select: none;
+	-webkit-user-select: none;
+	touch-action: pan-y;
+}
+
+.clad-scheme-dark .clad-ba {
+	--clad-ba-line: var(--clad-ink);
+	--clad-ba-arrows: var(--clad-accent-ink);
+}
+
+.clad-ba--vertical {
+	touch-action: pan-x;
+}
+
+/* Everything inside is positioned, so the root takes its width from its container (also as a
+   flex item); zero specificity, so a class of the user's can still size it. */
+:where(.clad-ba) {
+	width: 100%;
+}
+
+/* A container that wraps its items (Elementor's do on phones) measures each item's own width
+   before stretching it, and an all-positioned root measures 0 wide, hence 0 high. This spacer
+   gives it the available width instead (found by E2E). */
+.clad-ba::before {
+	content: "";
+	display: block;
+	width: 100vw;
+	max-width: 100%;
+}
+
+.clad-ba__layer {
+	position: absolute;
+	inset: 0;
+}
+
+.clad-ba--horizontal .clad-ba__layer--after {
+	clip-path: inset(0 0 0 var(--clad-ba-pos, 50%));
+}
+
+.clad-ba--horizontal:dir(rtl) .clad-ba__layer--after {
+	clip-path: inset(0 var(--clad-ba-pos, 50%) 0 0);
+}
+
+.clad-ba--vertical .clad-ba__layer--after {
+	clip-path: inset(var(--clad-ba-pos, 50%) 0 0 0);
+}
+
+/* Specific enough to beat Elementor's own `.elementor img` rule. */
+.clad-ba .clad-ba__img {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	margin: 0;
+	border-radius: 0;
+	object-fit: cover;
+	pointer-events: none;
+	-webkit-user-drag: none;
+}
+
+.clad-ba__label {
+	position: absolute;
+	max-width: calc(50% - 2 * var(--clad-ba-o));
+	padding: var(--clad-ba-label-padding, 0.35em 0.85em);
+	border: 1px solid var(--clad-ba-tag-line);
+	border-radius: var(--clad-ba-label-radius, var(--clad-pill));
+	background: var(--clad-ba-label-bg, var(--clad-ba-tag));
+	color: var(--clad-ba-label-color, var(--clad-ba-tag-ink));
+	font-size: 0.875em;
+	font-weight: 500;
+	line-height: 1.3;
+	overflow-wrap: break-word;
+	pointer-events: none;
+	transition: opacity 0.2s;
+}
+
+/* Horizontal: before at the start edge, after at the end edge; the position is the height. */
+.clad-ba--horizontal .clad-ba__layer--before .clad-ba__label {
+	inset-inline-start: var(--clad-ba-o);
+}
+
+.clad-ba--horizontal .clad-ba__layer--after .clad-ba__label {
+	inset-inline-end: var(--clad-ba-o);
+}
+
+.clad-ba--horizontal.clad-ba--label-start .clad-ba__label {
+	top: var(--clad-ba-o);
+}
+
+.clad-ba--horizontal.clad-ba--label-center .clad-ba__label {
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.clad-ba--horizontal.clad-ba--label-end .clad-ba__label {
+	bottom: var(--clad-ba-o);
+}
+
+/* Vertical: before at the top, after at the bottom; the position is across. */
+.clad-ba--vertical .clad-ba__label {
+	max-width: calc(100% - 2 * var(--clad-ba-o));
+}
+
+.clad-ba--vertical .clad-ba__layer--before .clad-ba__label {
+	top: var(--clad-ba-o);
+}
+
+.clad-ba--vertical .clad-ba__layer--after .clad-ba__label {
+	bottom: var(--clad-ba-o);
+}
+
+.clad-ba--vertical.clad-ba--label-start .clad-ba__label {
+	inset-inline-start: var(--clad-ba-o);
+}
+
+.clad-ba--vertical.clad-ba--label-center .clad-ba__label {
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.clad-ba--vertical.clad-ba--label-end .clad-ba__label {
+	inset-inline-end: var(--clad-ba-o);
+}
+
+/* Labels on hover show on keyboard focus too, and always on touch screens. */
+.clad-ba--labels-hover .clad-ba__label {
+	opacity: 0;
+}
+
+.clad-ba--labels-hover:hover .clad-ba__label,
+.clad-ba--labels-hover:focus-within .clad-ba__label {
+	opacity: 1;
+}
+
+@media (hover: none) {
+	.clad-ba--labels-hover .clad-ba__label {
+		opacity: 1;
+	}
+}
+
+/* The range input carries the position for keyboards and screen readers; it stays out of
+   sight, and its focus shows on the handle. */
+.clad-ba .clad-ba__range:not(#clad-never) {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	border: 0;
+	white-space: nowrap;
+}
+
+.clad-ba__handle {
+	display: none;
+	position: absolute;
+	background: var(--clad-ba-line-color, var(--clad-ba-line));
+	box-shadow: var(--clad-ba-line-shade);
+	pointer-events: none;
+}
+
+.clad-ba.is-ready .clad-ba__handle {
+	display: block;
+}
+
+.clad-ba--horizontal .clad-ba__handle {
+	top: 0;
+	bottom: 0;
+	inset-inline-start: var(--clad-ba-pos, 50%);
+	width: var(--clad-ba-lw);
+	margin-inline-start: calc(var(--clad-ba-lw) / -2);
+}
+
+.clad-ba--vertical .clad-ba__handle {
+	top: var(--clad-ba-pos, 50%);
+	right: 0;
+	left: 0;
+	height: var(--clad-ba-lw);
+	margin-top: calc(var(--clad-ba-lw) / -2);
+}
+
+.clad-ba__knob {
+	box-sizing: border-box;
+	display: flex;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	align-items: center;
+	justify-content: center;
+	width: var(--clad-ba-knob-size, 44px);
+	height: var(--clad-ba-knob-size, 44px);
+	border: 2px solid var(--clad-ba-knob-line);
+	border-radius: 50%;
+	background: var(--clad-ba-knob-bg, var(--clad-ba-knob));
+	box-shadow: var(--clad-ba-knob-shade);
+	color: var(--clad-ba-knob-color, var(--clad-ba-arrows));
+	transform: translate(-50%, -50%);
+}
+
+.clad-ba__knob svg {
+	width: 55%;
+	height: 55%;
+}
+
+.clad-ba--vertical .clad-ba__knob svg {
+	transform: rotate(90deg);
+}
+
+/* Two rings, light then the accent, so the focus shows on any photo. */
+.clad-ba__range:focus-visible + .clad-ba__handle .clad-ba__knob {
+	outline: 3px solid #fff;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 7px var(--clad-accent);
+}
+
+.clad-ba.is-ready,
+.clad-ba.is-dragging {
+	cursor: ew-resize;
+}
+
+.clad-ba--vertical.is-ready,
+.clad-ba--vertical.is-dragging {
+	cursor: ns-resize;
+}
+
+.clad-ba[data-move="click"].is-ready {
+	cursor: pointer;
+}
+
+/* Dragging: the resize cursor shows on the handle, with a few pixels either side of the line to
+   aim at, and during a drag. A press elsewhere still moves the divider there. */
+.clad-ba[data-move="drag"].is-ready:not(.is-dragging) {
+	cursor: default;
+}
+
+.clad-ba[data-move="drag"] .clad-ba__handle {
+	pointer-events: auto;
+	cursor: ew-resize;
+}
+
+.clad-ba--vertical[data-move="drag"] .clad-ba__handle {
+	cursor: ns-resize;
+}
+
+.clad-ba[data-move="drag"] .clad-ba__handle::before {
+	content: "";
+	position: absolute;
+	inset: 0 -6px;
+}
+
+.clad-ba--vertical[data-move="drag"] .clad-ba__handle::before {
+	inset: -6px 0;
+}
+
+.clad-empty {
+	margin: 0;
+	padding: 1em;
+	border: 1px dashed currentColor;
+	opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.clad-ba__label {
+		transition: none;
+	}
+}
+
+@media print {
+	.clad-ba__handle {
+		display: none !important;
+	}
+}

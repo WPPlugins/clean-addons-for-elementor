@@ -1,0 +1,17 @@
+/* Steps, Outline design (spec §3.7): drawn with lines. Markers as rings in the accent on the
+   surface colour, filled with a pale tint on hover, labels as outlined tags with small corners.
+   Loaded after steps.css, only where the design is chosen. It changes tokens only, on .clad-steps
+   itself, so the Style tab still wins and no other widget in Outline is touched. */
+.clad-design-outline .clad-steps {
+	--clad-pill: 0.375rem;
+	--clad-steps-d-mark: var(--clad-surface);
+	--clad-steps-d-mark-hover: var(--clad-tint);
+	--clad-steps-d-mark-line: var(--clad-accent);
+	--clad-steps-d-now-line: var(--clad-accent);
+	--clad-steps-d-tag: transparent;
+	--clad-steps-d-tag-line: currentColor;
+}
+
+.clad-scheme-dark.clad-design-outline .clad-steps {
+	--clad-steps-d-mark-line: var(--clad-accent-ink);
+}

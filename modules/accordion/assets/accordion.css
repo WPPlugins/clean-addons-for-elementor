@@ -1,0 +1,273 @@
+/* Accordion and FAQ (docs/widgets/accordion.md), in the design language (spec §3.7). This is Soft,
+   the default: separate white cards with a thin border and a soft shadow, the icon on a pale accent
+   circle. Fonts come from the theme. accordion-outline.css and accordion-solid.css change only the
+   --clad-acc-d-* tokens below, so a Style control's own property always wins.
+
+   Each item is a <details>: the browser opens and closes it, with no script. */
+.clad-acc {
+	--clad-acc-d-bg: var(--clad-surface);
+	--clad-acc-d-open-bg: var(--clad-surface);
+	--clad-acc-d-line: var(--clad-line);
+	--clad-acc-d-shadow: var(--clad-shadow);
+	--clad-acc-d-radius: var(--clad-radius-sm);
+	--clad-acc-d-inner-radius: var(--clad-acc-radius, var(--clad-acc-d-radius));
+	--clad-acc-d-gap: 0.75rem;
+	--clad-acc-d-overlap: 0px;
+	--clad-acc-d-hover: var(--clad-tint);
+	--clad-acc-d-open-ink: var(--clad-ink);
+	--clad-acc-d-icon-bg: var(--clad-tint);
+	--clad-acc-d-icon-ink: var(--clad-accent-ink);
+	--clad-acc-d-icon-ring: 0px;
+	--clad-acc-d-icon-hover: color-mix(in srgb, var(--clad-acc-icon-bg, var(--clad-acc-d-icon-bg)) 82%, currentColor);
+	--clad-acc-d-indent: 1.25em;
+	display: flex;
+	flex-direction: column;
+	gap: var(--clad-acc-gap, var(--clad-acc-d-gap));
+	color: var(--clad-ink);
+	interpolate-size: allow-keywords;
+}
+
+.clad-acc--icon-start {
+	--clad-acc-d-indent: calc(2em + var(--clad-acc-icon-size, 1.75em));
+}
+
+.clad-acc__item {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	overflow: clip;
+	border: var(--clad-acc-line-width, 1px) solid var(--clad-acc-line, var(--clad-acc-d-line));
+	border-radius: var(--clad-acc-d-inner-radius);
+	background: var(--clad-acc-bg, var(--clad-acc-d-bg));
+	box-shadow: var(--clad-acc-d-shadow);
+}
+
+/* Joined items (Outline) share their borders and round only the outer corners. The schema's
+   script element may follow the last item, so these count items by type. */
+.clad-acc__item + .clad-acc__item {
+	margin-block-start: calc(-1 * var(--clad-acc-d-overlap));
+}
+
+.clad-acc__item:first-of-type {
+	border-start-start-radius: var(--clad-acc-radius, var(--clad-acc-d-radius));
+	border-start-end-radius: var(--clad-acc-radius, var(--clad-acc-d-radius));
+}
+
+.clad-acc__item:last-of-type {
+	border-end-start-radius: var(--clad-acc-radius, var(--clad-acc-d-radius));
+	border-end-end-radius: var(--clad-acc-radius, var(--clad-acc-d-radius));
+}
+
+.clad-acc__item[open] {
+	background: var(--clad-acc-open-bg, var(--clad-acc-bg, var(--clad-acc-d-open-bg)));
+}
+
+.clad-acc .clad-acc__title {
+	display: flex;
+	align-items: center;
+	gap: 0.75em;
+	margin: 0;
+	padding: var(--clad-acc-title-padding, 1em 1.25em);
+	color: var(--clad-acc-title-ink, var(--clad-ink));
+	list-style: none;
+	cursor: pointer;
+	transition: background-color 0.2s;
+}
+
+.clad-acc__title::-webkit-details-marker {
+	display: none;
+}
+
+/* A closed item is only its title, so the hover tint fills the card with even space around the
+   text. On an open item it would be a band sitting right on the answer, so there only the icon
+   answers the pointer. It does so on every item, so it never fades into the tint: its circle
+   deepens by a share of its own ink (Solid: of black), whatever colours are chosen. */
+.clad-acc .clad-acc__item:not([open]) > .clad-acc__title:hover {
+	background: var(--clad-acc-hover-bg, var(--clad-acc-d-hover));
+}
+
+.clad-acc .clad-acc__title:hover .clad-acc__icon {
+	background: var(--clad-acc-d-icon-hover);
+}
+
+/* Inside the item, which clips, so the ring is drawn within the title. Stated here too: some packs
+   take the outline off every focused control, site-wide. */
+.clad-acc .clad-acc__item > .clad-acc__title:focus-visible {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: -4px;
+	border-radius: inherit;
+}
+
+.clad-acc .clad-acc__heading {
+	flex: 1;
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	color: inherit;
+	font-size: 1.0625em;
+	font-weight: 600;
+	line-height: 1.4;
+	overflow-wrap: break-word;
+}
+
+.clad-acc__item[open] > .clad-acc__title {
+	color: var(--clad-acc-title-open-ink, var(--clad-acc-title-ink, var(--clad-acc-d-open-ink)));
+}
+
+/* The icon: a circle with an arrow or a plus drawn in it, which turns as the item opens. */
+.clad-acc__icon {
+	position: relative;
+	box-sizing: border-box;
+	flex: none;
+	inline-size: var(--clad-acc-icon-size, 1.75em);
+	block-size: var(--clad-acc-icon-size, 1.75em);
+	border: var(--clad-acc-d-icon-ring) solid;
+	border-radius: 50%;
+	background: var(--clad-acc-icon-bg, var(--clad-acc-d-icon-bg));
+	color: var(--clad-acc-icon-ink, var(--clad-acc-d-icon-ink));
+	transition: background-color 0.2s;
+}
+
+.clad-acc--icon-start .clad-acc__icon {
+	order: -1;
+}
+
+.clad-acc__icon::before,
+.clad-acc__icon::after {
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	content: "";
+	transition: transform var(--clad-acc-speed, 0.25s);
+}
+
+.clad-acc--icon-chevron .clad-acc__icon::before {
+	inline-size: 32%;
+	block-size: 32%;
+	border-block-end: 2px solid;
+	border-inline-end: 2px solid;
+	transform: translateY(-18%) rotate(45deg);
+}
+
+.clad-acc--icon-chevron [open] .clad-acc__icon::before {
+	transform: translateY(18%) rotate(225deg);
+}
+
+.clad-acc--icon-plus .clad-acc__icon::before,
+.clad-acc--icon-plus .clad-acc__icon::after {
+	inline-size: 46%;
+	block-size: 2px;
+	border-radius: 1px;
+	background: currentColor;
+}
+
+.clad-acc--icon-plus .clad-acc__icon::after {
+	transform: rotate(90deg);
+}
+
+.clad-acc--icon-plus [open] .clad-acc__icon::after {
+	transform: rotate(90deg) scaleX(0);
+}
+
+.clad-acc .clad-acc__content {
+	padding: var(--clad-acc-content-padding, 0 1.25em 1.25em var(--clad-acc-d-indent));
+	color: var(--clad-acc-content-ink, var(--clad-ink));
+}
+
+/* Right to left, the answer lines up with the title past the icon on the right. A padding set in the
+   Style tab is the same on both sides, as Elementor's own are. */
+.clad-acc .clad-acc__content:dir(rtl) {
+	padding: var(--clad-acc-content-padding, 0 var(--clad-acc-d-indent) 1.25em 1.25em);
+}
+
+.clad-acc__content > :first-child {
+	margin-block-start: 0;
+}
+
+.clad-acc__content > :last-child {
+	margin-block-end: 0;
+}
+
+/* Opening and closing slide where the browser can animate to a height of auto. */
+.clad-acc__item::details-content {
+	block-size: 0;
+	overflow-y: clip;
+	transition: block-size var(--clad-acc-speed, 0.25s) ease, content-visibility var(--clad-acc-speed, 0.25s) allow-discrete;
+}
+
+.clad-acc__item[open]::details-content {
+	block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.clad-acc .clad-acc__title,
+	.clad-acc__icon,
+	.clad-acc__icon::before,
+	.clad-acc__icon::after,
+	.clad-acc__item::details-content {
+		transition: none;
+	}
+}
+
+@media print {
+	.clad-acc__icon {
+		display: none;
+	}
+}
+
+/* The search box (shown by accordion.js), and how many items match. */
+.clad-acc__search {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5em;
+}
+
+.clad-acc__search[hidden],
+.clad-acc__item[hidden] {
+	display: none;
+}
+
+/* Themes space, colour and weigh labels: this one follows the search box, like the text round it. */
+.clad-acc .clad-acc__search-box {
+	margin: 0;
+	color: inherit;
+	font-weight: inherit;
+}
+
+/* :not(#clad-never): spec §4. */
+.clad-acc .clad-acc__search-input:not(#clad-never) {
+	box-sizing: border-box;
+	inline-size: 100%;
+	margin: 0;
+	padding: 0.75em 1em;
+	border: 1px solid var(--clad-line);
+	border-radius: var(--clad-acc-radius, var(--clad-acc-d-radius));
+	background: var(--clad-surface);
+	box-shadow: none;
+	color: var(--clad-ink);
+	font: inherit;
+}
+
+.clad-acc .clad-acc__search-input:focus-visible {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: 2px;
+}
+
+.clad-acc .clad-acc__found {
+	margin: 0;
+	color: var(--clad-ink-soft);
+	font-size: 0.875em;
+}
+
+.clad-acc .clad-acc__found:empty {
+	display: none;
+}
+
+.clad-acc__sr {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

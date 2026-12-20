@@ -1,0 +1,435 @@
+/* Post Grid (docs/widgets/post-grid.md), in Soft, the default design (spec §3.7). The other
+   designs change only the --clad-posts-d-* tokens below, so a Style control always wins.
+
+   Each card stacks its own parts, with no room held for a part it doesn't show (owner,
+   2026-11-16). Cards in a row are as tall as the tallest, "Read more" level at their foot. */
+.clad-posts {
+	--clad-posts-d-bg: var(--clad-surface);
+	--clad-posts-d-line: var(--clad-line);
+	--clad-posts-d-hover-line: var(--clad-line);
+	--clad-posts-d-shadow: var(--clad-shadow);
+	--clad-posts-d-shadow-up: var(--clad-shadow-up);
+	--clad-posts-d-radius: var(--clad-radius);
+	--clad-posts-d-mat: 0px;
+	--clad-posts-d-image-radius: 0px;
+	--clad-posts-d-tile: var(--clad-tint);
+	--clad-posts-d-badge-bg: var(--clad-tint);
+	--clad-posts-d-badge-ink: var(--clad-accent-ink);
+	--clad-posts-d-badge-line: transparent;
+	--clad-posts-d-page-bg: var(--clad-surface);
+	--clad-posts-d-page-ink: var(--clad-ink);
+	--clad-posts-d-page-line: var(--clad-line);
+	--clad-posts-d-now-bg: var(--clad-accent);
+	--clad-posts-d-now-ink: var(--clad-on-accent);
+	--clad-posts-d-load-bg: var(--clad-tint);
+	--clad-posts-d-load-ink: var(--clad-accent-ink);
+	--clad-posts-d-load-line: transparent;
+	--clad-posts-pad: var(--clad-posts-padding, 1.5em);
+	position: relative;
+	color: var(--clad-ink);
+	/* A page link opens at the grid (#its-id): a little room above it, for a fixed header. */
+	scroll-margin-top: 5rem;
+}
+
+.clad-posts__items {
+	display: grid;
+	grid-template-columns: repeat(var(--clad-posts-columns, 3), minmax(0, 1fr));
+	gap: var(--clad-posts-gap, 1.5rem);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.clad-posts__item {
+	display: flex;
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.clad-posts__card {
+	position: relative;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-inline-size: 0;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0 var(--clad-posts-pad) var(--clad-posts-pad);
+	overflow: clip;
+	border: var(--clad-posts-line-width, 1px) solid var(--clad-posts-line, var(--clad-posts-d-line));
+	border-radius: var(--clad-posts-radius, var(--clad-posts-d-radius));
+	background: var(--clad-posts-bg, var(--clad-posts-d-bg));
+	box-shadow: var(--clad-posts-d-shadow);
+	transition: border-color 0.2s;
+}
+
+.clad-posts--image-none .clad-posts__card {
+	padding-block-start: var(--clad-posts-pad);
+}
+
+.clad-posts__card:hover {
+	border-color: var(--clad-posts-hover-line, var(--clad-posts-line, var(--clad-posts-d-hover-line)));
+}
+
+/* The image, cropped to its shape; a quiet tile of the same shape for a post without one. */
+.clad-posts__media {
+	position: relative;
+	flex: none;
+	aspect-ratio: var(--clad-posts-ratio, 3 / 2);
+	/* Across the card, out to its edges, or inside them by the design's mat. */
+	margin: var(--clad-posts-d-mat) calc(var(--clad-posts-d-mat) - var(--clad-posts-pad)) var(--clad-posts-pad);
+	overflow: hidden;
+	border-radius: var(--clad-posts-image-radius, var(--clad-posts-d-image-radius));
+	background: var(--clad-posts-tile, var(--clad-posts-d-tile));
+}
+
+.clad-posts__frame {
+	display: block;
+	block-size: 100%;
+}
+
+.clad-posts .clad-posts__image {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	max-inline-size: none;
+	margin: 0;
+	border-radius: 0;
+	object-fit: cover;
+}
+
+/* The text, its parts one under another; "Read more" at the foot. */
+.clad-posts__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-inline-size: 0;
+}
+
+.clad-posts .clad-posts__tax,
+.clad-posts .clad-posts__title,
+.clad-posts .clad-posts__meta,
+.clad-posts .clad-posts__excerpt,
+.clad-posts .clad-posts__action {
+	margin: 0;
+	overflow-wrap: break-word;
+}
+
+.clad-posts .clad-posts__tax {
+	margin-block-end: 0.75em;
+}
+
+.clad-posts__badge {
+	display: inline-block;
+	padding: 0.3em 0.8em;
+	border: 1px solid var(--clad-posts-d-badge-line);
+	border-radius: var(--clad-pill);
+	background: var(--clad-posts-badge-bg, var(--clad-posts-d-badge-bg));
+	color: var(--clad-posts-badge-ink, var(--clad-posts-d-badge-ink));
+	font-size: 0.8125em;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.clad-posts__badge--over {
+	position: absolute;
+	inset-block-start: 0.75rem;
+	inset-inline-start: 0.75rem;
+	max-inline-size: calc(100% - 1.5rem);
+	box-sizing: border-box;
+}
+
+.clad-posts .clad-posts__title {
+	color: var(--clad-posts-title-color, var(--clad-ink));
+	font-size: 1.1875em;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.clad-posts .clad-posts__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.clad-posts .clad-posts__title a:hover,
+.clad-posts--card .clad-posts__card:hover .clad-posts__title a {
+	color: var(--clad-posts-title-hover, var(--clad-posts-title-color, var(--clad-ink)));
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+.clad-posts .clad-posts__meta {
+	display: flex;
+	flex-wrap: wrap;
+	/* Each detail has its dot in the space before it; the start of every line is clipped, so a line
+	   never begins with a dot. */
+	margin-block-start: 0.5em;
+	margin-inline-start: -1em;
+	clip-path: inset(0 0 0 1em);
+	color: var(--clad-posts-meta-color, var(--clad-ink-soft));
+	/* Well below the text (four fifths of it) and in italics, so it reads as details (owner,
+	   2026-11-16). */
+	font-size: 0.75em;
+	font-style: italic;
+	line-height: 1.5;
+}
+
+.clad-posts__detail {
+	position: relative;
+	margin-inline-start: 1em;
+}
+
+.clad-posts__detail::before {
+	content: "·" / "";
+	position: absolute;
+	inset-inline-start: -0.65em;
+}
+
+.clad-posts .clad-posts__meta:dir(rtl) {
+	clip-path: inset(0 1em 0 0);
+}
+
+.clad-posts .clad-posts__excerpt {
+	margin-block-start: 0.75em;
+	color: var(--clad-posts-excerpt-color, var(--clad-ink-soft));
+	font-size: 0.9375em;
+	line-height: 1.6;
+}
+
+.clad-posts .clad-posts__action {
+	margin-block-start: auto;
+	padding-block-start: 1.25em;
+}
+
+.clad-posts .clad-posts__more {
+	color: var(--clad-posts-more-color, var(--clad-accent-ink));
+	font-size: 0.9375em;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.clad-posts .clad-posts__more::after {
+	content: "→" / "";
+	display: inline-block;
+	margin-inline-start: 0.4em;
+	transition: transform 0.2s;
+}
+
+/* Arrow characters don't turn round right to left. */
+.clad-posts .clad-posts__more:dir(rtl)::after {
+	content: "←" / "";
+	--clad-posts-nudge: -0.2em;
+}
+
+.clad-posts .clad-posts__more:hover,
+.clad-posts--card .clad-posts__card:hover .clad-posts__more {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/* The whole card as the link: the title's link covers it, and the card shows the keyboard's ring. */
+.clad-posts--card .clad-posts__link--card::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+.clad-posts.clad-posts--card .clad-posts__link--card:focus-visible {
+	outline: none;
+}
+
+.clad-posts--card .clad-posts__card:has(.clad-posts__link--card:focus-visible) {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: 2px;
+}
+
+/* Hover effects move the card, so they're for a mouse, and for visitors happy with motion. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.clad-posts-hover-lift .clad-posts__card,
+	.clad-posts-hover-grow .clad-posts__card {
+		transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s;
+	}
+
+	.clad-posts-hover-lift .clad-posts__card:is(:hover, :has(:focus-visible)) {
+		box-shadow: var(--clad-posts-d-shadow-up);
+		transform: translateY(-0.1em);
+	}
+
+	.clad-posts-hover-grow .clad-posts__card:is(:hover, :has(:focus-visible)) {
+		transform: scale(1.015);
+	}
+
+	.clad-posts__card:hover .clad-posts__more::after {
+		transform: translateX(var(--clad-posts-nudge, 0.2em));
+	}
+}
+
+/* The image beside the text, inside the card's padding; above it once the card is narrow. */
+.clad-posts--image-side .clad-posts__item {
+	container-type: inline-size;
+}
+
+.clad-posts--image-side .clad-posts__card {
+	flex-direction: row;
+	column-gap: var(--clad-posts-pad);
+	align-items: flex-start;
+	padding-block-start: var(--clad-posts-pad);
+}
+
+.clad-posts--image-side .clad-posts__media {
+	flex: 0 0 var(--clad-posts-image-width, 40%);
+	margin: 0;
+	border-radius: var(--clad-posts-image-radius, var(--clad-radius-sm));
+}
+
+.clad-posts--image-side .clad-posts__body {
+	align-self: stretch;
+}
+
+@container (max-width: 28rem) {
+	.clad-posts--image-side .clad-posts__card {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.clad-posts--image-side .clad-posts__media {
+		flex-basis: auto;
+		margin: 0 0 var(--clad-posts-pad);
+	}
+}
+
+/* More posts: numbered pages, or "Load more". */
+.clad-posts__pages,
+.clad-posts .clad-posts__load-row {
+	display: flex;
+	justify-content: var(--clad-posts-pages-align, center);
+	margin: 2rem 0 0;
+}
+
+.clad-posts__numbers {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: inherit;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Hovered and focused too (spec §4). */
+.clad-posts .clad-posts__page,
+.clad-posts .clad-posts__page:is(:hover, :focus) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-inline-size: 2.5em;
+	min-block-size: 2.5em;
+	padding: 0 0.75em;
+	border: 1px solid var(--clad-posts-d-page-line);
+	border-radius: var(--clad-pill);
+	background: var(--clad-posts-page-bg, var(--clad-posts-d-page-bg));
+	box-shadow: none;
+	color: var(--clad-posts-page-ink, var(--clad-posts-d-page-ink));
+	font-size: 0.9375em;
+	font-weight: 600;
+	line-height: 1;
+	text-decoration: none;
+	transition: background-color 0.15s, border-color 0.15s;
+}
+
+/* Linkless buttons, without the theme's button look. */
+.clad-posts button.clad-posts__page,
+.clad-posts button.clad-posts__load {
+	margin: 0;
+	font-family: inherit;
+	letter-spacing: inherit;
+	text-transform: none;
+	cursor: pointer;
+}
+
+.clad-posts .clad-posts__page:not(.is-current):hover {
+	border-color: var(--clad-accent);
+}
+
+.clad-posts .clad-posts__page.is-current {
+	border-color: transparent;
+	background: var(--clad-posts-now-bg, var(--clad-posts-d-now-bg));
+	color: var(--clad-posts-now-ink, var(--clad-posts-d-now-ink));
+	cursor: default;
+}
+
+.clad-posts__gap {
+	color: var(--clad-ink-soft);
+}
+
+.clad-posts .clad-posts__load,
+.clad-posts .clad-posts__load:is(:hover, :focus) {
+	display: inline-block;
+	padding: 0.75em 1.6em;
+	border: 1px solid var(--clad-posts-d-load-line);
+	border-radius: var(--clad-pill);
+	background: var(--clad-posts-now-bg, var(--clad-posts-d-load-bg));
+	box-shadow: none;
+	color: var(--clad-posts-now-ink, var(--clad-posts-d-load-ink));
+	font-size: 0.9375em;
+	font-weight: 600;
+	line-height: 1.3;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.15s, filter 0.15s;
+}
+
+.clad-posts .clad-posts__load:hover {
+	filter: brightness(0.95);
+}
+
+.clad-posts.is-loading .clad-posts__load {
+	opacity: 0.6;
+	cursor: progress;
+}
+
+.clad-posts.is-loading .clad-posts__items {
+	opacity: 0.6;
+}
+
+/* Linkless buttons wait for the script. */
+.clad-posts .clad-posts__pages[hidden],
+.clad-posts .clad-posts__load-row[hidden] {
+	display: none;
+}
+
+.clad-posts .clad-posts__page:focus-visible,
+.clad-posts .clad-posts__load:focus-visible,
+.clad-posts .clad-posts__link:focus-visible {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: 2px;
+}
+
+/* Read by screen readers only. Inside the positioned card, so it never widens the page. */
+.clad-posts__sr {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.clad-posts .clad-posts__status {
+	margin: 0;
+}
+
+@media print {
+	.clad-posts__pages,
+	.clad-posts__load-row {
+		display: none;
+	}
+}

@@ -1,0 +1,37 @@
+/* Document viewer, Solid design (spec §3.7): flat filled shapes. The viewer on a pale tint of the accent
+   with no border (a small lift in the light scheme), the toolbars filled with the accent, white icons, filled fields, and a flat
+   page. Loaded after document.css, only where the design is chosen. It changes design tokens and our own
+   fallbacks, never a property a Style control writes, so the Style tab still wins. */
+.clad-design-solid :is(.clad-document, .clad-embed) {
+	--clad-shadow: var(--clad-solid-lift);
+	--clad-radius: 1rem;
+	--clad-radius-sm: 0.5rem;
+	--clad-pill: 0.5rem;
+}
+
+.clad-design-solid :is(.clad-document, .clad-embed) {
+	--clad-document-paper: color-mix(in srgb, var(--clad-accent) 7%, var(--clad-surface));
+	--clad-document-frame: transparent;
+	--clad-document-back: color-mix(in srgb, var(--clad-accent) 13%, var(--clad-surface));
+	--clad-document-bar: var(--clad-accent);
+	--clad-document-bar-ink: var(--clad-on-accent);
+	--clad-document-hover: color-mix(in srgb, currentcolor 16%, transparent);
+	--clad-document-press: var(--clad-on-accent);
+	--clad-document-press-ink: var(--clad-accent-ink);
+	--clad-document-field-line: transparent;
+	--clad-document-ring: currentcolor;
+	--clad-document-sheet: none;
+}
+
+.clad-scheme-dark.clad-design-solid :is(.clad-document, .clad-embed) {
+	--clad-document-paper: color-mix(in srgb, var(--clad-accent) 10%, var(--clad-surface));
+	--clad-document-back: color-mix(in srgb, var(--clad-accent) 18%, var(--clad-surface));
+	--clad-document-press-ink: var(--clad-accent);
+}
+
+/* In the side panel, on the tint: hovers and the open tab in the accent. */
+.clad-design-solid .clad-document__side {
+	--clad-document-hover: var(--clad-tint-strong);
+	--clad-document-press: var(--clad-accent);
+	--clad-document-press-ink: var(--clad-on-accent);
+}

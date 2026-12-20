@@ -1,0 +1,40 @@
+/* Timeline, Solid design (spec §3.7): flat filled shapes. Cards in a pale tint of the accent with no
+   border (a small lift in the light scheme), markers filled with their colour, labels as plain bold text, filled arrows.
+   Loaded after timeline.css, only where the design is chosen. It changes design tokens and our own
+   fallbacks, never a property a Style control writes, so the Style tab still wins. */
+.clad-design-solid .clad-timeline {
+	--clad-shadow: var(--clad-solid-lift);
+	--clad-shadow-up: var(--clad-solid-lift);
+	--clad-radius: 1rem;
+	--clad-pill: 0.75rem;
+}
+
+.clad-design-solid .clad-timeline__card {
+	border-color: var(--clad-timeline-card-border, transparent);
+	background: var(--clad-timeline-card-bg, color-mix(in srgb, var(--clad-accent) 7%, var(--clad-surface)));
+}
+
+.clad-design-solid .clad-timeline__marker,
+.clad-design-solid .clad-timeline__item:is(:hover, :focus-within) .clad-timeline__marker {
+	background: var(--clad-timeline-marker-bg, var(--clad-timeline-marker-now));
+	color: var(--clad-on-accent);
+}
+
+/* The label keeps its height, so it stays centred on the marker. */
+.clad-design-solid .clad-timeline__tag {
+	padding-inline: 0;
+	background: none;
+}
+
+.clad-design-solid .clad-timeline__arrow,
+.clad-design-solid .clad-timeline__arrow:is(:hover, :focus) {
+	border-radius: var(--clad-pill);
+	background: var(--clad-timeline-arrow-bg, var(--clad-accent));
+	color: var(--clad-timeline-arrow-color, var(--clad-on-accent));
+	box-shadow: none;
+}
+
+.clad-design-solid .clad-timeline__arrow:hover {
+	background: var(--clad-timeline-arrow-hover-bg, color-mix(in srgb, var(--clad-accent) 85%, #000));
+	color: var(--clad-timeline-arrow-hover-color, var(--clad-on-accent));
+}

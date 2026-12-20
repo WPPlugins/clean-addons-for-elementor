@@ -1,0 +1,68 @@
+/* Comparison table, Outline design (spec §3.7): drawn with lines. A framed table with the soft shadow
+   and small corners, a line between columns as well as rows, the highlighted plan's column edged in
+   the accent, an outlined badge and outlined buttons, and plain ticks. Loaded after comparison.css,
+   only where the design is chosen. It changes design tokens and our own fallbacks, never a property
+   a Style control writes, so the Style tab still wins. */
+.clad-design-outline .clad-comparison {
+	--clad-radius: 0.5rem;
+	--clad-radius-sm: 0.375rem;
+	--clad-pill: 0.375rem;
+}
+
+.clad-design-outline .clad-comparison__table > * > tr > :nth-child(n + 2) {
+	border-inline-start: 1px solid var(--clad-comparison-line, var(--clad-line));
+}
+
+/* The highlighted column: no wash, a 2px accent line on each side instead. */
+.clad-design-outline .clad-comparison__table > * > tr > .is-highlighted {
+	background: var(--clad-comparison-highlight-bg, none);
+}
+
+.clad-design-outline .clad-comparison__table > * > tr > .is-highlighted,
+.clad-design-outline .clad-comparison__table > * > tr > .is-highlighted + * {
+	border-inline-start: 2px solid var(--clad-accent);
+}
+
+.clad-design-outline .clad-comparison__table > * > tr > .is-highlighted:last-child {
+	border-inline-end: 2px solid var(--clad-accent);
+}
+
+.clad-design-outline .clad-comparison__badge {
+	border: 2px solid var(--clad-accent);
+	background: var(--clad-surface);
+	color: var(--clad-comparison-badge-color, var(--clad-accent-ink));
+}
+
+.clad-design-outline .clad-comparison .clad-comparison__button {
+	border: 1px solid var(--clad-accent);
+	background: var(--clad-comparison-button-bg, none);
+}
+
+.clad-design-outline .clad-comparison .clad-comparison__button:hover {
+	background: var(--clad-comparison-button-hover-bg, var(--clad-tint));
+}
+
+.clad-design-outline .clad-comparison .is-highlighted .clad-comparison__button {
+	background: var(--clad-comparison-button-bg, var(--clad-accent));
+}
+
+.clad-design-outline .clad-comparison .is-highlighted .clad-comparison__button:hover {
+	background: var(--clad-comparison-button-hover-bg, color-mix(in srgb, var(--clad-accent) 85%, #000));
+}
+
+.clad-design-outline .clad-comparison__table > tbody > .clad-comparison__group > th {
+	background: var(--clad-comparison-group-bg, none);
+}
+
+.clad-design-outline .clad-comparison__mark {
+	background: none;
+}
+
+.clad-design-outline .clad-comparison__mark svg {
+	width: 75%;
+	height: 75%;
+}
+
+.clad-design-outline .clad-comparison__switch {
+	border-radius: 0.5rem;
+}

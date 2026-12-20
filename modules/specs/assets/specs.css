@@ -1,0 +1,320 @@
+/* Specs list (docs/widgets/specs.md), in the design language (spec §3.7). This is Soft, the default:
+   in the table and stacked layouts each group is a white card with a thin border and a soft shadow,
+   its heading the card's title and lines between rows; in the cards layout each row is a small card.
+   Labels are in the soft grey, values in ink, and "Show more" is a pale pill. Fonts come from the
+   theme. specs-outline.css and specs-solid.css change only the --clad-specs-d-* tokens and the shared
+   radius and shadow, on .clad-specs itself, so a Style control's own property always wins. */
+.clad-specs {
+	--clad-specs-d-card: var(--clad-surface);
+	--clad-specs-d-edge: var(--clad-line);
+	--clad-specs-d-head: transparent;
+	--clad-specs-d-head-ink: var(--clad-ink);
+	--clad-specs-d-head-line: var(--clad-line);
+	--clad-specs-d-head-lw: 1px;
+	--clad-specs-d-rule: var(--clad-line);
+	--clad-specs-d-rule-w: 1px;
+	--clad-specs-d-stripe: transparent;
+	--clad-specs-d-btn: var(--clad-tint);
+	--clad-specs-d-btn-hover: var(--clad-tint-strong);
+	--clad-specs-d-btn-ink: var(--clad-accent-ink);
+	--clad-specs-d-btn-line: transparent;
+	--clad-specs-d-row: transparent;
+	--clad-specs-d-row-even: var(--clad-specs-d-stripe);
+	--clad-specs-d-yes: var(--clad-accent-ink);
+	--clad-specs-d-yes-bg: var(--clad-tint);
+	--clad-specs-d-yes-line: transparent;
+	--clad-specs-pad: 0.75em 1.25em;
+	display: grid;
+	grid-template-columns: repeat(var(--clad-specs-columns, 1), minmax(0, 1fr));
+	gap: var(--clad-specs-group-gap, 1.5em) 2em;
+	align-items: start;
+	color: var(--clad-ink);
+	overflow-wrap: anywhere;
+	/* As wide as its column, also when measured: on phones Elementor wraps every flex container,
+	   and Chrome then sizes a wrapped widget's height at its content's width before stretching it,
+	   which left a blank space under the cards (2026-11-30). The percentage keeps it in its column. */
+	width: 100vw;
+	max-width: 100%;
+}
+
+.clad-specs__group {
+	min-width: 0;
+}
+
+/* Table and stacked: the group is a card. It clips its rows and heading to its corners. */
+.clad-specs:not(.clad-specs--cards) .clad-specs__group {
+	overflow: clip;
+	border: 1px solid var(--clad-specs-card-border, var(--clad-specs-d-edge));
+	border-radius: var(--clad-specs-card-radius, var(--clad-radius));
+	background: var(--clad-specs-card-bg, var(--clad-specs-d-card));
+	box-shadow: var(--clad-shadow);
+}
+
+/* The tag says what a heading is to the page, and themes size tags very differently, so its size
+   follows the text around it until the Style tab says otherwise. */
+.clad-specs .clad-specs__heading {
+	margin: 0;
+	padding: var(--clad-specs-pad);
+	border-block-end: var(--clad-specs-d-head-lw) solid var(--clad-specs-d-head-line);
+	background: var(--clad-specs-d-head);
+	color: var(--clad-specs-heading-color, var(--clad-specs-d-head-ink));
+	font-size: 1.05em;
+	font-weight: 600;
+}
+
+.clad-specs__list {
+	margin: 0;
+	padding: 0;
+}
+
+.clad-specs__row {
+	padding: var(--clad-specs-row-padding, var(--clad-specs-pad));
+	border-radius: var(--clad-specs-radius, 0);
+	background: var(--clad-specs-row-bg, var(--clad-specs-d-row));
+}
+
+.clad-specs__row:nth-child(even) {
+	background: var(--clad-specs-stripe-bg, var(--clad-specs-row-bg, var(--clad-specs-d-row-even)));
+}
+
+.clad-specs__row:hover {
+	background: var(--clad-specs-row-hover-bg, var(--clad-specs-row-bg, var(--clad-specs-d-row)));
+}
+
+.clad-specs__row:nth-child(even):hover {
+	background: var(--clad-specs-row-hover-bg, var(--clad-specs-stripe-bg, var(--clad-specs-row-bg, var(--clad-specs-d-row-even))));
+}
+
+/* A line between rows, never above the first, so none doubles the heading's line or the card's edge. */
+.clad-specs:not(.clad-specs--cards) .clad-specs__row + .clad-specs__row {
+	border-block-start: var(--clad-specs-d-rule-w) solid var(--clad-specs-divider, var(--clad-specs-d-rule));
+}
+
+.clad-specs__label,
+.clad-specs__value {
+	margin: 0;
+}
+
+/* Themes set terms in bold, which would weigh the label over its value. */
+.clad-specs__label {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	color: var(--clad-specs-label-color, var(--clad-ink-soft));
+	font-weight: inherit;
+}
+
+.clad-specs__value {
+	color: var(--clad-specs-value-color, var(--clad-ink));
+	font-weight: 500;
+}
+
+.clad-specs__note {
+	display: block;
+	color: var(--clad-specs-note-color, var(--clad-ink-soft));
+	font-size: 0.875em;
+	font-weight: 400;
+}
+
+.clad-specs__icon {
+	display: inline-flex;
+	flex: none;
+	font-size: var(--clad-specs-icon-size, 1em);
+	color: var(--clad-specs-icon-color, var(--clad-accent-ink));
+}
+
+.clad-specs__icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+/* Yes and no: a check in a circle (its border is always there, so designs never change its size),
+   and a quieter cross. The word is read out when the mark stands alone. */
+.clad-specs__mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 1.4em;
+	block-size: 1.4em;
+	margin-inline-end: 0.4em;
+	border: 1px solid var(--clad-specs-d-yes-line);
+	border-radius: 50%;
+	background: var(--clad-specs-yes-bg, var(--clad-specs-d-yes-bg));
+	color: var(--clad-specs-yes-color, var(--clad-specs-d-yes));
+	vertical-align: -0.35em;
+}
+
+.clad-specs__mark svg {
+	width: 0.95em;
+	height: 0.95em;
+}
+
+/* Next to text, the mark takes a column so wrapped lines and the note hang beside it, and the row
+   lines up on the text's baseline. */
+.clad-specs__value--marked {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: 0.4em;
+}
+
+.clad-specs__value--marked .clad-specs__mark {
+	margin: 0.05em 0 0;
+}
+
+.clad-specs__value--marked .clad-specs__text {
+	align-self: baseline;
+}
+
+.clad-specs__value--marked .clad-specs__note {
+	grid-column: 2;
+}
+
+.clad-specs .clad-specs__mark--no {
+	border-color: transparent;
+	background: none;
+	color: var(--clad-specs-no-color, var(--clad-ink-soft));
+}
+
+.clad-specs__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Links are always underlined: next to plain text, colour alone doesn't show them (WCAG 1.4.1).
+   The class is doubled to beat themes' and kits' link colours. */
+.clad-specs .clad-specs__link {
+	color: var(--clad-specs-link-color, inherit);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.15em;
+}
+
+.clad-specs .clad-specs__link:hover {
+	color: var(--clad-specs-link-hover-color, var(--clad-accent-ink));
+}
+
+/* Table: label and value side by side. By default the label column never drops below 7.5em, or half
+   the row where that's less, so on phones a label and its icon keep whole words ("Charging" broke
+   mid-word at 40%, found in the bar check). A width set in the Style tab is used as it is. */
+.clad-specs--table .clad-specs__row {
+	display: grid;
+	grid-template-columns: var(--clad-specs-label-width, max(40%, min(7.5em, 50%))) minmax(0, 1fr);
+	gap: 1em;
+	align-items: baseline;
+}
+
+.clad-specs--table .clad-specs__label {
+	align-self: start;
+}
+
+/* Stacked: the value under its label. */
+.clad-specs--list .clad-specs__value {
+	margin-block-start: 0.15em;
+}
+
+/* Cards: one small card per row; the group's heading sits above them, on the page. */
+.clad-specs--cards .clad-specs__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(10em, 1fr));
+	gap: var(--clad-specs-card-gap, 0.75em);
+}
+
+.clad-specs.clad-specs--cards .clad-specs__heading {
+	margin-block-end: 0.6em;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--clad-specs-heading-color, var(--clad-ink));
+}
+
+.clad-specs--cards .clad-specs__row {
+	--clad-specs-d-row: var(--clad-specs-card-bg, var(--clad-specs-d-card));
+	--clad-specs-d-row-even: var(--clad-specs-d-row);
+	padding: var(--clad-specs-row-padding, 0.85em 1em);
+	border: 1px solid var(--clad-specs-card-border, var(--clad-specs-d-edge));
+	border-radius: var(--clad-specs-radius, var(--clad-specs-card-radius, var(--clad-radius-sm)));
+	box-shadow: var(--clad-shadow);
+}
+
+.clad-specs--cards .clad-specs__label {
+	font-size: 0.875em;
+}
+
+.clad-specs--cards .clad-specs__value {
+	margin-block-start: 0.25em;
+	font-size: 1.25em;
+	font-weight: 600;
+}
+
+.clad-specs--cards .clad-specs__note {
+	font-size: 0.7em;
+}
+
+/* "Show more": the script collapses the list; without it, and in print, everything shows. */
+@media screen {
+	.clad-specs.is-collapsed .clad-specs__row--extra,
+	.clad-specs.is-collapsed .clad-specs__group--extra {
+		display: none;
+	}
+}
+
+/* A pill button. The class is doubled to beat themes' and kits' button styles. */
+.clad-specs .clad-specs__more.clad-specs__more {
+	grid-column: 1 / -1;
+	justify-self: start;
+	margin: 0;
+	padding: 0.45em 1.1em;
+	border: 1px solid var(--clad-specs-d-btn-line);
+	border-radius: var(--clad-pill);
+	background: var(--clad-specs-more-bg, var(--clad-specs-d-btn));
+	box-shadow: none;
+	color: var(--clad-specs-more-color, var(--clad-specs-d-btn-ink));
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.4;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.2s;
+}
+
+.clad-specs .clad-specs__more.clad-specs__more:hover {
+	background: var(--clad-specs-more-bg, var(--clad-specs-d-btn-hover));
+}
+
+/* Stated here too: some packs take the outline off every focused button, site-wide. */
+.clad-specs .clad-specs__more.clad-specs__more:focus-visible {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: 2px;
+}
+
+.clad-specs .clad-specs__more[hidden] {
+	display: none;
+}
+
+.clad-empty {
+	margin: 0;
+	padding: 1em;
+	border: 1px dashed currentColor;
+	opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.clad-specs .clad-specs__more.clad-specs__more {
+		transition: none;
+	}
+}
+
+@media print {
+	.clad-specs .clad-specs__more.clad-specs__more {
+		display: none;
+	}
+
+	.clad-specs__row {
+		break-inside: avoid;
+	}
+}

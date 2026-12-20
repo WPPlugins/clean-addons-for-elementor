@@ -1,0 +1,327 @@
+/* Comparison table (docs/widgets/comparison.md), in the design language (spec §3.7): the table on a
+   raised card with its own colours, a tinted column for the highlighted plan, pill buttons and badge,
+   and ticks in tinted circles. The tokens (--clad-surface, --clad-accent…) come from design.css.
+
+   The widget's Show control sets the custom properties per breakpoint: every plan, or one at a time.
+   Which one is a radio button's state, so no script is involved. Without those properties (no
+   generated CSS yet), every plan shows. */
+.clad-comparison {
+	--clad-comparison-wash: color-mix(in srgb, var(--clad-accent) 6%, var(--clad-surface));
+	--clad-comparison-band: color-mix(in srgb, var(--clad-ink) 4%, var(--clad-surface));
+}
+
+.clad-scheme-dark .clad-comparison {
+	--clad-comparison-wash: color-mix(in srgb, var(--clad-accent) 14%, var(--clad-surface));
+}
+
+.clad-comparison__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* The card. It scrolls sideways when the plans don't fit. Positioned, so text kept for screen
+   readers scrolls with its cell and can't widen the page. */
+.clad-comparison__scroll {
+	position: relative;
+	overflow-x: auto;
+	border: 1px solid var(--clad-comparison-border, var(--clad-line));
+	border-radius: var(--clad-comparison-radius, var(--clad-radius));
+	background: var(--clad-comparison-bg, var(--clad-surface));
+	box-shadow: var(--clad-shadow);
+}
+
+.clad-comparison__table {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	border-collapse: separate;
+	border-spacing: 0;
+	background: none;
+	font-size: inherit;
+	overflow-wrap: break-word;
+}
+
+/* Specific enough to undo the table styles of themes: lines, stripes and capitals. */
+.clad-comparison .clad-comparison__table > * > tr > * {
+	padding: var(--clad-comparison-padding, 0.85em 1em);
+	border: 0;
+	border-block-end: 1px solid var(--clad-comparison-line, var(--clad-line));
+	background: none;
+	color: var(--clad-comparison-color, var(--clad-ink));
+	font-weight: inherit;
+	text-align: center;
+	text-transform: none;
+	vertical-align: middle;
+}
+
+.clad-comparison__table > tbody:last-child > tr:last-child > * {
+	border-block-end: 0;
+}
+
+/* Words stay whole in every cell (the table scrolls first), and only a word too long for any
+   column breaks. In the one-plan view (the Show control), a very long feature name may break
+   anywhere, so it can't widen a phone. The minimum width keeps ordinary words whole when every
+   plan shows: the plans' own minimum would otherwise squeeze it. */
+.clad-comparison__table > * > tr > :first-child {
+	overflow-wrap: var(--clad-comparison-wrap, break-word);
+	width: var(--clad-comparison-feature-width, auto);
+	min-width: var(--clad-comparison-feature-width, var(--clad-comparison-min, 6.5em));
+	text-align: start;
+}
+
+/* Rows, and every other row in its own colour when one is set. The count skips group headings and
+   starts again in each group. Hover comes last, so it shows on either kind of row. */
+.clad-comparison__table > tbody > tr {
+	background: var(--clad-comparison-row-bg, none);
+}
+
+.clad-comparison__table > tbody > tr:nth-child(even of :not(.clad-comparison__group)) {
+	background: var(--clad-comparison-row-alt-bg, var(--clad-comparison-row-bg, none));
+}
+
+.clad-comparison__table > tbody > tr:not(.clad-comparison__group):hover {
+	background: var(--clad-comparison-hover-bg, var(--clad-comparison-row-bg, none));
+}
+
+.clad-comparison__table > tbody > tr:nth-child(even of :not(.clad-comparison__group)):hover {
+	background: var(--clad-comparison-hover-bg, var(--clad-comparison-row-alt-bg, var(--clad-comparison-row-bg, none)));
+}
+
+/* Plans */
+.clad-comparison .clad-comparison__table > thead > tr > * {
+	padding: var(--clad-comparison-padding, 1.5em 0.75em 1.25em);
+	background: var(--clad-comparison-head-bg, none);
+	vertical-align: bottom;
+}
+
+/* Hello Elementor lines the top of a table's first header row, with a rule more specific than the
+   ones above. */
+.clad-comparison .clad-comparison__table > thead:first-child > tr:first-child > * {
+	border-block-start: 0;
+}
+
+.clad-comparison__plan {
+	min-width: var(--clad-comparison-min, 6.5em);
+}
+
+.clad-comparison__badge,
+.clad-comparison__name,
+.clad-comparison__price {
+	display: block;
+}
+
+.clad-comparison__badge {
+	width: fit-content;
+	max-width: 100%;
+	box-sizing: border-box;
+	margin-block-end: 0.75em;
+	margin-inline: auto;
+	padding: 0.35em 0.9em;
+	border-radius: var(--clad-pill);
+	background: var(--clad-accent);
+	color: var(--clad-comparison-badge-color, var(--clad-on-accent));
+	font-size: 0.7em;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.clad-comparison__name {
+	color: var(--clad-comparison-name-color, inherit);
+	font-size: 1.15em;
+	font-weight: 600;
+}
+
+.clad-comparison__price {
+	margin-block-start: 0.2em;
+	color: var(--clad-comparison-price-color, var(--clad-ink-soft));
+	font-size: 0.95em;
+	font-weight: 400;
+}
+
+.clad-comparison .clad-comparison__button {
+	display: inline-block;
+	margin-block-start: 1em;
+	padding: 0.55em 1em;
+	border: 0;
+	border-radius: var(--clad-pill);
+	background: var(--clad-comparison-button-bg, var(--clad-tint));
+	color: var(--clad-comparison-button-color, var(--clad-accent-ink));
+	font-size: 0.9em;
+	font-weight: 600;
+	line-height: 1.25;
+	text-decoration: none;
+	text-transform: none;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.clad-comparison .clad-comparison__button:hover {
+	background: var(--clad-comparison-button-hover-bg, var(--clad-tint-strong));
+	color: var(--clad-comparison-button-hover-color, var(--clad-comparison-button-color, var(--clad-accent-ink)));
+}
+
+/* The highlighted plan: its column in a wash of the accent, and a solid button. */
+.clad-comparison .clad-comparison__table > * > tr > .is-highlighted {
+	background: var(--clad-comparison-highlight-bg, var(--clad-comparison-wash));
+}
+
+.clad-comparison .is-highlighted .clad-comparison__button {
+	background: var(--clad-comparison-button-bg, var(--clad-accent));
+	color: var(--clad-comparison-button-color, var(--clad-on-accent));
+}
+
+.clad-comparison .is-highlighted .clad-comparison__button:hover {
+	background: var(--clad-comparison-button-hover-bg, color-mix(in srgb, var(--clad-accent) 85%, #000));
+	color: var(--clad-comparison-button-hover-color, var(--clad-comparison-button-color, var(--clad-on-accent)));
+}
+
+/* Group headings: a quiet band across the table. */
+.clad-comparison__table > tbody > .clad-comparison__group > th {
+	padding-block: 0.7em;
+	background: var(--clad-comparison-group-bg, var(--clad-comparison-band));
+	color: var(--clad-comparison-group-color, var(--clad-ink-soft));
+	font-size: 0.8em;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+/* Checks in a tinted circle; crosses and dashes are quieter. */
+.clad-comparison__mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: var(--clad-comparison-mark-size, 1.5em);
+	block-size: var(--clad-comparison-mark-size, 1.5em);
+	border-radius: 50%;
+	background: var(--clad-tint);
+	color: var(--clad-comparison-check, var(--clad-accent-ink));
+	line-height: 1;
+	vertical-align: middle;
+}
+
+.clad-comparison__mark svg {
+	width: 50%;
+	height: 50%;
+	fill: currentColor;
+}
+
+.clad-comparison__mark i {
+	font-size: calc(var(--clad-comparison-mark-size, 1.5em) / 2);
+}
+
+.clad-comparison__mark--cross,
+.clad-comparison__mark--dash {
+	background: none;
+	color: var(--clad-comparison-cross, var(--clad-ink-soft));
+}
+
+/* Without a circle, the glyph takes more of the mark. */
+.clad-comparison__mark--cross svg,
+.clad-comparison__mark--dash svg {
+	width: 65%;
+	height: 65%;
+}
+
+.clad-comparison__mark--dash {
+	color: var(--clad-comparison-dash, var(--clad-ink-soft));
+}
+
+.clad-comparison__note {
+	display: block;
+	margin-block-start: 0.25em;
+	color: var(--clad-ink-soft);
+	font-size: 0.8em;
+}
+
+/* The choice of a plan, when one shows at a time: a pill of its own, on our surface. */
+.clad-comparison__switch {
+	display: none;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.25em;
+	width: fit-content;
+	max-width: 100%;
+	box-sizing: border-box;
+	min-width: 0;
+	margin: 0 auto 1.25em;
+	padding: 0.3em;
+	border: 1px solid var(--clad-line);
+	border-radius: 1.75em;
+	background: var(--clad-surface);
+}
+
+.clad-comparison__option {
+	position: relative;
+}
+
+.clad-comparison__choice {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* Two classes: spec §4. */
+.clad-comparison .clad-comparison__option label {
+	cursor: pointer;
+	display: block;
+	margin: 0;
+	/* Narrower sides on a phone, so four plans' names fit on one line. */
+	padding: 0.5em clamp(0.6em, 3.2vw, 1.1em);
+	border-radius: var(--clad-pill);
+	color: var(--clad-ink-soft);
+	font-weight: 600;
+	text-align: center;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.clad-comparison__choice:checked + label {
+	background: var(--clad-accent);
+	color: var(--clad-comparison-badge-color, var(--clad-on-accent));
+}
+
+.clad-comparison__choice:focus-visible + label {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: 2px;
+}
+
+@supports selector(:has(a)) {
+	.clad-comparison__switch {
+		display: var(--clad-comparison-switch, none);
+	}
+
+	.clad-comparison__table > * > tr > :nth-child(n + 2) {
+		display: var(--clad-comparison-others, table-cell);
+	}
+
+	.clad-comparison:has([data-plan="1"]:checked) .clad-comparison__table > * > tr > :nth-child(2),
+	.clad-comparison:has([data-plan="2"]:checked) .clad-comparison__table > * > tr > :nth-child(3),
+	.clad-comparison:has([data-plan="3"]:checked) .clad-comparison__table > * > tr > :nth-child(4),
+	.clad-comparison:has([data-plan="4"]:checked) .clad-comparison__table > * > tr > :nth-child(5),
+	.clad-comparison:has([data-plan="5"]:checked) .clad-comparison__table > * > tr > :nth-child(6),
+	.clad-comparison:has([data-plan="6"]:checked) .clad-comparison__table > * > tr > :nth-child(7) {
+		display: table-cell;
+	}
+}
+
+@media print {
+	.clad-comparison__switch {
+		display: none;
+	}
+
+	.clad-comparison__table > * > tr > :nth-child(n + 2) {
+		display: table-cell !important;
+	}
+
+	.clad-comparison__scroll {
+		overflow: visible;
+	}
+}

@@ -1,0 +1,40 @@
+/* Document viewer, Outline design (spec §3.7): drawn with lines. A framed card with the soft shadow and
+   small corners, outlined buttons and fields with small corners, and the page on the card itself, framed
+   by a line instead of a shadow. Loaded after document.css, only where the design is chosen. It changes
+   design tokens and our own fallbacks, never a property a Style control writes, so the Style tab still
+   wins. */
+.clad-design-outline :is(.clad-document, .clad-embed) {
+	--clad-radius: 0.5rem;
+	--clad-radius-sm: 0.375rem;
+	--clad-pill: 0.375rem;
+}
+
+.clad-design-outline :is(.clad-document, .clad-embed) {
+	--clad-document-back: var(--clad-surface);
+	--clad-document-hover: none;
+	--clad-document-press: none;
+	--clad-document-button-line: var(--clad-line);
+	--clad-document-button-hover-line: var(--clad-accent);
+	--clad-document-sheet: none;
+	--clad-document-edge: 1px solid var(--clad-line);
+}
+
+.clad-design-outline .clad-document .clad-document__button:hover:not(:disabled) {
+	color: var(--clad-accent-ink);
+}
+
+.clad-design-outline .clad-document .clad-document__tab {
+	border-width: 1px;
+	border-color: var(--clad-line);
+}
+
+.clad-design-outline .clad-document .clad-document__tab[aria-pressed="true"] {
+	border-color: var(--clad-document-mark);
+}
+
+.clad-design-outline .clad-document .clad-document__thumb:hover,
+.clad-design-outline .clad-document .clad-document__outline a:hover {
+	background: none;
+	color: var(--clad-accent-ink);
+	text-decoration: underline;
+}

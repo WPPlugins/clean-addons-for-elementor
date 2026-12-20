@@ -1,0 +1,33 @@
+/* Reset buttons in Elementor's panel (assets/editor/reset.js): a small, quiet icon right after a
+   setting's label, in the panel's own muted text colour, darker on hover and focus. */
+.clad-reset {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	inline-size: 18px;
+	block-size: 18px;
+	margin-inline: 4px 0;
+	padding: 0;
+	border: 0;
+	border-radius: 3px;
+	background: none;
+	color: var(--e-a-color-txt-muted, #69727d);
+	font-size: 11px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.clad-reset[hidden] {
+	display: none;
+}
+
+.clad-reset:hover,
+.clad-reset:focus-visible {
+	color: var(--e-a-color-txt, #3f444b);
+}
+
+.clad-reset:focus-visible {
+	outline: 1px solid var(--e-a-border-color-focus, #9da5ae);
+	outline-offset: 1px;
+}

@@ -1,0 +1,54 @@
+.clad-settings {
+	max-width: 880px;
+
+	&__intro {
+		font-size: 14px;
+		max-width: 60ch;
+	}
+
+	&__toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+		margin: 16px 0;
+		// On white, like the cards: WordPress 6.9's secondary buttons (#007cba) fall short of
+		// 4.5:1 contrast on the grey admin background (found by axe in M3).
+		padding: 12px 16px;
+		background: #fff;
+		box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+		border-radius: 2px;
+
+		.components-search-control {
+			flex: 1 1 240px;
+		}
+	}
+
+	&__status {
+		min-width: 4em;
+	}
+
+	&__group {
+		margin-bottom: 16px;
+
+		h2 {
+			margin: 0;
+			font-size: 15px;
+		}
+
+		.components-card__header {
+			justify-content: space-between;
+		}
+	}
+
+	&__list {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: 16px 24px;
+		margin: 0;
+
+		li {
+			margin: 0;
+		}
+	}
+}

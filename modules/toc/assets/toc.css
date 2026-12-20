@@ -1,0 +1,236 @@
+/* Table of contents (docs/widgets/toc.md), in the design language (spec §3.7). This is Soft, the
+   default: a white card with a thin border and a soft shadow, the title above a thin line, links in
+   the soft grey, and the current section a pale pill in the accent, in bold, so it isn't shown by
+   colour alone. Fonts come from the theme. toc-outline.css and toc-solid.css change only the
+   --clad-toc-d-* tokens and the shared radius and shadow, on .clad-toc itself, so a Style control's
+   own property always wins. */
+.clad-toc {
+	--clad-toc-d-card: var(--clad-surface);
+	--clad-toc-d-edge: var(--clad-line);
+	--clad-toc-d-head: transparent;
+	--clad-toc-d-head-ink: var(--clad-ink);
+	--clad-toc-d-head-line: var(--clad-line);
+	--clad-toc-d-head-lw: 1px;
+	--clad-toc-d-now: var(--clad-tint);
+	--clad-toc-d-now-ink: var(--clad-accent-ink);
+	--clad-toc-d-now-line: transparent;
+	--clad-toc-d-link-radius: 0.5em;
+	--clad-toc-pad: 0.75em 1.25em;
+	box-sizing: border-box;
+	overflow: clip;
+	border: var(--clad-toc-border-width, 1px) solid var(--clad-toc-border-color, var(--clad-toc-d-edge));
+	border-radius: var(--clad-toc-radius, var(--clad-radius));
+	background: var(--clad-toc-bg, var(--clad-toc-d-card));
+	box-shadow: var(--clad-shadow);
+	color: var(--clad-ink);
+}
+
+.clad-toc[hidden],
+.clad-toc__body[hidden] {
+	display: none;
+}
+
+/* The title runs from edge to edge, so its line (or Solid's band) meets the card's border. */
+.clad-toc .clad-toc__title {
+	margin: 0 0 var(--clad-toc-title-gap, 0);
+	padding: var(--clad-toc-pad);
+	border-block-end: var(--clad-toc-d-head-lw) solid var(--clad-toc-d-head-line);
+	background: var(--clad-toc-d-head);
+	color: var(--clad-toc-title-color, var(--clad-toc-d-head-ink));
+	font-size: 1.05em;
+	font-weight: 600;
+}
+
+/* Closed, the title is all there is: no line under it. */
+.clad-toc .clad-toc__title:has(.clad-toc__toggle[aria-expanded="false"]) {
+	margin-bottom: 0;
+	border-block-end-color: transparent;
+}
+
+.clad-toc__body {
+	padding: var(--clad-toc-padding, 0.75em);
+}
+
+/* Long words (a URL, a product code) wrap rather than overflow the box on phones (found in a
+   screenshot), and the toggle's chevron stays in view. */
+.clad-toc__title,
+.clad-toc__toggle > span,
+.clad-toc__link {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+/* Specific enough to undo the button styles of themes and Elementor kits. */
+.clad-toc .clad-toc__toggle.clad-toc__toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5em;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-align: start;
+	text-transform: inherit;
+	cursor: pointer;
+	appearance: none;
+}
+
+/* Stated here too: some packs take the outline off every focused button, site-wide. */
+.clad-toc .clad-toc__toggle.clad-toc__toggle:focus-visible {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: 2px;
+}
+
+.clad-toc__chevron {
+	flex: none;
+	width: 1.1em;
+	height: 1.1em;
+	transition: transform 0.2s;
+}
+
+.clad-toc__toggle[aria-expanded="false"] .clad-toc__chevron {
+	transform: rotate(-90deg);
+}
+
+.clad-toc__toggle[aria-expanded="false"]:dir(rtl) .clad-toc__chevron {
+	transform: rotate(90deg);
+}
+
+.clad-toc__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.clad-toc__list .clad-toc__list {
+	margin-top: var(--clad-toc-item-gap, 0.15em);
+	padding-inline-start: var(--clad-toc-indent, 1em);
+}
+
+.clad-toc__item {
+	margin: 0;
+}
+
+/* Folded: sub-headings show under the current section, or while the keyboard is in its branch,
+   so Tab reaches them from their heading. */
+.clad-toc--fold .clad-toc__item:not(:has(.is-active), :focus-within) > .clad-toc__list {
+	display: none;
+}
+
+.clad-toc__item + .clad-toc__item {
+	margin-top: var(--clad-toc-item-gap, 0.15em);
+}
+
+/* Every link has its start line, see-through unless it's current in Outline, so switching design
+   never moves the text. */
+.clad-toc .clad-toc__link {
+	display: block;
+	padding: 0.3em 0.6em;
+	border-inline-start: 2px solid transparent;
+	border-radius: var(--clad-toc-d-link-radius);
+	color: var(--clad-toc-link-color, var(--clad-ink-soft));
+	text-decoration: none;
+}
+
+.clad-toc .clad-toc__link:hover {
+	color: var(--clad-toc-link-hover-color, var(--clad-ink));
+	text-decoration: underline;
+}
+
+.clad-toc .clad-toc__link.is-active {
+	border-inline-start-color: var(--clad-toc-indicator-color, var(--clad-toc-d-now-line));
+	background: var(--clad-toc-active-bg, var(--clad-toc-d-now));
+	color: var(--clad-toc-active-color, var(--clad-toc-d-now-ink));
+	font-weight: 600;
+}
+
+.clad-toc__number {
+	color: var(--clad-toc-number-color, inherit);
+	font-variant-numeric: tabular-nums;
+}
+
+/* A mouse click on a link leaves no outline on the heading it moves focus to, outside the widget.
+   Inside, design.css handles focus. */
+.clad-toc-target:focus:not(:focus-visible) {
+	outline: none;
+}
+
+/* Logged-in users have the WordPress toolbar fixed at the top (wider than 600 px; narrower, it
+   scrolls away), so sticky lists sit below it (found on a demo page). Scroll targets already
+   do: WordPress sets the page's scroll-padding-top to the toolbar's height. */
+.clad-toc,
+.elementor-element:has(> .clad-toc--sticky) {
+	--clad-toc-bar: var(--wp-admin--admin-bar--height, 0px);
+}
+
+@media (max-width: 600px) {
+	.clad-toc,
+	.elementor-element:has(> .clad-toc--sticky) {
+		--clad-toc-bar: 0px;
+	}
+}
+
+/* The offset setting, measured by the script in pixels whatever its unit. */
+.clad-toc__probe {
+	position: absolute;
+	width: 0;
+	height: var(--clad-toc-offset, 0px);
+	visibility: hidden;
+	pointer-events: none;
+}
+
+/* Sticky, through Elementor's wrapper. A list taller than the screen scrolls within. The card
+   has its own background, so content scrolling under it never shows through. */
+.clad-toc--sticky,
+.elementor-element:has(> .clad-toc--sticky) {
+	position: sticky;
+	z-index: 1;
+	top: calc(var(--clad-toc-sticky-top, 1rem) + var(--clad-toc-bar, 0px));
+}
+
+.clad-toc--sticky {
+	max-height: calc(100vh - var(--clad-toc-sticky-top, 1rem) - var(--clad-toc-bar, 0px) - 1rem);
+	overflow-y: auto;
+}
+
+.clad-empty {
+	margin: 0;
+	padding: 1em;
+	border: 1px dashed currentColor;
+	opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.clad-toc__chevron {
+		transition: none;
+	}
+}
+
+@media print {
+	.clad-toc--sticky,
+	.elementor-element:has(> .clad-toc--sticky) {
+		position: static;
+		max-height: none;
+		overflow: visible;
+	}
+
+	.clad-toc {
+		box-shadow: none;
+	}
+
+	.clad-toc__body[hidden],
+	.clad-toc--fold .clad-toc__item > .clad-toc__list {
+		display: block;
+	}
+
+	.clad-toc__chevron {
+		display: none;
+	}
+}

@@ -1,0 +1,24 @@
+/* Gallery, Solid design (spec §3.7): flat filled shapes. Images with larger corners on a pale tint
+   of the accent; filters as tinted pills, the chosen one filled with the accent; the button filled
+   with the accent; the viewer's buttons tinted. Loaded after gallery.css, only where the design is
+   chosen. It changes tokens only, on .clad-gallery itself, so the Style tab still wins. */
+.clad-design-solid .clad-gallery {
+	--clad-gallery-d-fill: color-mix(in srgb, var(--clad-accent) 7%, var(--clad-surface));
+	--clad-gallery-d-radius: 1rem;
+	--clad-gallery-d-ground: var(--clad-gallery-d-fill);
+	--clad-gallery-d-scrim: color-mix(in srgb, var(--clad-accent) 30%, rgb(10 12 14 / 72%));
+	--clad-gallery-d-filter-ink: var(--clad-ink);
+	--clad-gallery-d-filter-bg: var(--clad-gallery-d-fill);
+	--clad-gallery-d-filter-hover: var(--clad-tint);
+	--clad-gallery-d-filter-now-ink: var(--clad-on-accent);
+	--clad-gallery-d-filter-now-bg: var(--clad-accent);
+	--clad-gallery-d-filter-radius: 0.75rem;
+	--clad-gallery-d-more-ink: var(--clad-on-accent);
+	--clad-gallery-d-more-bg: var(--clad-accent);
+	--clad-gallery-d-button-bg: var(--clad-gallery-d-fill);
+	--clad-gallery-d-button-line: transparent;
+}
+
+.clad-scheme-dark.clad-design-solid .clad-gallery {
+	--clad-gallery-d-fill: color-mix(in srgb, var(--clad-accent) 14%, var(--clad-surface));
+}

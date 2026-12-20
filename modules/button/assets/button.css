@@ -1,0 +1,159 @@
+/* Button (docs/widgets/button.md), in the design language (spec §3.7). This is Soft, the default:
+   a pill on a pale tint of the accent, with the accent's deep shade for its text. Fonts come from
+   the theme. button-outline.css and button-solid.css change only the --clad-btn-d-* tokens below,
+   so a Style control's own property always wins over the design. */
+.clad-btn-wrap {
+	display: flex;
+	justify-content: var(--clad-btn-justify, flex-start);
+}
+
+.clad-btn {
+	--clad-btn-d-bg: var(--clad-tint);
+	--clad-btn-d-ink: var(--clad-accent-ink);
+	--clad-btn-d-line: transparent;
+	--clad-btn-d-hover-bg: var(--clad-tint-strong);
+	--clad-btn-d-hover-ink: var(--clad-accent-ink);
+	--clad-btn-d-hover-line: transparent;
+	--clad-btn-d-radius: var(--clad-pill);
+	--clad-btn-d-shadow-up: var(--clad-shadow);
+	--clad-btn-d-pad: 0.75em 1.5em;
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--clad-btn-gap, 0.5em);
+	inline-size: var(--clad-btn-width, auto);
+	max-inline-size: 100%;
+	padding: var(--clad-btn-padding, var(--clad-btn-d-pad));
+	border: var(--clad-btn-line-width, 1px) solid var(--clad-btn-line, var(--clad-btn-d-line));
+	border-radius: var(--clad-btn-radius, var(--clad-btn-d-radius));
+	background: var(--clad-btn-bg, var(--clad-btn-d-bg));
+	color: var(--clad-btn-color, var(--clad-btn-d-ink));
+	font-weight: 600;
+	line-height: 1.25;
+	text-align: center;
+	text-decoration: none;
+	overflow-wrap: break-word;
+	transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+/* Themes style links; the button keeps its own colours and no underline. */
+.clad-btn-wrap a.clad-btn,
+.clad-btn-wrap a.clad-btn:visited {
+	color: var(--clad-btn-color, var(--clad-btn-d-ink));
+	text-decoration: none;
+}
+
+.clad-btn-wrap a.clad-btn:hover {
+	border-color: var(--clad-btn-hover-line, var(--clad-btn-line, var(--clad-btn-d-hover-line)));
+	background: var(--clad-btn-hover-bg, var(--clad-btn-d-hover-bg));
+	color: var(--clad-btn-hover-color, var(--clad-btn-color, var(--clad-btn-d-hover-ink)));
+}
+
+.clad-btn-size-sm .clad-btn {
+	--clad-btn-d-pad: 0.55em 1.1em;
+	font-size: 0.875em;
+}
+
+.clad-btn-size-lg .clad-btn {
+	--clad-btn-d-pad: 0.9em 1.9em;
+	font-size: 1.125em;
+}
+
+/* An icon alone sits in a square. */
+.clad-btn.clad-btn--icon-only {
+	--clad-btn-d-pad: 0.875em;
+}
+
+.clad-btn__body {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15em;
+}
+
+.clad-btn__sub {
+	font-size: 0.8em;
+	font-weight: 400;
+}
+
+.clad-btn__icon {
+	display: inline-flex;
+	flex: none;
+	color: var(--clad-btn-icon-color, currentColor);
+	font-size: var(--clad-btn-icon, 1em);
+	transition: transform 0.2s ease;
+}
+
+.clad-btn__icon svg {
+	inline-size: 1em;
+	block-size: 1em;
+	fill: currentColor;
+}
+
+.clad-btn--icon-after .clad-btn__icon {
+	order: 2;
+}
+
+.clad-btn__sr {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* The hover effects move the button, so they're for a mouse, and for visitors happy with motion.
+   The keyboard gets the same while it's on the button. As subtle as the cards' (owner, 2026-11-13). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.clad-btn-hover-lift a.clad-btn,
+	.clad-btn-hover-grow a.clad-btn {
+		transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s, border-color 0.2s, color 0.2s;
+	}
+
+	.clad-btn-hover-lift a.clad-btn:is(:hover, :focus-visible) {
+		box-shadow: var(--clad-btn-d-shadow-up);
+		transform: translateY(-0.1em);
+	}
+
+	.clad-btn-hover-grow a.clad-btn:is(:hover, :focus-visible) {
+		transform: scale(1.015);
+	}
+
+	.clad-btn-hover-icon a.clad-btn--icon-after:is(:hover, :focus-visible) .clad-btn__icon {
+		transform: translateX(0.2em);
+	}
+
+	.clad-btn-hover-icon a.clad-btn--icon-before:is(:hover, :focus-visible) .clad-btn__icon {
+		transform: translateX(-0.2em);
+	}
+
+	.clad-btn-hover-icon a.clad-btn--icon-after:is(:hover, :focus-visible):dir(rtl) .clad-btn__icon {
+		transform: translateX(-0.2em);
+	}
+
+	.clad-btn-hover-icon a.clad-btn--icon-before:is(:hover, :focus-visible):dir(rtl) .clad-btn__icon {
+		transform: translateX(0.2em);
+	}
+}
+
+/* High contrast: the system draws the button's frame, so it stays a button. */
+@media (forced-colors: active) {
+	.clad-btn {
+		border-color: ButtonText;
+	}
+}
+
+.clad-empty {
+	margin: 0;
+	padding: 1em;
+	border: 1px dashed currentColor;
+	opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.clad-btn,
+	.clad-btn__icon {
+		transition: none;
+	}
+}

@@ -1,0 +1,641 @@
+/* Document viewer (docs/widgets/document.md), Soft design (spec §3.7): a white card with a thin border,
+   rounded corners and the soft shadow; the toolbar on the card, round buttons and pill fields; the page
+   on a pale grey with a soft shadow of its own. The other designs change the tokens below, never a
+   property a Style control writes. The height is kept from the start, so nothing moves when the file
+   arrives. Without a height setting, the frame is as tall as a portrait page at its width, up to 44rem
+   or 85% of the screen. Another document, in an online viewer's frame (.clad-embed), shares the card. */
+.clad-document,
+.clad-embed {
+	/* The card and its toolbars, the line around and between them, and what's behind the page. */
+	--clad-document-paper: var(--clad-surface);
+	--clad-document-frame: var(--clad-line);
+	--clad-document-back: color-mix(in srgb, var(--clad-ink) 5%, var(--clad-surface));
+	--clad-document-bar: var(--clad-document-paper);
+	--clad-document-bar-ink: var(--clad-ink);
+	/* Buttons and fields: their corners, a hovered or pressed button, and a field's fill and line. */
+	--clad-document-round: var(--clad-pill);
+	--clad-document-hover: var(--clad-tint);
+	--clad-document-press: var(--clad-tint);
+	--clad-document-press-ink: var(--clad-accent-ink);
+	--clad-document-field: var(--clad-surface);
+	--clad-document-field-ink: var(--clad-ink);
+	--clad-document-field-line: var(--clad-line);
+	--clad-document-ring: var(--clad-accent);
+	--clad-document-mark: var(--clad-accent);
+	/* A page: its shadow, and its line (none here). */
+	--clad-document-sheet: 0 1px 2px rgb(16 24 40 / 10%), 0 4px 14px -4px rgb(16 24 40 / 18%);
+	--clad-document-edge: 0 solid transparent;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	height: var(--clad-document-height, auto);
+	max-height: var(--clad-document-height, min(44rem, 85vh));
+	overflow: hidden;
+	border: 1px solid var(--clad-document-border, var(--clad-document-frame));
+	border-radius: var(--clad-document-radius, var(--clad-radius));
+	background: var(--clad-document-area, var(--clad-document-back));
+	box-shadow: var(--clad-shadow);
+	color: var(--clad-ink);
+}
+
+.clad-scheme-dark :is(.clad-document, .clad-embed) {
+	--clad-document-back: color-mix(in srgb, #000 30%, var(--clad-surface));
+	--clad-document-mark: var(--clad-accent-ink);
+	color-scheme: dark;
+}
+
+.clad-document--bar-bottom {
+	flex-direction: column-reverse;
+}
+
+/* The toolbar, not the frame, is the container: a contained frame is measured before its width is known,
+   and its page-shaped height would come out wrong. */
+.clad-document__bar,
+.clad-document__find {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 0.25em;
+	padding: 0.375em 0.5em;
+	border-block-end: 1px solid var(--clad-document-border, var(--clad-document-frame));
+	background: var(--clad-document-bar-background, var(--clad-document-bar));
+	color: var(--clad-document-bar-color, var(--clad-document-bar-ink));
+	font-size: max(0.8em, 14px);
+	line-height: 1.2;
+}
+
+.clad-document__bar {
+	container-type: inline-size;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.25em 0.75em;
+}
+
+/* Below the page, the line is above. */
+.clad-document--bar-bottom .clad-document__bar,
+.clad-document--bar-bottom .clad-document__find,
+.clad-document .clad-document__bar--pages {
+	border-block: 1px solid var(--clad-document-border, var(--clad-document-frame));
+	border-block-end: 0;
+}
+
+.clad-document__group {
+	display: flex;
+	align-items: center;
+	gap: 0.25em;
+}
+
+/* Specific enough to beat a theme's or kit's button styles, hover included. */
+.clad-document .clad-document__button,
+.clad-document .clad-document__button:hover,
+.clad-document .clad-document__button:focus {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 2.5em;
+	min-width: 36px;
+	height: 2.5em;
+	min-height: 36px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--clad-document-button-line, transparent);
+	border-radius: var(--clad-document-round);
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.clad-document .clad-document__button:hover:not(:disabled) {
+	border-color: var(--clad-document-button-hover-line, var(--clad-document-button-line, transparent));
+	background: var(--clad-document-hover);
+}
+
+/* A panel or mode that's open: the side panel, search, full screen. */
+.clad-document .clad-document__button:is([aria-expanded="true"], [aria-pressed="true"]) {
+	border-color: var(--clad-document-button-hover-line, transparent);
+	background: var(--clad-document-press);
+	color: var(--clad-document-press-ink);
+}
+
+.clad-document .clad-document__button:disabled,
+.clad-document .clad-document__zoom:disabled,
+.clad-document .clad-document__number:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.clad-document .clad-document__button[hidden] {
+	display: none;
+}
+
+.clad-document__button svg {
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* Arrows point the way pages turn. */
+.clad-document__turn:dir(rtl) svg {
+	transform: scaleX(-1);
+}
+
+/* Stated here too: some packs take the outline off every focused button, site-wide. */
+.clad-document button:focus-visible {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: 2px;
+}
+
+.clad-document .clad-document__bar :focus-visible,
+.clad-document .clad-document__find :focus-visible {
+	outline-color: var(--clad-document-ring);
+}
+
+/* Themes colour labels: this one takes the bar's colour, like the buttons beside it. */
+.clad-document .clad-document__pages {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3em;
+	margin: 0;
+	color: inherit;
+	white-space: nowrap;
+}
+
+/* :not(#clad-never): spec §4. */
+.clad-document .clad-document__number:not(#clad-never),
+.clad-document .clad-document__zoom,
+.clad-document .clad-document__query:not(#clad-never) {
+	box-sizing: border-box;
+	width: auto;
+	min-height: 36px;
+	margin: 0;
+	padding: 0.2em 0.75em;
+	border: 1px solid var(--clad-document-field-line);
+	border-radius: var(--clad-document-round);
+	background: var(--clad-document-field);
+	box-shadow: none;
+	color: var(--clad-document-field-ink);
+	font: inherit;
+	line-height: inherit;
+}
+
+/* Browsers show focus on fields however they were reached, so it's quiet: the line turns to the accent. */
+.clad-document .clad-document__number:focus:not(#clad-never),
+.clad-document .clad-document__zoom:focus,
+.clad-document .clad-document__query:focus:not(#clad-never) {
+	border-color: var(--clad-accent);
+	outline: none;
+}
+
+.clad-document .clad-document__number:not(#clad-never) {
+	width: 3.5em;
+	padding-inline: 0.4em;
+	text-align: center;
+}
+
+/* The zoom menu draws its own arrow, inset from the edge (spec §3.7): the browser's sits against it. */
+.clad-document__menu {
+	display: inline-flex;
+	position: relative;
+	align-items: center;
+}
+
+.clad-document .clad-document__zoom {
+	padding-inline-end: 2em;
+	appearance: none;
+	cursor: pointer;
+}
+
+.clad-document__chevron {
+	position: absolute;
+	inset-inline-end: 0.8em;
+	width: 0.7em;
+	height: auto;
+	color: var(--clad-document-field-ink);
+	pointer-events: none;
+}
+
+.clad-document__zoom:disabled + .clad-document__chevron {
+	opacity: 0.45;
+}
+
+/* The list opens on our surface, whatever colour the toolbar is. */
+.clad-document__zoom option {
+	background: var(--clad-surface);
+	color: var(--clad-ink);
+}
+
+/* The side panel and the pages. */
+.clad-document__body {
+	display: flex;
+	flex: 1 1 auto;
+	min-height: 0;
+	aspect-ratio: 210 / 297;
+}
+
+/* The page sits in the middle; a page wider than the frame scrolls both ways from its start. */
+.clad-document__area {
+	display: flex;
+	position: relative;
+	flex: 1 1 0;
+	min-width: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+	touch-action: pan-x pan-y;
+}
+
+.clad-document .clad-document__area:focus-visible {
+	outline-offset: -2px;
+}
+
+/* A page that fits sideways leaves sideways swipes to the script. */
+.clad-document__area.is-fitted {
+	touch-action: pan-y;
+}
+
+.clad-document__sheet {
+	flex: none;
+	box-sizing: content-box;
+	margin: auto;
+	padding: 8px;
+	transform-origin: 0 0;
+}
+
+/* One under another, pages keep to the top and stack. */
+.clad-document--scroll .clad-document__sheet {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	margin: 0 auto;
+}
+
+/* A PDF page is white whatever the scheme, as on paper. Its line is an outline, which leaves its size
+   alone: the script sizes the page to fit the frame exactly. */
+.clad-document__page,
+.clad-document__shot {
+	position: relative;
+	flex: none;
+	outline: var(--clad-document-edge);
+	background: #fff;
+	box-shadow: var(--clad-document-sheet);
+}
+
+.clad-document__page canvas,
+.clad-document__shot canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+/* PDF.js's text layer: invisible text over the drawing, there to be selected, searched and read
+   out. PDF.js sets each piece's place, height, width and turn; this turns them into size. */
+.clad-document__text,
+.clad-document__links {
+	position: absolute;
+	inset: 0;
+	overflow: clip;
+}
+
+.clad-document__text {
+	color: transparent;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: normal;
+	word-spacing: normal;
+	text-align: initial;
+	text-transform: none;
+	text-size-adjust: none;
+	overflow-wrap: normal;
+	forced-color-adjust: none;
+}
+
+.clad-document__text span,
+.clad-document__text br {
+	position: absolute;
+	white-space: pre;
+	cursor: text;
+	transform-origin: 0 0;
+}
+
+.clad-document__text span {
+	font-size: calc(var(--total-scale-factor) * var(--min-font-size, 1) * var(--font-height));
+	transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1)) scale(calc(1 / var(--min-font-size, 1)));
+}
+
+.clad-document__text .markedContent {
+	display: contents;
+}
+
+.clad-document__text ::selection {
+	background: rgb(0 100 255 / 0.3);
+}
+
+.clad-document__text br::selection {
+	background: transparent;
+}
+
+/* Matches are marked as a highlighter would, the current one deeper: they sit on the PDF's own colours. */
+.clad-document__text mark {
+	padding: 0;
+	border-radius: 2px;
+	background: rgb(255 200 0 / 0.5);
+	color: transparent;
+}
+
+.clad-document__text mark.is-current {
+	background: rgb(255 110 0 / 0.6);
+}
+
+/* The PDF's own links, over its text. */
+.clad-document__links {
+	pointer-events: none;
+}
+
+.clad-document .clad-document__links a {
+	position: absolute;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	pointer-events: auto;
+}
+
+.clad-document .clad-document__links a:hover {
+	background: rgb(255 220 0 / 0.25);
+}
+
+/* The search row, under the toolbar. */
+.clad-document__find[hidden],
+.clad-document__side[hidden],
+.clad-document__side [hidden] {
+	display: none;
+}
+
+.clad-document .clad-document__query {
+	flex: 1 1 8em;
+	min-width: 0;
+	appearance: none;
+}
+
+.clad-document__found {
+	padding-inline: 0.25em;
+	white-space: nowrap;
+}
+
+/* The side panel: thumbnails, and the PDF's contents. */
+.clad-document__side {
+	box-sizing: border-box;
+	flex: none;
+	width: calc(96px + 4em);
+	max-width: 45%;
+	padding: 8px;
+	overflow: hidden auto;
+	overscroll-behavior: contain;
+	border-inline-end: 1px solid var(--clad-document-border, var(--clad-document-frame));
+	background: var(--clad-document-paper);
+	font-size: max(0.8em, 14px);
+	line-height: 1.3;
+}
+
+.clad-document__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-bottom: 8px;
+}
+
+.clad-document__thumbs,
+.clad-document__outline ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.clad-document__thumbs {
+	display: grid;
+	gap: 4px;
+	justify-items: center;
+}
+
+.clad-document__outline ul ul {
+	padding-inline-start: 0.75em;
+}
+
+.clad-document .clad-document__thumb,
+.clad-document .clad-document__tab,
+.clad-document .clad-document__outline a {
+	display: flex;
+	box-sizing: border-box;
+	width: auto;
+	height: auto;
+	min-height: 36px;
+	margin: 0;
+	padding: 4px 8px;
+	border: 2px solid transparent;
+	border-radius: var(--clad-radius-sm);
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.clad-document .clad-document__thumb {
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	padding: 6px;
+}
+
+.clad-document .clad-document__tab {
+	flex: 1 1 auto;
+	justify-content: center;
+	border-radius: var(--clad-document-round);
+}
+
+.clad-document .clad-document__outline a {
+	align-items: center;
+	overflow-wrap: anywhere;
+}
+
+.clad-document .clad-document__thumb:hover,
+.clad-document .clad-document__tab:hover,
+.clad-document .clad-document__outline a:hover {
+	background: var(--clad-document-hover);
+}
+
+/* The page shown, and the tab open. */
+.clad-document .clad-document__thumb[aria-current] {
+	border-color: var(--clad-document-mark);
+}
+
+.clad-document .clad-document__tab[aria-pressed="true"] {
+	background: var(--clad-document-press);
+	color: var(--clad-document-press-ink);
+}
+
+.clad-document__shot {
+	display: block;
+	width: 96px;
+}
+
+/* Another document: the online viewer fills a page-shaped space, and the link sits in a bar below it. */
+.clad-embed__body {
+	display: flex;
+	flex: 1 1 auto;
+	min-height: 0;
+	aspect-ratio: 210 / 297;
+}
+
+.clad-embed .clad-embed__frame {
+	flex: 1 1 auto;
+	width: 100%;
+	height: auto;
+	min-height: 0;
+	margin: 0;
+	border: 0;
+	background: #fff;
+}
+
+.clad-embed__bar {
+	flex: none;
+	margin: 0;
+	padding: 0.6em 1em;
+	border-block-start: 1px solid var(--clad-document-border, var(--clad-document-frame));
+	background: var(--clad-document-bar-background, var(--clad-document-bar));
+	color: var(--clad-document-bar-color, var(--clad-document-bar-ink));
+	font-size: max(0.8em, 14px);
+	line-height: 1.4;
+}
+
+.clad-embed .clad-embed__bar a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.clad-embed__bar :focus-visible {
+	outline-color: var(--clad-document-ring);
+}
+
+.clad-document__sr,
+.clad-document__fallback {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	border: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.clad-document__error {
+	margin: 0;
+	padding: 0.75em;
+}
+
+.clad-document:fullscreen {
+	height: 100%;
+	max-height: none;
+	border: 0;
+	border-radius: 0;
+}
+
+/* The viewer can't be shown: the link is what's left, on the card, and the frame shrinks to it. */
+.clad-document.is-failed {
+	height: auto;
+	background: var(--clad-document-paper);
+}
+
+.clad-document.is-failed .clad-document__bar,
+.clad-document.is-failed .clad-document__find,
+.clad-document.is-failed .clad-document__body {
+	display: none;
+}
+
+.clad-document.is-failed .clad-document__fallback {
+	position: static;
+	width: auto;
+	height: auto;
+	margin: 0;
+	padding: 1em 1.25em;
+	clip-path: none;
+	white-space: normal;
+}
+
+.clad-document .clad-document__fallback a {
+	color: var(--clad-accent-ink);
+}
+
+/* A narrow viewer keeps its toolbar on one row. First the zoom buttons step aside (the menu has every
+   level); then, on phones, the zoom menu, the side panel and print: two fingers zoom there, the page
+   fits the width, and printing from a phone opens the file, which its own viewer prints. */
+@container (max-width: 37em) {
+
+	.clad-document__group--zoom .clad-document__button {
+		display: none;
+	}
+}
+
+@container (max-width: 420px) {
+
+	.clad-document__group {
+		font-size: min(1em, 14px);
+	}
+
+	.clad-document__group--zoom,
+	.clad-document__group--side,
+	.clad-document .clad-document__button[data-act="print"] {
+		display: none;
+	}
+}
+
+@media (scripting: none) {
+
+	.clad-document {
+		height: auto;
+		background: var(--clad-document-paper);
+	}
+
+	.clad-document__bar,
+	.clad-document__find,
+	.clad-document__body {
+		display: none;
+	}
+
+	.clad-document__fallback {
+		position: static;
+		width: auto;
+		height: auto;
+		margin: 0;
+		padding: 1em 1.25em;
+		clip-path: none;
+		white-space: normal;
+	}
+}
+
+@media print {
+
+	.clad-document {
+		height: auto;
+		max-height: none;
+		box-shadow: none;
+	}
+
+	.clad-document__bar,
+	.clad-document__find,
+	.clad-document__side {
+		display: none;
+	}
+}

@@ -1,0 +1,582 @@
+/* Table (docs/widgets/table.md), in the design language (spec §3.7), Soft design: the table on a
+   white card with a thin border and a soft shadow, the header on a quiet band, lines between rows,
+   a wash of the accent on hover, and pill controls with the current page in the accent. The tokens
+   (--clad-surface, --clad-accent…) come from design.css. It stays a table on every screen, and scrolls
+   sideways in its card when it doesn't fit (owner, 2026-11-05).
+
+   The Lines setting, when left on the design's own, takes the design's lines: --clad-table-rows and
+   --clad-table-cols, which the other designs change. */
+.clad-table {
+	--clad-table-band: color-mix(in srgb, var(--clad-ink) 4%, var(--clad-surface));
+	--clad-table-wash: color-mix(in srgb, var(--clad-accent) 6%, var(--clad-surface));
+	--clad-table-head: var(--clad-table-band);
+	--clad-table-head-ink: var(--clad-ink);
+	--clad-table-col: color-mix(in srgb, var(--clad-accent) 9%, transparent);
+	--clad-table-rows: var(--clad-table-line-width, 1px);
+	--clad-table-pad: 0.75em 1em;
+	--clad-table-cols: 0px;
+	color: var(--clad-ink);
+	overflow-wrap: break-word;
+}
+
+/* Phones: snugger cells, so more of a wide table shows before it scrolls. */
+@media (max-width: 767px) {
+	.clad-table {
+		--clad-table-pad: 0.6em 0.75em;
+	}
+}
+
+.clad-scheme-dark .clad-table {
+	--clad-table-col: color-mix(in srgb, var(--clad-accent) 16%, transparent);
+	--clad-table-band: color-mix(in srgb, var(--clad-ink) 6%, var(--clad-surface));
+	--clad-table-wash: color-mix(in srgb, var(--clad-accent) 14%, var(--clad-surface));
+	color-scheme: dark;
+}
+
+/* A mouse click leaves no outline: block themes outline anything focused. The keyboard keeps its own. */
+.clad-table :focus:not(:focus-visible) {
+	outline: none;
+}
+
+/* The card. It clips (without scrolling, so a sticky header still follows the page) to its corners. */
+.clad-table__frame {
+	position: relative;
+	overflow: clip;
+	border: 1px solid var(--clad-table-border, var(--clad-line));
+	border-radius: var(--clad-table-radius, var(--clad-radius));
+	background: var(--clad-table-bg, var(--clad-surface));
+	box-shadow: var(--clad-shadow);
+	color: var(--clad-table-color, var(--clad-ink));
+}
+
+/* Positioned, so text kept for screen readers scrolls with its cell and can't widen the page. */
+.clad-table__scroll {
+	position: relative;
+	overflow-x: auto;
+}
+
+/* Inside the card's edge, which clips. */
+.clad-table .clad-table__scroll:focus-visible {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: -2px;
+}
+
+/* Separate borders: collapsed ones scroll away from a sticky header. */
+.clad-table__table {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	border-collapse: separate;
+	border-spacing: 0;
+	background: none;
+	font-size: inherit;
+	overflow-wrap: break-word;
+}
+
+.clad-table__table > tbody > tr {
+	background: var(--clad-table-row-bg, none);
+	color: inherit;
+}
+
+.clad-table__table > tbody > tr:nth-child(even) {
+	background: var(--clad-table-even-bg, var(--clad-table-row-bg, var(--clad-table-stripe, none)));
+}
+
+.clad-table__table > tbody > tr:hover {
+	background: var(--clad-table-hover-bg, var(--clad-table-wash));
+	color: var(--clad-table-hover-color, inherit);
+}
+
+/* Column colour: the body's cells in the chosen columns. The default tint is see-through, so a
+   row's own colour, stripe and hover still show under it. */
+.clad-table .clad-table__table > tbody > tr > .clad-table__hl {
+	background: var(--clad-table-col-bg, var(--clad-table-col));
+	color: var(--clad-table-col-color, inherit);
+}
+
+/* Specific enough to undo the table styles of themes. A line runs under the header, above each row
+   after the first, and above the footer, so none doubles the card's own edge, and a row span covers
+   the lines it spans. Lines between columns start at the second column. */
+.clad-table .clad-table__table > thead > tr > th,
+.clad-table .clad-table__table > tbody > tr > *,
+.clad-table .clad-table__table > tfoot > tr > * {
+	padding: var(--clad-table-padding, var(--clad-table-pad));
+	overflow-wrap: break-word;
+	border: 0 solid var(--clad-table-line-color, var(--clad-line));
+	border-inline-start-width: var(--clad-table-side, var(--clad-table-cols));
+	background: none;
+	color: inherit;
+	text-align: var(--clad-table-align, start);
+	text-transform: none;
+	vertical-align: middle;
+}
+
+.clad-table .clad-table__table > * > tr > .clad-table__first {
+	border-inline-start-width: 0;
+}
+
+.clad-table .clad-table__table > thead > tr > th {
+	border-block-end-width: var(--clad-table-line, var(--clad-table-rows));
+	background: var(--clad-table-header-bg, var(--clad-table-head));
+	color: var(--clad-table-header-color, var(--clad-table-head-ink));
+	font-weight: 600;
+	vertical-align: bottom;
+}
+
+/* Hello Elementor lines the top of a table's first header row, with a rule more specific than the
+   one above. */
+.clad-table .clad-table__table > thead:first-child > tr:first-child > th {
+	border-block-start-width: 0;
+}
+
+.clad-table .clad-table__table > tbody > tr + tr > * {
+	border-block-start-width: var(--clad-table-line, var(--clad-table-rows));
+}
+
+.clad-table .clad-table__table > tbody > tr > * {
+	font-weight: inherit;
+}
+
+.clad-table .clad-table__table > tbody > tr > th {
+	font-weight: 600;
+}
+
+/* A footer looks like the header unless it's given its own colours. */
+.clad-table .clad-table__table > tfoot > tr > * {
+	border-block-start-width: var(--clad-table-line, var(--clad-table-rows));
+	background: var(--clad-table-footer-bg, var(--clad-table-header-bg, var(--clad-table-head)));
+	color: var(--clad-table-footer-color, var(--clad-table-header-color, var(--clad-table-head-ink)));
+	font-weight: 600;
+}
+
+/* A column's own alignment wins over the widget's. */
+.clad-table .clad-table__table > * > tr > .clad-table__cell--start {
+	text-align: start;
+}
+
+.clad-table .clad-table__table > * > tr > .clad-table__cell--center {
+	text-align: center;
+}
+
+.clad-table .clad-table__table > * > tr > .clad-table__cell--end {
+	text-align: end;
+}
+
+.clad-table__cell--number {
+	font-variant-numeric: tabular-nums;
+}
+
+/* Columns hidden per device: the "device" control turns the matching property to `none`. */
+.clad-table .clad-table__table > * > tr > .clad-table__hide-desktop {
+	display: var(--clad-table-hide-desktop, table-cell);
+}
+
+.clad-table .clad-table__table > * > tr > .clad-table__hide-tablet {
+	display: var(--clad-table-hide-tablet, table-cell);
+}
+
+.clad-table .clad-table__table > * > tr > .clad-table__hide-mobile {
+	display: var(--clad-table-hide-mobile, table-cell);
+}
+
+/* The caption is the card's title, with a line between it and the table. */
+.clad-table__caption {
+	padding: var(--clad-table-padding, var(--clad-table-pad));
+	overflow-wrap: break-word;
+	border: 0 solid var(--clad-table-line-color, var(--clad-line));
+	border-block-end-width: var(--clad-table-line, var(--clad-table-rows));
+	color: var(--clad-table-caption-color, inherit);
+	font-weight: 600;
+	text-align: start;
+}
+
+.clad-table__caption--below {
+	caption-side: bottom;
+	border-block-start-width: var(--clad-table-line, var(--clad-table-rows));
+	border-block-end-width: 0;
+}
+
+.clad-table__caption--hidden,
+.clad-table__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	border: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Cell content. */
+/* Link cells and links in rich cells. Specific enough to beat `.elementor a`, which drops the underline. */
+.clad-table__table a:not(.clad-table__button) {
+	color: var(--clad-table-link-color, var(--clad-accent-ink));
+	text-decoration: underline;
+}
+
+.clad-table .clad-table__button {
+	display: inline-block;
+	padding: 0.4em 0.95em;
+	border: 1px solid var(--clad-table-button-bg, transparent);
+	border-radius: var(--clad-table-button-radius, var(--clad-pill));
+	background: var(--clad-table-button-bg, var(--clad-tint));
+	color: var(--clad-table-button-color, var(--clad-accent-ink));
+	font-weight: 600;
+	line-height: 1.25;
+	text-decoration: none;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.clad-table .clad-table__button:hover {
+	background: var(--clad-table-button-bg, var(--clad-tint-strong));
+}
+
+.clad-table__icon {
+	display: inline-flex;
+	color: var(--clad-table-icon-color, inherit);
+	font-size: var(--clad-table-icon-size, 1.1em);
+	vertical-align: middle;
+}
+
+.clad-table__icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.clad-table .clad-table__image {
+	display: block;
+	width: var(--clad-table-image-width, auto);
+	max-width: 100%;
+	height: auto;
+}
+
+/* Scroll hint: a soft shadow inside the side with more to see. */
+.clad-table__frame::before,
+.clad-table__frame::after {
+	content: "";
+	position: absolute;
+	z-index: 2;
+	top: 0;
+	bottom: 0;
+	width: 1em;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s;
+}
+
+.clad-table__frame::before {
+	inset-inline-start: 0;
+	box-shadow: inset calc(var(--clad-table-hint-dir, 1) * 0.75em) 0 0.75em -0.75em color-mix(in srgb, var(--clad-ink) 35%, transparent);
+}
+
+.clad-table__frame::after {
+	inset-inline-end: 0;
+	box-shadow: inset calc(var(--clad-table-hint-dir, 1) * -0.75em) 0 0.75em -0.75em color-mix(in srgb, var(--clad-ink) 35%, transparent);
+}
+
+.clad-table__frame:dir(rtl) {
+	--clad-table-hint-dir: -1;
+}
+
+.clad-table__frame.has-more-start::before,
+.clad-table__frame.has-more-end::after {
+	opacity: 1;
+}
+
+/* Sticky header. A box that scrolls sideways also traps the header vertically, so the script says
+   when the table fits: then the header follows the page. If not, the table scrolls in its own box.
+   The header's colour is opaque in every design, so rows don't show through it. */
+.clad-table--sticky {
+	--clad-table-bar: var(--wp-admin--admin-bar--height, 0px);
+}
+
+@media (max-width: 600px) {
+	.clad-table--sticky {
+		--clad-table-bar: 0px;
+	}
+}
+
+.clad-table--sticky .clad-table__scroll {
+	max-height: calc(100vh - var(--clad-table-bar, 0px));
+	overflow: auto;
+}
+
+.clad-table--sticky .clad-table__scroll.is-fits {
+	max-height: none;
+	overflow: visible;
+}
+
+.clad-table--sticky .clad-table__table > thead > tr > th {
+	position: sticky;
+	z-index: 1;
+	top: 0;
+}
+
+.clad-table--sticky .clad-table__scroll.is-fits .clad-table__table > thead > tr > th {
+	top: calc(var(--clad-table-sticky-top, 0px) + var(--clad-table-bar, 0px));
+}
+
+/* Sort buttons look like the header text they replace. */
+.clad-table .clad-table__sort.clad-table__sort {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-align: inherit;
+	text-transform: inherit;
+	cursor: pointer;
+	appearance: none;
+}
+
+/* The header text lines up with its column. In a column aligned to the end, the arrow goes before
+   the text, so the text's edge meets the numbers' edge. */
+.clad-table .clad-table__table > thead > tr > th > .clad-table__sort {
+	flex-direction: var(--clad-table-sort-flow, row);
+	justify-content: var(--clad-table-align, start);
+}
+
+.clad-table .clad-table__table > thead > tr > .clad-table__cell--start > .clad-table__sort {
+	flex-direction: row;
+	justify-content: start;
+}
+
+.clad-table .clad-table__table > thead > tr > .clad-table__cell--center > .clad-table__sort {
+	flex-direction: row;
+	justify-content: center;
+}
+
+.clad-table .clad-table__table > thead > tr > .clad-table__cell--end > .clad-table__sort {
+	flex-direction: row-reverse;
+	justify-content: end;
+}
+
+.clad-table .clad-table__sort:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.clad-table__sort::after {
+	content: "\2195";
+	content: "\2195" / "";
+	opacity: 0.45;
+}
+
+[aria-sort="ascending"] > .clad-table__sort::after {
+	content: "\2191";
+	content: "\2191" / "";
+	opacity: 1;
+}
+
+[aria-sort="descending"] > .clad-table__sort::after {
+	content: "\2193";
+	content: "\2193" / "";
+	opacity: 1;
+}
+
+/* Search and pages. Their labels and the row count sit on the page in the scheme's text colour,
+   so Dark suits a dark section (spec §3.7); the boxes and buttons are our surfaces. */
+.clad-table__tools,
+.clad-table__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	color: var(--clad-table-tools-color, var(--clad-ink));
+}
+
+.clad-table__tools {
+	justify-content: flex-end;
+	gap: 0.5em;
+	margin-bottom: 0.75em;
+}
+
+.clad-table__footer {
+	justify-content: space-between;
+	gap: 0.5em 1em;
+	margin-top: 0.75em;
+}
+
+/* Themes space and colour labels: these follow the tools' own colour. */
+.clad-table label.clad-table__tool-text {
+	margin: 0;
+	color: inherit;
+}
+
+.clad-table__tools[hidden],
+.clad-table__sizes[hidden],
+.clad-table__footer[hidden],
+.clad-table__pages[hidden],
+.clad-table__count[hidden] {
+	display: none;
+}
+
+/* :not(#clad-never): spec §4. */
+.clad-table .clad-table__search:not(#clad-never),
+.clad-table .clad-table__size,
+.clad-table .clad-table__page.clad-table__page {
+	min-width: 0;
+	max-width: 100%;
+	margin: 0;
+	border: 1px solid var(--clad-table-tools-border, var(--clad-line));
+	border-radius: var(--clad-pill);
+	background: var(--clad-table-tools-bg, var(--clad-surface));
+	box-shadow: none;
+	color: var(--clad-table-tools-color, var(--clad-ink));
+	font: inherit;
+	line-height: 1.4;
+}
+
+/* The search box keeps its label beside it, and shrinks before it leaves the line. */
+.clad-table__find {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	min-width: 0;
+	max-width: 100%;
+}
+
+.clad-table .clad-table__search:not(#clad-never) {
+	flex: 0 1 auto;
+	width: auto;
+	padding: 0.4em 0.9em;
+	appearance: none;
+}
+
+/* The menu at the start, the search box at the end. */
+.clad-table__sizes {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	margin-inline-end: auto;
+}
+
+/* The menu draws its own arrow, inset as far from the edge as the search box's clear button: the
+   browser's own sits against the edge. */
+.clad-table__menu {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+}
+
+.clad-table .clad-table__size {
+	width: auto;
+	padding-block: 0.4em;
+	padding-inline: 0.85em 2.3em;
+	appearance: none;
+	cursor: pointer;
+}
+
+.clad-table__chevron {
+	position: absolute;
+	inset-inline-end: 0.9em;
+	width: 0.7em;
+	height: auto;
+	color: var(--clad-table-tools-color, var(--clad-ink));
+	pointer-events: none;
+}
+
+/* The list opens on our surface, whatever colour the text around it is. */
+.clad-table .clad-table__size option {
+	background: var(--clad-surface);
+	color: var(--clad-ink);
+}
+
+.clad-table__count {
+	margin: 0;
+}
+
+.clad-table__pages {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.3em;
+}
+
+.clad-table .clad-table__page.clad-table__page {
+	min-width: 2.4em;
+	padding: 0.35em 0.75em;
+	cursor: pointer;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.clad-table .clad-table__page.clad-table__page:not(:disabled, [aria-current="page"]):hover {
+	background: var(--clad-tint);
+}
+
+.clad-table .clad-table__page.clad-table__page[aria-current="page"] {
+	border-color: var(--clad-table-page-bg, var(--clad-accent));
+	background: var(--clad-table-page-bg, var(--clad-accent));
+	color: var(--clad-table-page-color, var(--clad-on-accent));
+	font-weight: 600;
+}
+
+.clad-table .clad-table__page.clad-table__page:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.clad-table .clad-table__page:focus-visible {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: 2px;
+}
+
+/* Browsers show focus on these however they were reached, so it's quiet here: the line turns to the accent. */
+.clad-table .clad-table__search:focus:not(#clad-never),
+.clad-table .clad-table__size:focus {
+	border-color: var(--clad-accent);
+	outline: none;
+}
+
+.clad-empty {
+	margin: 0;
+	padding: 1em;
+	border: 1px dashed currentColor;
+	opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.clad-table__frame::before,
+	.clad-table__frame::after,
+	.clad-table .clad-table__button,
+	.clad-table .clad-table__page {
+		transition: none;
+	}
+}
+
+@media print {
+	.clad-table__tools,
+	.clad-table__footer,
+	.clad-table__frame::before,
+	.clad-table__frame::after,
+	.clad-table__sort::after {
+		display: none;
+	}
+
+	.clad-table__frame {
+		box-shadow: none;
+	}
+
+	.clad-table .clad-table__scroll {
+		max-height: none;
+		overflow: visible;
+	}
+
+	.clad-table--sticky .clad-table__table > thead > tr > th {
+		position: static;
+	}
+
+	/* Totals print once, at the end, instead of on every sheet. */
+	.clad-table__table > tfoot {
+		display: table-row-group;
+	}
+}

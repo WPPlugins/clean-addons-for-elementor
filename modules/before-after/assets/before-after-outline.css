@@ -1,0 +1,18 @@
+/* Before/after, Outline design (spec §3.7): drawn with lines. The photo framed by a line with small
+   corners and no shadow, the handle ringed in the accent, and labels as framed tags. Loaded after
+   before-after.css, only where the design is chosen. It changes tokens only, so the Style tab
+   still wins. Every token is set on .clad-ba itself: the shared ones (shadow, radius) would
+   otherwise reach other widgets in Outline on the same page. */
+.clad-design-outline .clad-ba {
+	--clad-radius: 0.5rem;
+	--clad-pill: 0.375rem;
+	--clad-shadow: 0 0 #0000;
+	--clad-ba-edge: 1px solid var(--clad-line);
+	--clad-ba-knob-line: var(--clad-accent);
+	--clad-ba-knob-shade: 0 0 #0000;
+	--clad-ba-tag-line: var(--clad-line);
+}
+
+.clad-scheme-dark.clad-design-outline .clad-ba {
+	--clad-ba-knob-line: var(--clad-accent-ink);
+}

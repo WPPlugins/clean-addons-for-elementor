@@ -1,0 +1,23 @@
+/* Specs list, Outline design (spec §3.7): drawn with lines. Framed cards with the soft shadow and
+   small corners, a line in the accent under each group's heading, an outlined "Show more", and
+   checks in a ring. Loaded after specs.css, only where the design is chosen. It changes tokens
+   only, on .clad-specs itself, so the Style tab still wins and no other widget in Outline is
+   touched. */
+.clad-design-outline .clad-specs {
+	--clad-radius: 0.5rem;
+	--clad-radius-sm: 0.375rem;
+	--clad-pill: 0.375rem;
+	--clad-specs-d-head-line: var(--clad-accent);
+	--clad-specs-d-head-lw: 2px;
+	--clad-specs-d-btn: transparent;
+	--clad-specs-d-btn-hover: var(--clad-tint);
+	--clad-specs-d-btn-line: var(--clad-accent);
+	--clad-specs-d-yes-bg: transparent;
+	--clad-specs-d-yes-line: var(--clad-accent);
+}
+
+.clad-scheme-dark.clad-design-outline .clad-specs {
+	--clad-specs-d-head-line: var(--clad-accent-ink);
+	--clad-specs-d-btn-line: var(--clad-accent-ink);
+	--clad-specs-d-yes-line: var(--clad-accent-ink);
+}

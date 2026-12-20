@@ -1,0 +1,14 @@
+/* Steps, Solid design (spec §3.7): flat filled shapes. Markers filled with the accent, a shade
+   darker on hover, the connector in a tint of the accent, the highlighted step ringed in the
+   accent, and labels as plain bold text. Loaded after steps.css, only where the design is chosen. It
+   changes tokens only, on .clad-steps itself, so the Style tab still wins and no other widget in
+   Solid is touched. */
+.clad-design-solid .clad-steps {
+	--clad-steps-d-mark: var(--clad-accent);
+	--clad-steps-d-mark-hover: color-mix(in srgb, var(--clad-accent) 85%, #000);
+	--clad-steps-d-mark-ink: var(--clad-on-accent);
+	--clad-steps-d-line: var(--clad-tint-strong);
+	--clad-steps-d-now-ring: 2px solid var(--clad-accent);
+	--clad-steps-d-tag: transparent;
+	--clad-steps-d-tag-pad: 0;
+}

@@ -1,0 +1,20 @@
+/* Testimonials, Outline design (spec §3.7): drawn with lines. Framed cards with small corners and no
+   shadow, the quotation mark and a ring round each photo in the accent, outlined arrows. Loaded after
+   testimonials.css, only where the design is chosen. It changes tokens only, on .clad-tst itself, so
+   the Style tab still wins. */
+.clad-design-outline .clad-tst {
+	--clad-pill: 0.375rem;
+	--clad-tst-d-shadow: none;
+	--clad-tst-d-radius: 0.5rem;
+	--clad-tst-d-mark: var(--clad-accent);
+	--clad-tst-d-photo-line: var(--clad-accent);
+	--clad-tst-d-arrow: transparent;
+	--clad-tst-d-arrow-ink: var(--clad-accent-ink);
+	--clad-tst-d-arrow-line: var(--clad-accent);
+}
+
+.clad-scheme-dark.clad-design-outline .clad-tst {
+	--clad-tst-d-mark: var(--clad-accent-ink);
+	--clad-tst-d-photo-line: var(--clad-accent-ink);
+	--clad-tst-d-arrow-line: var(--clad-accent-ink);
+}

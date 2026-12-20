@@ -1,0 +1,317 @@
+/* Info Box (docs/widgets/info-box.md), in the design language (spec §3.7). This is Soft, the default:
+   a white card with a thin border and a soft shadow, the icon on a pale tint of the accent, a tinted
+   button. Fonts come from the theme. info-box-outline.css and info-box-solid.css change only the
+   --clad-ib-d-* tokens below, so a Style control's own property always wins over the design.
+
+   The card fills its column's height and keeps its button at the bottom, so cards in a row line up.
+   The Layout controls set the direction (--clad-ib-flow) and, with it, what aligns the icon: the
+   alignment above the text, the vertical alignment beside it (--clad-ib-cross). */
+.clad-ib {
+	--clad-ib-d-bg: var(--clad-surface);
+	--clad-ib-d-line: var(--clad-line);
+	--clad-ib-d-hover-line: var(--clad-accent);
+	--clad-ib-d-shadow: var(--clad-shadow);
+	--clad-ib-d-shadow-up: var(--clad-shadow-up);
+	--clad-ib-d-radius: var(--clad-radius);
+	--clad-ib-d-media: var(--clad-tint);
+	--clad-ib-d-media-ink: var(--clad-accent-ink);
+	--clad-ib-d-media-line: transparent;
+	--clad-ib-d-media-radius: var(--clad-radius-sm);
+	--clad-ib-d-button: var(--clad-tint);
+	--clad-ib-d-button-hover: var(--clad-tint-strong);
+	--clad-ib-d-button-ink: var(--clad-accent-ink);
+	--clad-ib-d-button-hover-ink: var(--clad-accent-ink);
+	--clad-ib-d-button-line: transparent;
+	--clad-ib-d-badge: var(--clad-tint);
+	--clad-ib-d-badge-ink: var(--clad-accent-ink);
+	--clad-ib-d-badge-line: var(--clad-tint);
+	position: relative;
+	display: flex;
+	flex-direction: var(--clad-ib-flow, column);
+	align-items: var(--clad-ib-cross, var(--clad-ib-items, flex-start));
+	gap: var(--clad-ib-media-gap, 1.25em);
+	block-size: 100%;
+	padding: var(--clad-ib-padding, 1.75em);
+	border: var(--clad-ib-line-width, 1px) solid var(--clad-ib-line, var(--clad-ib-d-line));
+	border-radius: var(--clad-ib-radius, var(--clad-ib-d-radius));
+	background: var(--clad-ib-bg, var(--clad-ib-d-bg));
+	color: var(--clad-ink);
+	box-shadow: var(--clad-ib-d-shadow);
+	text-align: var(--clad-ib-align, start);
+	transition: background-color 0.2s, border-color 0.2s;
+}
+
+/* Without Elementor's lean markup there's a wrapper between the widget and the box. */
+.elementor-widget-clad-info-box > .elementor-widget-container {
+	block-size: 100%;
+}
+
+/* Hover colours from the Style tab; a clickable box also shows it when its link has the keyboard,
+   with its border in the accent by default. */
+.clad-ib:hover {
+	border-color: var(--clad-ib-hover-line, var(--clad-ib-line, var(--clad-ib-d-line)));
+	background: var(--clad-ib-hover-bg, var(--clad-ib-bg, var(--clad-ib-d-bg)));
+}
+
+.clad-ib--box:is(:hover, :focus-within) {
+	border-color: var(--clad-ib-hover-line, var(--clad-ib-d-hover-line));
+	background: var(--clad-ib-hover-bg, var(--clad-ib-bg, var(--clad-ib-d-bg)));
+}
+
+/* The hover effects move the box, so they're for a mouse, and for visitors happy with motion. The
+   keyboard gets the same while it's on the box's link. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.clad-ib-hover-lift .clad-ib,
+	.clad-ib-hover-grow .clad-ib {
+		transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s, border-color 0.2s;
+	}
+
+	.clad-ib-hover-lift .clad-ib:is(:hover, :has(:focus-visible)) {
+		box-shadow: var(--clad-ib-d-shadow-up);
+		transform: translateY(-0.1em);
+	}
+
+	.clad-ib-hover-grow .clad-ib:is(:hover, :has(:focus-visible)) {
+		transform: scale(1.015);
+	}
+}
+
+.clad-ib--box:has(.clad-ib__link:focus-visible) {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: 2px;
+}
+
+.clad-ib--box .clad-ib__link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+.clad-ib.clad-ib--box .clad-ib__link:focus-visible {
+	outline: none;
+}
+
+/* Links in the description stay clickable above a whole-box link. */
+.clad-ib--box .clad-ib__text a {
+	position: relative;
+	z-index: 1;
+}
+
+.clad-ib__media {
+	box-sizing: border-box;
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--clad-ib-media-line, var(--clad-ib-d-media-line));
+	border-radius: var(--clad-ib-media-radius, var(--clad-ib-d-media-radius));
+	background: var(--clad-ib-media-bg, var(--clad-ib-d-media));
+	color: var(--clad-ib-media-color, var(--clad-ib-d-media-ink));
+	line-height: 1;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.clad-ib:hover .clad-ib__media {
+	background: var(--clad-ib-media-hover-bg, var(--clad-ib-media-bg, var(--clad-ib-d-media)));
+	color: var(--clad-ib-media-hover-color, var(--clad-ib-media-color, var(--clad-ib-d-media-ink)));
+}
+
+/* The tile grows with the icon, a little over twice its size. */
+.clad-ib__media--icon {
+	inline-size: 2.25em;
+	block-size: 2.25em;
+	font-size: var(--clad-ib-icon, 1.5em);
+}
+
+.clad-ib__media--icon i,
+.clad-ib__media--icon svg {
+	inline-size: 1em;
+	block-size: 1em;
+	font-size: 1em;
+	line-height: 1;
+	text-align: center;
+	fill: currentColor;
+}
+
+.clad-ib__media--number {
+	min-inline-size: 2.25em;
+	padding: 0.4em 0.6em;
+	font-size: 1.5em;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+/* An image shows as it is: no frame or tint. */
+.clad-ib .clad-ib__media--image {
+	inline-size: var(--clad-ib-image, 5em);
+	max-inline-size: 100%;
+	overflow: hidden;
+	border: 0;
+	background: none;
+}
+
+.clad-ib .clad-ib__media--image img {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: auto;
+}
+
+/* The text column. It stretches across the box, or down it beside an icon, so the button sits at
+   the bottom. */
+.clad-ib__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	align-items: var(--clad-ib-items, flex-start);
+	align-self: stretch;
+	gap: var(--clad-ib-gap, 0.6em);
+	min-inline-size: 0;
+}
+
+.clad-ib__head {
+	display: flex;
+	flex-direction: column;
+	align-items: inherit;
+	gap: 0.35em;
+	margin: 0;
+}
+
+.clad-ib .clad-ib__above {
+	margin: 0;
+	color: var(--clad-ib-above-color, var(--clad-accent-ink));
+	font-size: 0.8em;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+/* Themes size tags very differently, so the title's size follows the box until the Style tab says
+   otherwise. */
+.clad-ib .clad-ib__title {
+	margin: 0;
+	color: var(--clad-ib-title-color, var(--clad-ink));
+	font-size: 1.25em;
+	font-weight: 600;
+	line-height: 1.3;
+	transition: color 0.2s;
+}
+
+.clad-ib .clad-ib__link {
+	color: inherit;
+	text-decoration: none;
+}
+
+.clad-ib__link:hover {
+	text-decoration: underline;
+}
+
+.clad-ib__title:has(.clad-ib__link:hover),
+.clad-ib--box:hover .clad-ib__title {
+	color: var(--clad-ib-title-hover-color, var(--clad-ib-title-color, var(--clad-ink)));
+}
+
+.clad-ib--box .clad-ib__link:hover {
+	text-decoration: none;
+}
+
+.clad-ib__text {
+	color: var(--clad-ib-text-color, var(--clad-ink-soft));
+}
+
+.clad-ib__text > :first-child {
+	margin-block-start: 0;
+}
+
+.clad-ib__text > :last-child {
+	margin-block-end: 0;
+}
+
+/* Links in a description stand out by more than colour (WCAG 1.4.1), whatever the theme does. */
+.clad-ib .clad-ib__text a {
+	text-decoration: underline;
+}
+
+.clad-ib__action {
+	margin-block-start: auto;
+	padding-block-start: 0.6em;
+}
+
+.clad-ib .clad-ib__button {
+	display: inline-flex;
+	flex-direction: var(--clad-ib-button-dir, row);
+	align-items: center;
+	gap: 0.5em;
+	padding: 0.6em 1.2em;
+	border: 1px solid var(--clad-ib-button-line, var(--clad-ib-d-button-line));
+	border-radius: var(--clad-pill);
+	background: var(--clad-ib-button-bg, var(--clad-ib-d-button));
+	color: var(--clad-ib-button-color, var(--clad-ib-d-button-ink));
+	font-weight: 600;
+	line-height: 1.3;
+	text-decoration: none;
+	transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.clad-ib .clad-ib__button:hover,
+.clad-ib--box:hover .clad-ib__button {
+	background: var(--clad-ib-button-hover-bg, var(--clad-ib-d-button-hover));
+	color: var(--clad-ib-button-hover-color, var(--clad-ib-button-color, var(--clad-ib-d-button-hover-ink)));
+}
+
+.clad-ib__button-icon {
+	display: inline-flex;
+	font-size: 0.85em;
+}
+
+.clad-ib__button-icon svg {
+	inline-size: 1em;
+	block-size: 1em;
+	fill: currentColor;
+}
+
+/* As a text link, from the Style tab: no frame, underlined on hover. */
+.clad-ib-button-text .clad-ib .clad-ib__button {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--clad-ib-button-color, var(--clad-accent-ink));
+}
+
+.clad-ib-button-text .clad-ib .clad-ib__button:hover,
+.clad-ib-button-text .clad-ib--box:hover .clad-ib__button {
+	background: none;
+	text-decoration: underline;
+}
+
+/* The badge sits in the top corner, inside the box, so a box with one is the same size as the
+   others in its row. */
+.clad-ib__badge {
+	position: absolute;
+	inset-block-start: 1em;
+	inset-inline-end: 1em;
+	padding: 0.2em 0.75em;
+	border: 1px solid var(--clad-ib-badge-line, var(--clad-ib-d-badge-line));
+	border-radius: var(--clad-pill);
+	background: var(--clad-ib-badge-bg, var(--clad-ib-d-badge));
+	color: var(--clad-ib-badge-color, var(--clad-ib-d-badge-ink));
+	font-size: 0.75em;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.clad-empty {
+	margin: 0;
+	padding: 1em;
+	border: 1px dashed currentColor;
+	opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.clad-ib,
+	.clad-ib__title,
+	.clad-ib .clad-ib__button {
+		transition: none;
+	}
+}

@@ -1,0 +1,14 @@
+/* Accordion and FAQ, Outline design (spec §3.7): drawn with lines. The items join into one frame
+   with a line between each, small corners and no shadow; the open title and the icon's ring are in
+   the accent. Loaded after accordion.css, only where the design is chosen. It changes tokens only,
+   on .clad-acc itself, so the Style tab still wins. */
+.clad-design-outline .clad-acc {
+	--clad-acc-d-shadow: none;
+	--clad-acc-d-radius: 0.5rem;
+	--clad-acc-d-inner-radius: 0;
+	--clad-acc-d-gap: 0;
+	--clad-acc-d-overlap: var(--clad-acc-line-width, 1px);
+	--clad-acc-d-open-ink: var(--clad-accent-ink);
+	--clad-acc-d-icon-bg: transparent;
+	--clad-acc-d-icon-ring: 1.5px;
+}

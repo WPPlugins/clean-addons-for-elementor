@@ -1,0 +1,384 @@
+/* The table's data editor, in Elementor's editor only. Colours come from the editor's own UI
+   variables, so it follows its light and dark modes. */
+.clad-table-data {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.clad-te {
+	--clad-te-bg: var(--e-a-bg-default, #fff);
+	--clad-te-alt: var(--e-a-bg-hover, #f1f2f3);
+	--clad-te-text: var(--e-a-color-txt, #3f444b);
+	--clad-te-line: var(--e-a-border-color, #d5d8dc);
+	--clad-te-accent: var(--e-a-color-primary-bold, #93003f);
+
+	position: fixed;
+	z-index: 9990;
+	inset: 0;
+	display: flex;
+	padding: 24px;
+	background: rgb(0 0 0 / 50%);
+	color: var(--clad-te-text);
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.clad-te *,
+.clad-te *::before {
+	box-sizing: border-box;
+}
+
+.clad-te [hidden] {
+	display: none !important;
+}
+
+.clad-te__box {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+	border-radius: 6px;
+	background: var(--clad-te-bg);
+	box-shadow: 0 8px 40px rgb(0 0 0 / 30%);
+}
+
+.clad-te__top,
+.clad-te__toolbar,
+.clad-te__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 14px;
+}
+
+.clad-te__top {
+	justify-content: space-between;
+	border-bottom: 1px solid var(--clad-te-line);
+}
+
+.clad-te__title {
+	margin: 0;
+	color: inherit;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.clad-te__toolbar {
+	border-bottom: 1px solid var(--clad-te-line);
+}
+
+.clad-te__footer {
+	border-top: 1px solid var(--clad-te-line);
+}
+
+.clad-te__count,
+.clad-te__status,
+.clad-te__message,
+.clad-te__note {
+	margin: 0;
+}
+
+.clad-te__status {
+	flex: 1;
+	padding: 0 12px;
+	color: var(--clad-te-accent);
+}
+
+.clad-te__button {
+	padding: 6px 10px;
+	border: 1px solid var(--clad-te-line);
+	border-radius: 3px;
+	background: var(--clad-te-bg);
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.clad-te__button:hover {
+	background: var(--clad-te-alt);
+}
+
+.clad-te__button--strong,
+.clad-te__button--strong:hover {
+	border-color: var(--clad-te-accent);
+	background: var(--clad-te-accent);
+	color: #fff;
+}
+
+.clad-te__close {
+	padding: 2px 10px;
+	font-size: 18px;
+	line-height: 1.2;
+}
+
+.clad-te__hint {
+	margin: 0;
+	padding: 8px 20px;
+}
+
+.clad-te--plain .clad-te__side {
+	display: none;
+}
+
+.clad-te__main {
+	position: relative;
+	display: flex;
+	flex: 1;
+	min-height: 0;
+}
+
+.clad-te__scroller {
+	flex: 1;
+	min-width: 0;
+	overflow: auto;
+}
+
+/* Separate borders keep the sticky rows and column drawn while scrolling. */
+.clad-te__grid {
+	table-layout: fixed;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+
+.clad-te__grid th,
+.clad-te__grid td {
+	padding: 0;
+	border-inline-end: 1px solid var(--clad-te-line);
+	border-bottom: 1px solid var(--clad-te-line);
+	background: var(--clad-te-bg);
+}
+
+.clad-te__grid thead th,
+.clad-te__grid thead td {
+	position: sticky;
+	z-index: 2;
+	background: var(--clad-te-alt);
+}
+
+.clad-te__letters th,
+.clad-te__letters td {
+	top: 0;
+	height: 26px;
+}
+
+.clad-te__headrow th,
+.clad-te__headrow td {
+	top: 26px;
+	height: 34px;
+	font-weight: 600;
+}
+
+.clad-te__rowname {
+	position: sticky;
+	inset-inline-start: 0;
+	z-index: 1;
+	background: var(--clad-te-alt) !important;
+	font-size: 11px;
+	font-weight: 400;
+	text-align: center;
+}
+
+.clad-te__grid thead .clad-te__rowname,
+.clad-te__corner {
+	inset-inline-start: 0;
+	z-index: 3 !important;
+}
+
+.clad-te__corner {
+	position: sticky;
+}
+
+.clad-te__pick {
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.clad-te__pick:focus-visible,
+.clad-te__button:focus-visible {
+	outline: 2px solid var(--clad-te-accent);
+	outline-offset: -2px;
+}
+
+.clad-te__input {
+	display: block;
+	width: 100%;
+	height: 33px;
+	margin: 0;
+	padding: 0 8px;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+}
+
+.clad-te__input:focus {
+	outline: none;
+	box-shadow: none;
+}
+
+.clad-te__input--number {
+	font-variant-numeric: tabular-nums;
+}
+
+.clad-te__input--link,
+.clad-te__input--button,
+.clad-te__input--rich,
+.clad-te__input--icon,
+.clad-te__input--image {
+	color: var(--clad-te-accent);
+}
+
+.clad-te__cell.is-selected {
+	background: color-mix(in srgb, var(--clad-te-accent) 12%, var(--clad-te-bg));
+}
+
+.clad-te__cell.is-active {
+	outline: 2px solid var(--clad-te-accent);
+	outline-offset: -2px;
+}
+
+.clad-te__side {
+	flex: none;
+	width: 270px;
+	padding: 12px 14px;
+	border-inline-start: 1px solid var(--clad-te-line);
+	overflow-y: auto;
+}
+
+.clad-te__heading {
+	margin: 0 0 10px;
+	color: inherit;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.clad-te__side .clad-te__heading:not(:first-child) {
+	margin-top: 18px;
+	padding-top: 14px;
+	border-top: 1px solid var(--clad-te-line);
+}
+
+.clad-te__field {
+	display: block;
+	margin-bottom: 10px;
+}
+
+.clad-te__label {
+	display: block;
+	margin-bottom: 4px;
+	padding: 0;
+	font-size: 12px;
+}
+
+.clad-te__text,
+.clad-te__select {
+	display: block;
+	width: 100%;
+	padding: 5px 7px;
+	border: 1px solid var(--clad-te-line);
+	border-radius: 3px;
+	background: var(--clad-te-bg);
+	color: inherit;
+	font: inherit;
+}
+
+textarea.clad-te__text {
+	min-height: 84px;
+	resize: vertical;
+}
+
+.clad-te__check {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 6px;
+}
+
+.clad-te__check input {
+	margin: 0;
+}
+
+.clad-te__devices {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.clad-te__mini,
+.clad-te__pickline {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 8px;
+}
+
+.clad-te__preview {
+	width: 40px;
+	height: 40px;
+	object-fit: cover;
+}
+
+.clad-te__preview-icon {
+	font-size: 22px;
+}
+
+.clad-te__import {
+	flex: 1;
+	max-width: 760px;
+	padding: 16px 20px;
+	overflow-y: auto;
+}
+
+.clad-te__import .clad-te__field {
+	margin-top: 16px;
+}
+
+.clad-te__import .clad-te__message {
+	margin-top: 12px;
+	color: var(--clad-te-accent);
+}
+
+.clad-te__result {
+	margin-top: 12px;
+}
+
+.clad-te__result p {
+	margin: 0 0 8px;
+}
+
+.clad-te__warning {
+	color: var(--clad-te-accent);
+}
+
+.clad-te__sample {
+	margin-bottom: 10px;
+	border-collapse: collapse;
+}
+
+.clad-te__sample td {
+	max-width: 160px;
+	padding: 3px 8px;
+	border: 1px solid var(--clad-te-line);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.clad-te__back {
+	display: block;
+	margin-top: 18px;
+}

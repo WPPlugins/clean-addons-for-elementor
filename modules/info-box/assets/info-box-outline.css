@@ -1,0 +1,24 @@
+/* Info Box, Outline design (spec §3.7): drawn with lines. A framed card with small corners and no
+   shadow, the icon in a thin accent frame, an outlined button and an outlined badge. Loaded after
+   info-box.css, only where the design is chosen. It changes tokens only, on .clad-ib itself, so the
+   Style tab still wins. */
+.clad-design-outline .clad-ib {
+	--clad-pill: 0.375rem;
+	--clad-ib-d-shadow: none;
+	--clad-ib-d-radius: 0.5rem;
+	--clad-ib-d-media: transparent;
+	--clad-ib-d-media-line: var(--clad-accent);
+	--clad-ib-d-media-radius: 0.375rem;
+	--clad-ib-d-button: transparent;
+	--clad-ib-d-button-hover: var(--clad-tint);
+	--clad-ib-d-button-line: var(--clad-accent);
+	--clad-ib-d-badge: var(--clad-surface);
+	--clad-ib-d-badge-line: var(--clad-accent);
+}
+
+.clad-scheme-dark.clad-design-outline .clad-ib {
+	--clad-ib-d-hover-line: var(--clad-accent-ink);
+	--clad-ib-d-media-line: var(--clad-accent-ink);
+	--clad-ib-d-button-line: var(--clad-accent-ink);
+	--clad-ib-d-badge-line: var(--clad-accent-ink);
+}

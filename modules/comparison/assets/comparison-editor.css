@@ -1,0 +1,222 @@
+/* The comparison's feature grid, in Elementor's editor only. Colours come from the editor's own UI
+   variables, so it follows its light and dark modes. */
+.clad-comparison-data {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.clad-ce {
+	--clad-ce-bg: var(--e-a-bg-default, #fff);
+	--clad-ce-alt: var(--e-a-bg-hover, #f1f2f3);
+	--clad-ce-text: var(--e-a-color-txt, #3f444b);
+	--clad-ce-line: var(--e-a-border-color, #d5d8dc);
+	--clad-ce-accent: var(--e-a-color-primary-bold, #93003f);
+
+	position: fixed;
+	z-index: 9990;
+	inset: 0;
+	display: flex;
+	justify-content: center;
+	padding: 24px;
+	background: rgb(0 0 0 / 50%);
+	color: var(--clad-ce-text);
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.clad-ce *,
+.clad-ce *::before {
+	box-sizing: border-box;
+}
+
+.clad-ce__box {
+	display: flex;
+	flex: 0 1 960px;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+	border-radius: 6px;
+	background: var(--clad-ce-bg);
+	box-shadow: 0 8px 40px rgb(0 0 0 / 30%);
+}
+
+.clad-ce__top,
+.clad-ce__toolbar,
+.clad-ce__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 14px;
+}
+
+.clad-ce__top {
+	justify-content: space-between;
+	border-bottom: 1px solid var(--clad-ce-line);
+}
+
+.clad-ce__title {
+	margin: 0;
+	color: inherit;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.clad-ce__help {
+	margin: 0;
+	padding: 0 14px 10px;
+}
+
+.clad-ce__button {
+	padding: 6px 10px;
+	border: 1px solid var(--clad-ce-line);
+	border-radius: 3px;
+	background: var(--clad-ce-bg);
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.clad-ce__button:hover {
+	background: var(--clad-ce-alt);
+}
+
+.clad-ce__button--strong,
+.clad-ce__button--strong:hover {
+	border-color: var(--clad-ce-accent);
+	background: var(--clad-ce-accent);
+	color: #fff;
+}
+
+.clad-ce__close {
+	padding: 2px 10px;
+	font-size: 18px;
+	line-height: 1.2;
+}
+
+.clad-ce__button:focus-visible {
+	outline: 2px solid var(--clad-ce-accent);
+	outline-offset: -2px;
+}
+
+.clad-ce__scroller {
+	flex: 1;
+	min-height: 120px;
+	margin: 0 14px;
+	overflow: auto;
+	border: 1px solid var(--clad-ce-line);
+}
+
+.clad-ce__grid {
+	width: 100%;
+	margin: 0;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+
+.clad-ce__grid th,
+.clad-ce__grid td {
+	padding: 0;
+	border: 0;
+	border-inline-end: 1px solid var(--clad-ce-line);
+	border-bottom: 1px solid var(--clad-ce-line);
+	background: var(--clad-ce-bg);
+	color: inherit;
+}
+
+.clad-ce__grid thead th {
+	position: sticky;
+	z-index: 1;
+	top: 0;
+	padding: 6px 8px;
+	background: var(--clad-ce-alt);
+	font-weight: 600;
+	text-align: center;
+}
+
+.clad-ce__grid tbody th {
+	font-weight: 400;
+}
+
+.clad-ce__grid thead th:first-child {
+	min-width: 220px;
+	text-align: start;
+}
+
+.clad-ce__grid input[type="text"] {
+	display: block;
+	width: 100%;
+	min-width: 90px;
+	min-height: 32px;
+	margin: 0;
+	padding: 6px 8px;
+	border: 0;
+	border-radius: 0;
+	outline-offset: -2px;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+}
+
+.clad-ce__grid input:focus {
+	outline: 2px solid var(--clad-ce-accent);
+}
+
+.clad-ce__cell {
+	text-align: center;
+	cursor: pointer;
+}
+
+.clad-ce__grid .clad-ce__cell--text {
+	cursor: text;
+}
+
+.clad-ce__grid .clad-ce__cell--check,
+.clad-ce__grid .clad-ce__cell--cross,
+.clad-ce__grid .clad-ce__cell--dash {
+	caret-color: transparent;
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.clad-ce__grid .clad-ce__cell.has-note {
+	box-shadow: inset -8px 8px 0 -6px var(--clad-ce-accent);
+}
+
+.clad-ce__group th {
+	background: var(--clad-ce-alt);
+}
+
+.clad-ce__grid .clad-ce__group input {
+	font-weight: 700;
+}
+
+.clad-ce__note {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 10px 14px 0;
+}
+
+.clad-ce__note label {
+	flex: none;
+}
+
+.clad-ce__note-input {
+	flex: 1;
+	min-width: 0;
+}
+
+.clad-ce__footer {
+	justify-content: flex-end;
+}
+
+.clad-ce__status {
+	flex: 1;
+	margin: 0;
+}

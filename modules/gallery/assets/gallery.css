@@ -1,0 +1,399 @@
+/* Gallery (docs/widgets/gallery.md), in the design language (spec §3.7). This is Soft, the default:
+   images with rounded corners and no frame, captions in the soft text colour, filters as pills that
+   fill with a tint of the accent when chosen, and a light viewer. gallery-outline.css and
+   gallery-solid.css change only the --clad-gallery-d-* tokens below, so the Style tab still wins. */
+.clad-gallery {
+	--clad-gallery-d-radius: var(--clad-radius-sm);
+	--clad-gallery-d-line: transparent;
+	--clad-gallery-d-line-width: 0px;
+	--clad-gallery-d-mat: 0px;
+	--clad-gallery-d-ground: var(--clad-tint);
+	--clad-gallery-d-scrim: rgb(14 16 20 / 64%);
+	--clad-gallery-d-filter-ink: var(--clad-ink-soft);
+	--clad-gallery-d-filter-bg: transparent;
+	--clad-gallery-d-filter-line: transparent;
+	--clad-gallery-d-filter-hover: var(--clad-tint);
+	--clad-gallery-d-filter-now-ink: var(--clad-accent-ink);
+	--clad-gallery-d-filter-now-bg: var(--clad-tint);
+	--clad-gallery-d-filter-now-line: transparent;
+	--clad-gallery-d-filter-radius: var(--clad-pill);
+	--clad-gallery-d-more-ink: var(--clad-accent-ink);
+	--clad-gallery-d-more-bg: var(--clad-tint);
+	--clad-gallery-d-more-line: transparent;
+	--clad-gallery-d-button-bg: var(--clad-surface);
+	--clad-gallery-d-button-line: var(--clad-line);
+	--clad-gallery-gap-used: var(--clad-gallery-gap, 0.75rem);
+	color: var(--clad-ink);
+}
+
+/* The filters: a row of buttons the script shows. */
+.clad-gallery__filters {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: var(--clad-gallery-filter-align, center);
+	gap: 0.5rem;
+	margin-block-end: var(--clad-gallery-filter-space, 1.5rem);
+}
+
+.clad-gallery:not(.is-ready) .clad-gallery__filters,
+.clad-gallery:not(.is-ready) .clad-gallery__more {
+	display: none;
+}
+
+/* Hovered and focused too (spec §4). */
+.clad-gallery .clad-gallery__filter,
+.clad-gallery .clad-gallery__filter:is(:hover, :focus),
+.clad-gallery .clad-gallery__more,
+.clad-gallery .clad-gallery__more:is(:hover, :focus) {
+	margin: 0;
+	padding: 0.5em 1.1em;
+	border: 1px solid var(--clad-gallery-filter-line-used, var(--clad-gallery-d-filter-line));
+	border-radius: var(--clad-gallery-filter-radius, var(--clad-gallery-d-filter-radius));
+	background: var(--clad-gallery-filter-bg, var(--clad-gallery-d-filter-bg));
+	color: var(--clad-gallery-filter-ink, var(--clad-gallery-d-filter-ink));
+	font: inherit;
+	font-size: 0.9375em;
+	font-weight: 600;
+	line-height: 1.3;
+	text-transform: none;
+	letter-spacing: normal;
+	box-shadow: none;
+	cursor: pointer;
+	transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.clad-gallery .clad-gallery__filter:hover {
+	background: var(--clad-gallery-filter-bg, var(--clad-gallery-d-filter-hover));
+	color: var(--clad-gallery-filter-ink, var(--clad-ink));
+}
+
+.clad-gallery .clad-gallery__filter[aria-pressed="true"] {
+	--clad-gallery-filter-line-used: var(--clad-gallery-d-filter-now-line);
+	background: var(--clad-gallery-filter-now-bg, var(--clad-gallery-d-filter-now-bg));
+	color: var(--clad-gallery-filter-now-ink, var(--clad-gallery-d-filter-now-ink));
+}
+
+/* Buttons keep their own ring, whatever a theme or another plugin does to buttons. */
+.clad-gallery .clad-gallery__filter:focus-visible,
+.clad-gallery .clad-gallery__more:focus-visible,
+.clad-gallery .clad-gallery__viewer button:focus-visible {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: 2px;
+}
+
+/* The list. Each image is a figure; its frame holds the image in its shape. */
+.clad-gallery__items {
+	display: grid;
+	grid-template-columns: repeat(var(--clad-gallery-columns, 4), minmax(0, 1fr));
+	align-items: start;
+	gap: var(--clad-gallery-gap-used);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.clad-gallery__item {
+	min-inline-size: 0;
+	margin: 0;
+}
+
+.clad-gallery__item::marker {
+	content: none;
+}
+
+/* Only when scripts run: images outside the chosen filter, or past those shown at first. */
+@media (scripting: enabled) {
+	.clad-gallery .clad-gallery__item.is-out,
+	.clad-gallery .clad-gallery__item.is-later {
+		display: none;
+	}
+}
+
+.clad-gallery__figure {
+	position: relative;
+	margin: 0;
+}
+
+.clad-gallery .clad-gallery__frame {
+	display: block;
+	position: relative;
+	box-sizing: border-box;
+	aspect-ratio: var(--clad-gallery-r);
+	overflow: hidden;
+	padding: var(--clad-gallery-d-mat);
+	border: var(--clad-gallery-line-width, var(--clad-gallery-d-line-width)) solid var(--clad-gallery-line, var(--clad-gallery-d-line));
+	border-radius: var(--clad-gallery-radius, var(--clad-gallery-d-radius));
+	background: var(--clad-gallery-d-ground);
+	color: inherit;
+	text-decoration: none;
+}
+
+.clad-gallery--grid .clad-gallery__frame {
+	aspect-ratio: var(--clad-gallery-ratio, 1);
+}
+
+.clad-gallery .clad-gallery__image {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	max-inline-size: none;
+	margin: 0;
+	border: 0;
+	--clad-img-radius: calc(var(--clad-gallery-radius, var(--clad-gallery-d-radius)) - var(--clad-gallery-d-mat));
+	object-fit: cover;
+	box-shadow: none;
+	transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1), filter 0.3s;
+}
+
+.clad-gallery-hover-zoom .clad-gallery__frame:is(:hover, :focus-visible) .clad-gallery__image {
+	transform: scale(1.04);
+}
+
+.clad-gallery-hover-dim .clad-gallery__frame:is(:hover, :focus-visible) .clad-gallery__image {
+	filter: brightness(0.86);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.clad-gallery .clad-gallery__image {
+		transition: none;
+	}
+}
+
+/* Masonry: columns, each image whole. Where the browser lays out masonry itself, it does; elsewhere
+   the script spans each image over as many one-pixel rows as it's tall. */
+.clad-gallery--masonry.is-packed .clad-gallery__items {
+	grid-auto-rows: 1px;
+	row-gap: 0;
+}
+
+.clad-gallery--masonry.is-packed .clad-gallery__item {
+	grid-row-end: span var(--clad-gallery-span, 1);
+}
+
+@supports (display: grid-lanes) {
+	.clad-gallery--masonry .clad-gallery__items {
+		display: grid-lanes;
+	}
+}
+
+/* Justified: rows of whole images at one height, grown to fill the width. Each image grows in
+   proportion to its shape, so every image in a row keeps the same height. The last row keeps its
+   height unless set to fill. */
+.clad-gallery--justified .clad-gallery__items {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+}
+
+.clad-gallery--justified .clad-gallery__item {
+	flex: var(--clad-gallery-r) 1 calc(var(--clad-gallery-r) * var(--clad-gallery-row, 240px));
+}
+
+/* With the script, each row ends where its height comes closest to the one asked for. */
+.clad-gallery--justified.is-justified .clad-gallery__item {
+	flex: 0 0 var(--clad-gallery-w);
+}
+
+.clad-gallery--justified:not(.clad-gallery--fill) .clad-gallery__items::after {
+	content: "";
+	flex: 1000000 1 0;
+}
+
+/* Captions: below the image, over it, or over it on hover and focus (always on touch screens). */
+.clad-gallery__caption {
+	margin: 0;
+	padding-block-start: 0.55em;
+	color: var(--clad-gallery-caption-color, var(--clad-ink-soft));
+	font-size: 0.875em;
+	line-height: 1.45;
+	text-align: var(--clad-gallery-caption-align, start);
+}
+
+.clad-gallery--caption-over .clad-gallery__caption,
+.clad-gallery--caption-hover .clad-gallery__caption {
+	position: absolute;
+	inset: auto var(--clad-gallery-d-mat) var(--clad-gallery-d-mat);
+	padding: 0.6em 0.85em;
+	border-end-start-radius: inherit;
+	border-end-end-radius: inherit;
+	background: var(--clad-gallery-caption-bg, var(--clad-gallery-d-scrim));
+	color: var(--clad-gallery-caption-color, #fff);
+	pointer-events: none;
+}
+
+.clad-gallery--caption-over .clad-gallery__figure,
+.clad-gallery--caption-hover .clad-gallery__figure {
+	border-radius: var(--clad-gallery-radius, var(--clad-gallery-d-radius));
+}
+
+@media (hover: hover) {
+	.clad-gallery--caption-hover .clad-gallery__caption {
+		opacity: 0;
+		transition: opacity 0.2s;
+	}
+
+	.clad-gallery--caption-hover .clad-gallery__figure:is(:hover, :focus-within) .clad-gallery__caption {
+		opacity: 1;
+	}
+}
+
+.clad-gallery .clad-gallery__more,
+.clad-gallery .clad-gallery__more:is(:hover, :focus) {
+	display: block;
+	margin: 1.75rem auto 0;
+	--clad-gallery-filter-line-used: var(--clad-gallery-d-more-line);
+	background: var(--clad-gallery-more-bg, var(--clad-gallery-d-more-bg));
+	color: var(--clad-gallery-more-ink, var(--clad-gallery-d-more-ink));
+}
+
+.clad-gallery .clad-gallery__more[hidden] {
+	display: none;
+}
+
+/* The viewer: the browser's modal dialog over the whole screen, in the widget's scheme. */
+.clad-gallery .clad-gallery__viewer {
+	position: fixed;
+	inset: 0;
+	box-sizing: border-box;
+	inline-size: 100%;
+	block-size: 100%;
+	max-inline-size: none;
+	max-block-size: none;
+	margin: 0;
+	padding: 4rem 5rem;
+	border: 0;
+	background: var(--clad-gallery-viewer-bg, var(--clad-surface));
+	overflow: hidden;
+	color: var(--clad-gallery-viewer-ink, var(--clad-ink));
+	overscroll-behavior: contain;
+}
+
+.clad-gallery .clad-gallery__viewer[open] {
+	display: grid;
+	place-items: center;
+}
+
+.clad-gallery__viewer::backdrop {
+	background: transparent;
+}
+
+.clad-gallery__view {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.85rem;
+	max-block-size: 100%;
+	margin: 0;
+}
+
+.clad-gallery .clad-gallery__full {
+	display: block;
+	inline-size: auto;
+	block-size: auto;
+	max-inline-size: 100%;
+	max-block-size: calc(100dvh - 12rem);
+	--clad-img-radius: var(--clad-radius-sm);
+	background: center / contain no-repeat;
+	object-fit: contain;
+	touch-action: pan-y pinch-zoom;
+	user-select: none;
+}
+
+.clad-gallery__note {
+	max-inline-size: 60ch;
+	color: inherit;
+	font-size: 0.9375em;
+	line-height: 1.5;
+	text-align: center;
+}
+
+.clad-gallery__count {
+	position: absolute;
+	inset-block-start: 1.4rem;
+	inset-inline-start: 1.5rem;
+	margin: 0;
+	font-size: 0.875em;
+	font-variant-numeric: tabular-nums;
+}
+
+.clad-gallery .clad-gallery__viewer button {
+	display: grid;
+	place-items: center;
+	position: absolute;
+	inline-size: 2.75rem;
+	block-size: 2.75rem;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--clad-gallery-d-button-line);
+	border-radius: var(--clad-pill);
+	background: var(--clad-gallery-d-button-bg);
+	color: inherit;
+	box-shadow: none;
+	cursor: pointer;
+}
+
+.clad-gallery .clad-gallery__viewer button:hover {
+	background: var(--clad-tint);
+}
+
+.clad-gallery__viewer svg {
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.clad-gallery .clad-gallery__close {
+	inset-block-start: 0.75rem;
+	inset-inline-end: 0.75rem;
+}
+
+.clad-gallery .clad-gallery__nav {
+	inset-block-start: calc(50% - 1.375rem);
+}
+
+.clad-gallery .clad-gallery__nav--prev {
+	inset-inline-start: 1rem;
+}
+
+.clad-gallery .clad-gallery__nav--next {
+	inset-inline-end: 1rem;
+}
+
+.clad-gallery .clad-gallery__nav[hidden] {
+	display: none;
+}
+
+/* Arrows point the way pages turn. */
+.clad-gallery__viewer:dir(rtl) .clad-gallery__nav svg {
+	transform: scaleX(-1);
+}
+
+/* On a phone the arrows move below the image, out of the thumb's way. */
+@media (max-width: 767px) {
+	.clad-gallery .clad-gallery__viewer {
+		padding: 3.75rem 0.75rem 5rem;
+	}
+
+	.clad-gallery .clad-gallery__nav {
+		inset-block: auto 1rem;
+	}
+
+	.clad-gallery .clad-gallery__nav--prev {
+		inset-inline-start: calc(50% - 3.25rem);
+	}
+
+	.clad-gallery .clad-gallery__nav--next {
+		inset-inline-end: calc(50% - 3.25rem);
+	}
+}
+
+@media print {
+	.clad-gallery .clad-gallery__filters,
+	.clad-gallery .clad-gallery__more {
+		display: none;
+	}
+}

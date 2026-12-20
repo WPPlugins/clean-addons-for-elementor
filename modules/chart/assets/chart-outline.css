@@ -1,0 +1,29 @@
+/* Chart, Outline design (spec §3.7): drawn with lines. A framed card with small corners and the soft
+   shadow, bars outlined in their colour over a pale fill, hollow points, dashed grid lines and square
+   swatches. Loaded after chart.css, only where the design is chosen. It changes design tokens, never a
+   property a Style control writes, so the Style tab still wins. */
+.clad-design-outline .clad-chart {
+	--clad-radius: 0.5rem;
+	--clad-chart-corner: 2;
+	--clad-chart-stroke: 2;
+	--clad-chart-gap: 0;
+	--clad-chart-area: 0.08;
+	--clad-chart-tint: 0.2;
+	--clad-chart-hollow: 1;
+	--clad-chart-dash: 4;
+	--clad-chart-tip-round: 6;
+	--clad-chart-dot: 2px;
+}
+
+.clad-scheme-dark.clad-design-outline .clad-chart {
+	--clad-chart-tint: 0.28;
+}
+
+.clad-design-outline .clad-chart__swatch {
+	--clad-chart-swatch-fill: color-mix(in srgb, var(--clad-chart-swatch) 25%, var(--clad-chart-paper));
+}
+
+.clad-design-outline .clad-chart .clad-chart__table thead > tr > * {
+	border-block-end: 2px solid var(--clad-chart-table-border, var(--clad-accent));
+	background: none;
+}

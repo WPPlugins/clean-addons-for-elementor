@@ -1,0 +1,18 @@
+/* Table of contents, Outline design (spec §3.7): drawn with lines. A framed card with the soft
+   shadow and small corners, a line in the accent under the title, and the current section marked
+   by a line in the accent at its start edge, in bold. Loaded after toc.css, only where the design
+   is chosen. It changes tokens only, on .clad-toc itself, so the Style tab still wins and no other
+   widget in Outline is touched. */
+.clad-design-outline .clad-toc {
+	--clad-radius: 0.5rem;
+	--clad-toc-d-head-line: var(--clad-accent);
+	--clad-toc-d-head-lw: 2px;
+	--clad-toc-d-now: transparent;
+	--clad-toc-d-now-line: var(--clad-accent);
+	--clad-toc-d-link-radius: 0;
+}
+
+.clad-scheme-dark.clad-design-outline .clad-toc {
+	--clad-toc-d-head-line: var(--clad-accent-ink);
+	--clad-toc-d-now-line: var(--clad-accent-ink);
+}

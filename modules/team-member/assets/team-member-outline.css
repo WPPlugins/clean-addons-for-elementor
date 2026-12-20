@@ -1,0 +1,19 @@
+/* Team member, Outline design (spec §3.7): drawn with lines. Framed cards with small corners and no
+   shadow, a ring round each photo and round each profile link in the accent. Loaded after
+   team-member.css, only where the design is chosen. It changes tokens only, on .clad-team itself, so
+   the Style tab still wins. */
+.clad-design-outline .clad-team {
+	--clad-team-d-shadow: none;
+	--clad-team-d-radius: 0.5rem;
+	--clad-team-d-cover-radius: 0.25rem;
+	--clad-team-d-photo-line: var(--clad-accent);
+	--clad-team-d-link: transparent;
+	--clad-team-d-link-line: var(--clad-accent);
+	--clad-team-d-link-hover: var(--clad-tint);
+	--clad-team-d-link-hover-ink: var(--clad-accent-ink);
+}
+
+.clad-scheme-dark.clad-design-outline .clad-team {
+	--clad-team-d-photo-line: var(--clad-accent-ink);
+	--clad-team-d-link-line: var(--clad-accent-ink);
+}

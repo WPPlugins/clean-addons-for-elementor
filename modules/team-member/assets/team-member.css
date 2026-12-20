@@ -1,0 +1,263 @@
+/* Team member (docs/widgets/team-member.md), in the design language (spec §3.7). This is Soft, the
+   default: white cards with a thin border and a soft shadow, round photos, profile links on pale
+   accent circles. Fonts come from the theme. team-member-outline.css and team-member-solid.css change
+   only the --clad-team-d-* tokens below, so a Style control's own property always wins.
+
+   Each card holds four parts in rows shared with the cards beside it (subgrid): photo, name and
+   role, text, links. So every name, text and row of links starts at the same height; the role
+   stays right under its name. */
+.clad-team {
+	--clad-team-d-bg: var(--clad-surface);
+	--clad-team-d-line: var(--clad-line);
+	--clad-team-d-shadow: var(--clad-shadow);
+	--clad-team-d-radius: var(--clad-radius);
+	--clad-team-d-photo-line: transparent;
+	--clad-team-d-photo-radius: 50%;
+	--clad-team-d-cover-radius: var(--clad-radius-sm);
+	--clad-team-d-link: var(--clad-tint);
+	--clad-team-d-link-ink: var(--clad-accent-ink);
+	--clad-team-d-link-line: transparent;
+	--clad-team-d-link-hover: var(--clad-accent);
+	--clad-team-d-link-hover-ink: var(--clad-on-accent);
+	--clad-team-d-align: center;
+	--clad-team-d-items: center;
+	color: var(--clad-ink);
+}
+
+.clad-team--photo-side {
+	--clad-team-d-align: start;
+	--clad-team-d-items: flex-start;
+}
+
+.clad-team__items {
+	display: grid;
+	grid-template-columns: repeat(var(--clad-team-columns, 3), minmax(0, 1fr));
+	gap: var(--clad-team-gap, 1.5rem);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.clad-team__item,
+.clad-team__card {
+	display: grid;
+	grid-row: span 4;
+	grid-template-rows: subgrid;
+	grid-template-columns: minmax(0, 1fr);
+	row-gap: 0;
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+}
+
+/* Positioned, so the text hidden for screen readers stays inside the card. */
+.clad-team__card {
+	position: relative;
+	box-sizing: border-box;
+	padding: var(--clad-team-padding, 1.75em);
+	border: var(--clad-team-line-width, 1px) solid var(--clad-team-line, var(--clad-team-d-line));
+	border-radius: var(--clad-team-radius, var(--clad-team-d-radius));
+	background: var(--clad-team-bg, var(--clad-team-d-bg));
+	box-shadow: var(--clad-team-d-shadow);
+	text-align: var(--clad-team-align, var(--clad-team-d-align));
+}
+
+.clad-team__photo {
+	box-sizing: border-box;
+	display: block;
+	grid-row: 1;
+	justify-self: var(--clad-team-items, var(--clad-team-d-items));
+	inline-size: var(--clad-team-photo-size, 7.5em);
+	max-inline-size: 100%;
+	aspect-ratio: 1;
+	margin-block-end: 1.25em;
+	overflow: hidden;
+	border: 2px solid var(--clad-team-d-photo-line);
+	border-radius: var(--clad-team-photo-radius, var(--clad-team-d-photo-radius));
+}
+
+.clad-team--photo-cover .clad-team__photo {
+	justify-self: stretch;
+	inline-size: 100%;
+	aspect-ratio: var(--clad-team-ratio, 1);
+	border-radius: var(--clad-team-photo-radius, var(--clad-team-d-cover-radius));
+}
+
+.clad-team__photo img {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	max-inline-size: none;
+	margin: 0;
+	object-fit: cover;
+}
+
+.clad-team__head {
+	grid-row: 2;
+}
+
+.clad-team .clad-team__name {
+	margin: 0;
+	color: var(--clad-team-name-color, var(--clad-ink));
+	font-size: 1.1875em;
+	font-weight: 600;
+	line-height: 1.3;
+	overflow-wrap: break-word;
+}
+
+.clad-team .clad-team__name a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+.clad-team .clad-team__role {
+	margin: 0.25em 0 0;
+	color: var(--clad-team-role-color, var(--clad-ink-soft));
+	font-size: 0.9375em;
+	overflow-wrap: break-word;
+}
+
+.clad-team__bio {
+	grid-row: 3;
+	margin-block-start: 0.875em;
+	color: var(--clad-team-bio-color, var(--clad-ink));
+}
+
+.clad-team .clad-team__bio p {
+	margin: 0 0 0.75em;
+}
+
+.clad-team .clad-team__bio p:last-child {
+	margin: 0;
+}
+
+.clad-team .clad-team__links {
+	display: flex;
+	flex-wrap: wrap;
+	grid-row: 4;
+	justify-content: var(--clad-team-items, var(--clad-team-d-items));
+	gap: 0.5em;
+	margin: 1.25em 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.clad-team .clad-team__links li {
+	margin: 0;
+	padding: 0;
+}
+
+/* Each link is at least a 36 px target (WCAG 2.5.8 asks 24 px). */
+.clad-team .clad-team__link {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: var(--clad-team-link-size, 2.25rem);
+	block-size: var(--clad-team-link-size, 2.25rem);
+	border: 1px solid var(--clad-team-d-link-line);
+	border-radius: 50%;
+	background: var(--clad-team-link-bg, var(--clad-team-d-link));
+	color: var(--clad-team-link-ink, var(--clad-team-d-link-ink));
+	text-decoration: none;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.clad-team .clad-team__link:hover {
+	background: var(--clad-team-link-hover-bg, var(--clad-team-d-link-hover));
+	color: var(--clad-team-link-hover-ink, var(--clad-team-d-link-hover-ink));
+}
+
+.clad-team__link svg {
+	inline-size: 58%;
+	block-size: 58%;
+	fill: currentColor;
+}
+
+/* Email and phone written out: a line each, above the icons, the address itself as the link. */
+.clad-team .clad-team__contact {
+	flex-basis: 100%;
+}
+
+.clad-team .clad-team__text-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	color: var(--clad-team-bio-color, var(--clad-ink));
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+	overflow-wrap: anywhere;
+}
+
+.clad-team__text-link svg {
+	flex: none;
+	inline-size: 1.1em;
+	block-size: 1.1em;
+	fill: var(--clad-team-link-ink, var(--clad-accent-ink));
+	color: var(--clad-team-link-ink, var(--clad-accent-ink));
+}
+
+/* Stated here too: some packs take the outline off every focused link or button, site-wide. */
+.clad-team .clad-team__text-link:focus-visible,
+.clad-team .clad-team__link:focus-visible,
+.clad-team .clad-team__name a:focus-visible {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: 2px;
+}
+
+/* Beside the name: the photo in its own column, down the first three rows. */
+.clad-team--photo-side .clad-team__card {
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: 1.25em;
+}
+
+.clad-team--photo-side .clad-team__photo {
+	grid-row: 1 / span 3;
+	grid-column: 1;
+	align-self: start;
+	inline-size: var(--clad-team-photo-size, 5em);
+	margin: 0;
+}
+
+.clad-team--photo-side .clad-team__head,
+.clad-team--photo-side .clad-team__bio,
+.clad-team--photo-side .clad-team__links {
+	grid-column: 2;
+}
+
+.clad-team--photo-side .clad-team__head {
+	grid-row: 1;
+}
+
+.clad-team--photo-side .clad-team__bio {
+	grid-row: 2;
+}
+
+.clad-team--photo-side .clad-team__links {
+	grid-row: 3;
+}
+
+.clad-team__sr {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.clad-team .clad-team__link {
+		transition: none;
+	}
+}
+
+.clad-empty {
+	margin: 0;
+	padding: 1em;
+	border: 1px dashed currentColor;
+	opacity: 0.7;
+}

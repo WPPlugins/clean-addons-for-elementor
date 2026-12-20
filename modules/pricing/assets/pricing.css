@@ -1,0 +1,380 @@
+/* Pricing table (docs/widgets/pricing.md), in the design language (spec §3.7): raised cards with their
+   own colours, a pill-shaped billing switch, tinted ticks and buttons, and the accent on the
+   highlighted plan. The tokens (--clad-surface, --clad-accent…) come from the shared design.css.
+
+   Each card spans the same grid rows and takes them as its own, so names, prices, each feature line
+   and the buttons line up across a row of cards. The billing switch is a radio button's state, so
+   no script is involved. */
+
+/* As wide as its column, also when measured: see specs.css (2026-11-30). */
+.clad-pricing {
+	width: 100vw;
+	max-width: 100%;
+}
+
+.clad-pricing__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* The billing switch: a pill of its own, on our surface. */
+.clad-pricing__billing {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.25em;
+	width: fit-content;
+	max-width: 100%;
+	box-sizing: border-box;
+	min-width: 0;
+	margin: 0 auto 2.5em;
+	padding: 0.3em;
+	border: 0;
+	border-radius: 1.75em;
+	background: var(--clad-surface);
+	box-shadow: var(--clad-ring);
+}
+
+.clad-pricing__option {
+	position: relative;
+}
+
+.clad-pricing__choice {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* Two classes: spec §4. */
+.clad-pricing .clad-pricing__option label {
+	cursor: pointer;
+	display: block;
+	margin: 0;
+	padding: 0.55em 1.25em;
+	border-radius: var(--clad-pill);
+	color: var(--clad-pricing-switch-color, var(--clad-ink-soft));
+	font-weight: 600;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.clad-pricing__choice:checked + label {
+	background: var(--clad-pricing-switch-active-bg, var(--clad-accent));
+	color: var(--clad-pricing-switch-active-color, var(--clad-on-accent));
+}
+
+.clad-pricing__choice:focus-visible + label {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: 2px;
+}
+
+.clad-pricing__save {
+	display: inline-block;
+	margin-inline-start: 0.4em;
+	padding: 0.15em 0.6em;
+	border-radius: var(--clad-pill);
+	background: var(--clad-tint);
+	color: var(--clad-accent-ink);
+	font-size: 0.75em;
+}
+
+.clad-pricing__choice:checked + label .clad-pricing__save {
+	background: var(--clad-on-accent);
+	color: var(--clad-accent-ink);
+}
+
+/* What the switch chooses between. */
+.clad-pricing:has([data-period="2"]:checked) [data-shows="1"],
+.clad-pricing:not(:has([data-period="2"]:checked)) [data-shows="2"] {
+	display: none;
+}
+
+@supports not selector(:has(a)) {
+	.clad-pricing__billing,
+	.clad-pricing [data-shows="2"] {
+		display: none;
+	}
+}
+
+/* Cards of equal height, with the buttons at the bottom. The smallest card is set in rem: a theme's
+   large text would otherwise push three plans out of a narrow content column. The room above is
+   for a badge, which sits on a card's top edge. */
+.clad-pricing__plans {
+	display: grid;
+	grid-template-columns: var(--clad-pricing-columns, repeat(auto-fit, minmax(min(100%, 10rem), 1fr)));
+	gap: var(--clad-pricing-gap, 1.5em);
+	margin: 0;
+	padding: 0.9em 0 0;
+	list-style: none;
+}
+
+.clad-pricing__plan {
+	position: relative;
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	margin: 0;
+	padding: var(--clad-pricing-padding, clamp(1.75em, 12%, 2.25em) clamp(1em, 9%, 2em) clamp(1em, 9%, 2em));
+	border: var(--clad-pricing-border-width, 1px) solid var(--clad-pricing-border, var(--clad-line));
+	border-radius: var(--clad-pricing-radius, var(--clad-radius));
+	background: var(--clad-pricing-bg, var(--clad-surface));
+	color: var(--clad-pricing-color, var(--clad-ink));
+	box-shadow: var(--clad-shadow);
+}
+
+.clad-pricing__plan:hover {
+	border-color: var(--clad-pricing-hover-border, var(--clad-pricing-border, var(--clad-line)));
+}
+
+.clad-pricing__action {
+	margin-block-start: auto;
+	padding-block-start: 1.75em;
+}
+
+/* With subgrid, a card takes its rows from the list, and the same parts line up. The rows between
+   cards have no gap, or it would open inside every card too, so a margin keeps cards apart. Both
+   margins are stated specifically enough to beat themes' rules for the last list and item. */
+@supports (grid-template-rows: subgrid) {
+	.clad-pricing .clad-pricing__plans {
+		row-gap: 0;
+		margin-block-end: calc(-1 * var(--clad-pricing-gap, 1.5em));
+	}
+
+	.clad-pricing .clad-pricing__plan {
+		display: grid;
+		grid-row: span var(--clad-pricing-rows, 3);
+		grid-template-rows: subgrid;
+		row-gap: 0;
+		margin-block-end: var(--clad-pricing-gap, 1.5em);
+	}
+
+	.clad-pricing__features {
+		display: grid;
+		grid-row: span var(--clad-pricing-feature-rows, 1);
+		grid-template-rows: subgrid;
+		row-gap: 0;
+	}
+
+	/* The row is shared, so the buttons stay level when one card has a line under its button. */
+	.clad-pricing__action {
+		grid-row-end: -1;
+		margin-block-start: 0;
+	}
+}
+
+/* The highlighted plan: a 2px accent ring (the border plus 1px inside, so its content stays level
+   with its neighbours') and a deeper shadow. */
+.clad-pricing__plan.is-highlighted {
+	border-color: var(--clad-accent);
+	background: var(--clad-pricing-highlight-bg, var(--clad-pricing-bg, var(--clad-surface)));
+	box-shadow: inset 0 0 0 1px var(--clad-accent), var(--clad-shadow-up);
+}
+
+/* The hover effects move a card, so they're for a mouse, and for visitors happy with motion. The
+   keyboard gets the same while it's on a card's button. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.clad-pricing--lift .clad-pricing__plan,
+	.clad-pricing--grow .clad-pricing__plan {
+		transition: transform 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.clad-pricing--lift .clad-pricing__plan:is(:hover, :has(:focus-visible)) {
+		box-shadow: var(--clad-shadow-up);
+		transform: translateY(-0.1em);
+	}
+
+	.clad-pricing--lift .clad-pricing__plan.is-highlighted:is(:hover, :has(:focus-visible)) {
+		box-shadow: inset 0 0 0 1px var(--clad-accent), var(--clad-shadow-up);
+	}
+
+	.clad-pricing--grow .clad-pricing__plan:is(:hover, :has(:focus-visible)) {
+		z-index: 1;
+		transform: scale(1.015);
+	}
+}
+
+/* A card's parts. The space below an image is on the image, so a card without one loses nothing. */
+.clad-pricing .clad-pricing__image {
+	display: block;
+	width: var(--clad-pricing-image-width, auto);
+	max-width: 100%;
+	height: auto;
+	margin-block-end: var(--clad-pricing-image-gap, 1em);
+	--clad-img-radius: var(--clad-pricing-image-radius, var(--clad-radius-sm));
+}
+
+/* The badge sits on the card's top edge, centred. */
+.clad-pricing__badge {
+	position: absolute;
+	top: 0;
+	right: 1em;
+	left: 1em;
+	width: fit-content;
+	margin-inline: auto;
+	overflow: hidden;
+	padding: 0.4em 1em;
+	border-radius: var(--clad-pill);
+	background: var(--clad-accent);
+	color: var(--clad-pricing-badge-color, var(--clad-on-accent));
+	font-size: 0.75em;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-overflow: ellipsis;
+	text-transform: uppercase;
+	white-space: nowrap;
+	translate: 0 -50%;
+}
+
+.clad-pricing .clad-pricing__name {
+	margin: 0;
+	padding: 0;
+	color: var(--clad-pricing-name-color, inherit);
+	font-size: 1.2em;
+	font-weight: 600;
+}
+
+.clad-pricing__description {
+	margin: 0.35em 0 0;
+	color: var(--clad-pricing-description-color, var(--clad-ink-soft));
+	font-size: 0.95em;
+}
+
+.clad-pricing__price {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 0.4em;
+	margin: 1.5em 0 0;
+}
+
+.clad-pricing__amount {
+	color: var(--clad-pricing-price-color, inherit);
+	font-size: 3em;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1;
+}
+
+/* The currency sits high and small beside the number. */
+.clad-pricing__unit {
+	margin-inline: 0.05em;
+	font-size: 0.45em;
+	font-weight: 600;
+	letter-spacing: 0;
+	vertical-align: 0.85em;
+}
+
+.clad-pricing__period {
+	color: var(--clad-pricing-period-color, var(--clad-ink-soft));
+	font-size: 0.95em;
+}
+
+.clad-pricing__original {
+	flex-basis: 100%;
+	margin-block-end: 0.3em;
+	color: var(--clad-pricing-original-color, var(--clad-ink-soft));
+	font-size: 0.95em;
+	text-decoration: line-through;
+}
+
+.clad-pricing__features {
+	margin: 1.5em 0 0;
+	padding: 1.1em 0 0;
+	border-block-start: 1px solid var(--clad-line);
+	list-style: none;
+}
+
+.clad-pricing__feature {
+	display: flex;
+	gap: 0.75em;
+	margin: 0;
+	padding-block: calc(var(--clad-pricing-feature-gap, 0.6em) / 2);
+	color: var(--clad-pricing-feature-color, inherit);
+}
+
+/* Ticks in a tinted circle; what isn't included is quieter. */
+.clad-pricing__mark {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	inline-size: 1.4em;
+	block-size: 1.4em;
+	border-radius: 50%;
+	background: var(--clad-tint);
+	color: var(--clad-pricing-included, var(--clad-accent-ink));
+	line-height: 1;
+}
+
+.clad-pricing__mark svg {
+	width: 0.75em;
+	height: 0.75em;
+	fill: currentColor;
+}
+
+.clad-pricing__mark i {
+	font-size: 0.75em;
+}
+
+.clad-pricing__feature.is-excluded {
+	color: var(--clad-pricing-feature-color, var(--clad-ink-soft));
+}
+
+.clad-pricing__feature.is-excluded .clad-pricing__mark {
+	background: none;
+	color: var(--clad-pricing-excluded, var(--clad-ink-soft));
+}
+
+.clad-pricing .clad-pricing__button {
+	display: block;
+	padding: 0.85em 1em;
+	border: 0;
+	border-radius: var(--clad-pill);
+	background: var(--clad-pricing-button-bg, var(--clad-tint));
+	color: var(--clad-pricing-button-color, var(--clad-accent-ink));
+	font-weight: 600;
+	line-height: 1.25;
+	text-align: center;
+	text-decoration: none;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.clad-pricing .clad-pricing__button:hover {
+	background: var(--clad-pricing-button-hover-bg, var(--clad-tint-strong));
+	color: var(--clad-pricing-button-hover-color, var(--clad-pricing-button-color, var(--clad-accent-ink)));
+}
+
+.clad-pricing .clad-pricing__button:focus-visible {
+	outline: 2px solid var(--clad-accent);
+	outline-offset: 2px;
+}
+
+.clad-pricing .is-highlighted .clad-pricing__button {
+	background: var(--clad-pricing-button-bg, var(--clad-accent));
+	color: var(--clad-pricing-button-color, var(--clad-on-accent));
+}
+
+.clad-pricing .is-highlighted .clad-pricing__button:hover {
+	background: var(--clad-pricing-button-hover-bg, color-mix(in srgb, var(--clad-accent) 85%, #000));
+	color: var(--clad-pricing-button-hover-color, var(--clad-pricing-button-color, var(--clad-on-accent)));
+}
+
+.clad-pricing__note {
+	margin: 0.75em 0 0;
+	color: var(--clad-pricing-note-color, var(--clad-ink-soft));
+	font-size: 0.85em;
+	text-align: center;
+}
+
+@media print {
+	.clad-pricing__billing {
+		display: none;
+	}
+}

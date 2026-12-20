@@ -1,0 +1,32 @@
+/* Chart, Solid design (spec §3.7): flat filled shapes. The chart on a pale tint of the accent with no
+   border (a small lift in the light scheme), square-ended bars, thicker lines, deeper areas, filled swatches and a dark
+   tooltip. Loaded after chart.css, only where the design is chosen. It changes design tokens, never
+   a property a Style control writes, so the Style tab still wins. */
+.clad-design-solid .clad-chart {
+	--clad-shadow: var(--clad-solid-lift);
+	--clad-radius: 1rem;
+	--clad-chart-paper: var(--clad-chart-bg, color-mix(in srgb, var(--clad-accent) 7%, var(--clad-surface)));
+	--clad-chart-frame: transparent;
+	--clad-chart-rule: color-mix(in srgb, var(--clad-accent) 18%, var(--clad-surface));
+	--clad-chart-corner: 0;
+	--clad-chart-width: 3;
+	--clad-chart-area: 0.32;
+	--clad-chart-tip: var(--clad-ink);
+	--clad-chart-tip-ink: var(--clad-surface);
+	--clad-chart-tip-line: transparent;
+	--clad-chart-dot: 2px;
+}
+
+.clad-scheme-dark.clad-design-solid .clad-chart {
+	--clad-chart-rule: color-mix(in srgb, var(--clad-accent) 22%, var(--clad-surface));
+}
+
+.clad-design-solid .clad-chart .clad-chart__table thead > tr > * {
+	background: var(--clad-chart-head, var(--clad-accent));
+	color: var(--clad-on-accent);
+}
+
+.clad-design-solid .clad-chart .clad-chart__table td,
+.clad-design-solid .clad-chart .clad-chart__table tbody th {
+	border-color: var(--clad-chart-table-border, color-mix(in srgb, var(--clad-accent) 16%, var(--clad-surface)));
+}

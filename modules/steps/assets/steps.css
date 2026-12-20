@@ -1,0 +1,237 @@
+/* Steps (docs/widgets/steps.md), in the design language (spec §3.7). This is Soft, the default:
+   markers in a pale tint of the accent, a quiet connector, and text in the scheme's colours. Fonts
+   come from the theme. steps-outline.css and steps-solid.css change only the --clad-steps-d-*
+   tokens below, so a Style control's own property always wins over the design.
+
+   One stylesheet draws both directions. The widget's Direction control sets --clad-steps-h to 1
+   (horizontal) or 0 (vertical) per breakpoint, with the matching flex and grid keywords; the
+   connector's position and length are sums weighted by that number. Without the control (no
+   generated CSS yet), steps are vertical, which fits any width. */
+
+/* Lengths the connector is computed from, resolved once on the list, so a marker with its own
+   font size still lines up with its connector. */
+@property --clad-steps-m {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 40px;
+}
+
+@property --clad-steps-g {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 32px;
+}
+
+@property --clad-steps-lw {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 2px;
+}
+
+@property --clad-steps-lg {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 8px;
+}
+
+.clad-steps {
+	--clad-steps-d-mark: var(--clad-tint);
+	--clad-steps-d-mark-hover: var(--clad-tint-strong);
+	--clad-steps-d-mark-ink: var(--clad-accent-ink);
+	--clad-steps-d-mark-line: transparent;
+	--clad-steps-d-line: var(--clad-line);
+	--clad-steps-d-now: var(--clad-accent);
+	--clad-steps-d-now-ink: var(--clad-on-accent);
+	--clad-steps-d-now-line: transparent;
+	--clad-steps-d-now-ring: none;
+	--clad-steps-d-tag: var(--clad-tint);
+	--clad-steps-d-tag-ink: var(--clad-accent-ink);
+	--clad-steps-d-tag-line: transparent;
+	--clad-steps-d-tag-pad: 0.2em 0.7em;
+	--clad-steps-m: var(--clad-steps-marker-size, 2.5em);
+	--clad-steps-g: var(--clad-steps-gap, 2em);
+	--clad-steps-lw: var(--clad-steps-line-width, 2px);
+	--clad-steps-lg: var(--clad-steps-line-gap, 0.5em);
+	--clad-steps-x: var(--clad-steps-h, 0);
+	display: grid;
+	grid-auto-columns: minmax(0, 1fr);
+	grid-auto-flow: var(--clad-steps-flow, row);
+	gap: var(--clad-steps-g);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	overflow-wrap: anywhere;
+}
+
+.clad-steps > .clad-steps__step {
+	position: relative;
+	display: flex;
+	flex-direction: var(--clad-steps-step-flow, row);
+	align-items: var(--clad-steps-items, flex-start);
+	gap: var(--clad-steps-marker-gap, 1em);
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	text-align: var(--clad-steps-text, start);
+}
+
+/* The connector runs from this marker to the next one. Vertical: down from below the marker.
+   Horizontal: across from beside the marker, whose centre sits at --clad-steps-mc. */
+.clad-steps > .clad-steps__step:not(:last-child)::after {
+	--clad-steps-mc: calc(var(--clad-steps-m) / 2 + var(--clad-steps-x) * var(--clad-steps-center, 1) * (50% - var(--clad-steps-m) / 2));
+	--clad-steps-len: calc(100% + var(--clad-steps-g) - var(--clad-steps-m) - 2 * var(--clad-steps-lg));
+	content: "";
+	position: absolute;
+	box-sizing: content-box;
+	inset-block-start: calc((1 - var(--clad-steps-x)) * (var(--clad-steps-m) + var(--clad-steps-lg)) + var(--clad-steps-x) * (var(--clad-steps-m) - var(--clad-steps-lw)) / 2);
+	inset-inline-start: calc((1 - var(--clad-steps-x)) * (var(--clad-steps-m) - var(--clad-steps-lw)) / 2 + var(--clad-steps-x) * (var(--clad-steps-mc) + var(--clad-steps-m) / 2 + var(--clad-steps-lg)));
+	inline-size: calc(var(--clad-steps-x) * var(--clad-steps-len));
+	block-size: calc((1 - var(--clad-steps-x)) * var(--clad-steps-len));
+	border: 0 var(--clad-steps-line-style, solid) var(--clad-steps-line-color, var(--clad-steps-d-line));
+	border-block-start-width: calc(var(--clad-steps-x) * var(--clad-steps-lw));
+	border-inline-start-width: calc((1 - var(--clad-steps-x)) * var(--clad-steps-lw));
+	pointer-events: none;
+}
+
+.clad-steps__marker {
+	box-sizing: border-box;
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	inline-size: var(--clad-steps-m);
+	block-size: var(--clad-steps-m);
+	overflow: hidden;
+	/* The border is always there, see-through in Soft and Solid, so a design never changes the size. */
+	border: var(--clad-steps-marker-border-width, 2px) solid var(--clad-steps-marker-border, var(--clad-steps-d-mark-line));
+	border-radius: var(--clad-steps-marker-radius, 50%);
+	background: var(--clad-steps-marker-bg, var(--clad-steps-d-mark));
+	color: var(--clad-steps-marker-color, var(--clad-steps-d-mark-ink));
+	font-weight: 700;
+	line-height: 1;
+	transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.clad-steps__step:hover .clad-steps__marker,
+.clad-steps__step:focus-within .clad-steps__marker {
+	border-color: var(--clad-steps-marker-hover-border, var(--clad-steps-marker-border, var(--clad-steps-d-mark-line)));
+	background: var(--clad-steps-marker-hover-bg, var(--clad-steps-marker-bg, var(--clad-steps-d-mark-hover)));
+	color: var(--clad-steps-marker-hover-color, var(--clad-steps-marker-color, var(--clad-steps-d-mark-ink)));
+}
+
+/* The highlighted step (aria-current), filled with the accent; it keeps its look on hover. */
+.clad-steps__step.is-current .clad-steps__marker {
+	border-color: var(--clad-steps-marker-now-border, var(--clad-steps-d-now-line));
+	background: var(--clad-steps-marker-now-bg, var(--clad-steps-d-now));
+	color: var(--clad-steps-marker-now-color, var(--clad-steps-d-now-ink));
+	/* An outline, not a border: it leaves a see-through gap and never changes the marker's size. */
+	outline: var(--clad-steps-d-now-ring);
+	outline-offset: 3px;
+}
+
+.clad-steps__marker svg {
+	width: var(--clad-steps-icon-size, 1.1em);
+	height: var(--clad-steps-icon-size, 1.1em);
+	fill: currentColor;
+}
+
+.clad-steps__marker i {
+	font-size: var(--clad-steps-icon-size, 1.1em);
+}
+
+.clad-steps__marker--image {
+	padding: 0;
+}
+
+.clad-steps .clad-steps__marker img {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	object-fit: cover;
+}
+
+.clad-steps__body {
+	flex: 1 1 auto;
+	align-self: stretch;
+	min-width: 0;
+}
+
+/* A short tag above the title, such as a duration. */
+.clad-steps__label {
+	display: inline-block;
+	margin-block-end: 0.5em;
+	padding: var(--clad-steps-d-tag-pad);
+	border: 1px solid var(--clad-steps-d-tag-line);
+	border-radius: var(--clad-pill);
+	background: var(--clad-steps-label-bg, var(--clad-steps-d-tag));
+	color: var(--clad-steps-label-color, var(--clad-steps-d-tag-ink));
+	font-size: 0.8em;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+/* The tag says what a title is to the page, and themes size tags very differently, so the title's
+   size follows the text around it until the Style tab says otherwise. */
+.clad-steps .clad-steps__title {
+	margin: 0 0 var(--clad-steps-title-gap, 0.35em);
+	color: var(--clad-steps-title-color, var(--clad-ink));
+	font-size: 1.15em;
+	font-weight: 600;
+}
+
+/* Vertical: the first line of text is centred on the marker. */
+.clad-steps__body > :first-child {
+	margin-block-start: calc((1 - var(--clad-steps-x)) * max(0px, (var(--clad-steps-m) - 1lh) / 2));
+}
+
+.clad-steps__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.clad-steps__title a:hover {
+	color: var(--clad-steps-title-hover-color, inherit);
+	text-decoration: underline;
+}
+
+.clad-steps__title a:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.clad-steps__text {
+	color: var(--clad-steps-text-color, var(--clad-ink-soft));
+}
+
+/* Links in a description stand out by more than colour (WCAG 1.4.1), whatever the theme does. */
+.clad-steps__text a {
+	text-decoration: underline;
+}
+
+.clad-steps__text > :first-child {
+	margin-block-start: 0;
+}
+
+.clad-steps__text > :last-child {
+	margin-block-end: 0;
+}
+
+.clad-empty {
+	margin: 0;
+	padding: 1em;
+	border: 1px dashed currentColor;
+	opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.clad-steps__marker {
+		transition: none;
+	}
+}
+
+@media print {
+	.clad-steps > .clad-steps__step {
+		break-inside: avoid;
+	}
+}

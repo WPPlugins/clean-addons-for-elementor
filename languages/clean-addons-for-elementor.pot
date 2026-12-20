@@ -1,0 +1,5614 @@
+# Copyright (C) 2026 Clean Addons
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Clean Addons for Elementor 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/clean-addons-for-elementor\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-08T22:25:06+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: clean-addons-for-elementor\n"
+
+#. Plugin Name of the plugin
+#: clean-addons-for-elementor.php
+msgid "Clean Addons for Elementor"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: clean-addons-for-elementor.php
+msgid "https://cleanaddons.com/"
+msgstr ""
+
+#. Description of the plugin
+#: clean-addons-for-elementor.php
+msgid "Twenty widgets for Elementor: tables, charts, pricing, timelines, galleries, post grids, tabs, accordions and more. Light, accessible and calm."
+msgstr ""
+
+#. Author of the plugin
+#: clean-addons-for-elementor.php
+#: src/Admin/Settings_Page.php:42
+#: src/Admin/Settings_Page.php:43
+#: src/Admin/Settings_Page.php:147
+#: src/Registry/Categories.php:82
+msgid "Clean Addons"
+msgstr ""
+
+#. Author URI of the plugin
+#: clean-addons-for-elementor.php
+msgid "https://profiles.wordpress.org/cleanaddons/"
+msgstr ""
+
+#: modules/accordion/module.php:12
+msgid "Accordion and FAQ"
+msgstr ""
+
+#: modules/accordion/module.php:13
+msgid "Questions and answers, or any sections, that open one at a time or together, with FAQ schema if you want it."
+msgstr ""
+
+#. translators: 1: how many items match, 2: how many there are.
+#: modules/accordion/templates/accordion.php:27
+#, php-format
+msgid "%1$s of %2$s match"
+msgstr ""
+
+#: modules/accordion/templates/accordion.php:28
+msgid "Nothing matches. Try other words."
+msgstr ""
+
+#: modules/accordion/Widget.php:57
+#: modules/before-after/Widget.php:68
+#: modules/button/Widget.php:48
+#: modules/chart/Widget.php:81
+#: modules/comparison/Widget.php:215
+#: modules/counter/Widget.php:64
+#: modules/document/Widget.php:79
+#: modules/gallery/Widget.php:63
+#: modules/heading/Widget.php:51
+#: modules/info-box/Widget.php:55
+#: modules/post-grid/Widget.php:143
+#: modules/pricing/Widget.php:412
+#: modules/specs/Widget.php:49
+#: modules/steps/Widget.php:59
+#: modules/table/Widget.php:75
+#: modules/tabs/Widget.php:61
+#: modules/team-member/Widget.php:122
+#: modules/testimonials/Widget.php:51
+#: modules/timeline/Widget.php:301
+#: modules/toc/Widget.php:68
+msgid "Soft"
+msgstr ""
+
+#: modules/accordion/Widget.php:58
+#: modules/before-after/Widget.php:69
+#: modules/button/Widget.php:49
+#: modules/chart/Widget.php:82
+#: modules/comparison/Widget.php:216
+#: modules/counter/Widget.php:65
+#: modules/document/Widget.php:80
+#: modules/gallery/Widget.php:64
+#: modules/heading/Widget.php:52
+#: modules/heading/Widget.php:300
+#: modules/heading/Widget.php:458
+#: modules/info-box/Widget.php:56
+#: modules/post-grid/Widget.php:144
+#: modules/pricing/Widget.php:413
+#: modules/specs/Widget.php:50
+#: modules/steps/Widget.php:60
+#: modules/table/Widget.php:76
+#: modules/tabs/Widget.php:62
+#: modules/team-member/Widget.php:123
+#: modules/testimonials/Widget.php:52
+#: modules/timeline/Widget.php:302
+#: modules/toc/Widget.php:69
+msgid "Outline"
+msgstr ""
+
+#: modules/accordion/Widget.php:59
+#: modules/before-after/Widget.php:70
+#: modules/button/Widget.php:50
+#: modules/chart/Widget.php:83
+#: modules/comparison/Widget.php:217
+#: modules/counter/Widget.php:66
+#: modules/document/Widget.php:81
+#: modules/gallery/Widget.php:65
+#: modules/heading/Widget.php:53
+#: modules/heading/Widget.php:372
+#: modules/info-box/Widget.php:57
+#: modules/post-grid/Widget.php:145
+#: modules/pricing/Widget.php:414
+#: modules/specs/Widget.php:51
+#: modules/steps/Widget.php:61
+#: modules/steps/Widget.php:327
+#: modules/table/Widget.php:77
+#: modules/tabs/Widget.php:63
+#: modules/team-member/Widget.php:124
+#: modules/testimonials/Widget.php:53
+#: modules/timeline/Widget.php:303
+#: modules/timeline/Widget.php:364
+#: modules/toc/Widget.php:70
+msgid "Solid"
+msgstr ""
+
+#: modules/accordion/Widget.php:71
+#: modules/accordion/Widget.php:139
+#: modules/accordion/Widget.php:277
+#: modules/timeline/Widget.php:77
+#: modules/timeline/Widget.php:171
+msgid "Items"
+msgstr ""
+
+#: modules/accordion/Widget.php:78
+#: modules/counter/Widget.php:113
+#: modules/counter/Widget.php:309
+#: modules/heading/Widget.php:71
+#: modules/heading/Widget.php:253
+#: modules/info-box/Widget.php:145
+#: modules/post-grid/Widget.php:246
+#: modules/post-grid/Widget.php:406
+#: modules/steps/Widget.php:80
+#: modules/tabs/Widget.php:82
+#: modules/testimonials/Widget.php:72
+#: modules/timeline/Widget.php:103
+#: modules/toc/Widget.php:87
+#: modules/toc/Widget.php:338
+msgid "Title"
+msgstr ""
+
+#: modules/accordion/Widget.php:82
+msgid "The question, or what the section is about."
+msgstr ""
+
+#: modules/accordion/Widget.php:88
+#: modules/accordion/Widget.php:327
+#: modules/tabs/Widget.php:99
+#: modules/tabs/Widget.php:289
+msgid "Content"
+msgstr ""
+
+#: modules/accordion/Widget.php:92
+#: modules/accordion/Widget.php:100
+#: modules/button/Widget.php:67
+#: modules/counter/Widget.php:408
+#: modules/info-box/Widget.php:410
+#: modules/table/Data_Control.php:139
+#: modules/table/Data_Control.php:147
+#: modules/table/Data_Control.php:170
+#: modules/tabs/Widget.php:103
+#: modules/tabs/Widget.php:111
+#: src/Registry/Categories.php:43
+msgid "Text"
+msgstr ""
+
+#: modules/accordion/Widget.php:93
+#: modules/tabs/Widget.php:104
+msgid "A saved template"
+msgstr ""
+
+#: modules/accordion/Widget.php:109
+#: modules/tabs/Widget.php:120
+msgid "Template"
+msgstr ""
+
+#: modules/accordion/Widget.php:113
+msgid "Any template from Templates > Saved Templates, so the item can hold any widgets."
+msgstr ""
+
+#: modules/accordion/Widget.php:120
+msgid "Open when the page loads"
+msgstr ""
+
+#: modules/accordion/Widget.php:129
+#: modules/tabs/Widget.php:131
+msgid "Link name"
+msgstr ""
+
+#: modules/accordion/Widget.php:131
+msgctxt "an example link name, lowercase, no spaces"
+msgid "shipping"
+msgstr ""
+
+#: modules/accordion/Widget.php:132
+msgid "A link ending in #shipping opens this item and scrolls to it. Letters, numbers and hyphens."
+msgstr ""
+
+#: modules/accordion/Widget.php:150
+#: modules/counter/Widget.php:126
+#: modules/info-box/Widget.php:157
+#: modules/post-grid/Widget.php:414
+#: modules/steps/Widget.php:161
+#: modules/timeline/Widget.php:181
+#: modules/toc/Widget.php:100
+msgid "Title tag"
+msgstr ""
+
+#: modules/accordion/Widget.php:159
+#: modules/team-member/Widget.php:222
+msgid "Plain"
+msgstr ""
+
+#: modules/accordion/Widget.php:162
+msgid "A heading lets visitors jump from one question to the next."
+msgstr ""
+
+#: modules/accordion/Widget.php:168
+msgid "FAQ schema"
+msgstr ""
+
+#: modules/accordion/Widget.php:172
+msgid "Describes the items as questions and answers in the page’s code. Google stopped showing FAQ results in May 2026. Other search engines and AI tools still read it. Items with a template are left out."
+msgstr ""
+
+#: modules/accordion/Widget.php:185
+msgid "Opening and icon"
+msgstr ""
+
+#: modules/accordion/Widget.php:190
+msgid "One open at a time"
+msgstr ""
+
+#: modules/accordion/Widget.php:194
+msgid "Opening an item closes the one that was open. Off, each opens and closes on its own."
+msgstr ""
+
+#: modules/accordion/Widget.php:200
+#: modules/accordion/Widget.php:314
+#: modules/button/Widget.php:96
+#: modules/button/Widget.php:250
+#: modules/counter/Widget.php:148
+#: modules/counter/Widget.php:158
+#: modules/heading/Widget.php:145
+#: modules/heading/Widget.php:388
+#: modules/info-box/Widget.php:78
+#: modules/info-box/Widget.php:88
+#: modules/specs/Widget.php:148
+#: modules/steps/Widget.php:36
+#: modules/steps/Widget.php:116
+#: modules/table/Data_Control.php:142
+#: modules/tabs/Widget.php:91
+#: modules/timeline/Widget.php:49
+#: modules/timeline/Widget.php:137
+msgid "Icon"
+msgstr ""
+
+#: modules/accordion/Widget.php:204
+msgid "Arrow"
+msgstr ""
+
+#: modules/accordion/Widget.php:205
+msgid "Plus and minus"
+msgstr ""
+
+#: modules/accordion/Widget.php:206
+#: modules/chart/Widget.php:257
+#: modules/chart/Widget.php:497
+#: modules/document/Widget.php:260
+#: modules/gallery/Widget.php:330
+#: modules/heading/Widget.php:158
+#: modules/info-box/Widget.php:378
+#: modules/post-grid/Widget.php:700
+#: modules/pricing/Widget.php:439
+#: modules/steps/Widget.php:330
+#: modules/table/Widget.php:175
+#: modules/table/Widget.php:349
+#: modules/timeline/Widget.php:283
+#: modules/timeline/Widget.php:367
+#: modules/toc/Widget.php:408
+msgid "None"
+msgstr ""
+
+#: modules/accordion/Widget.php:213
+#: modules/button/Widget.php:104
+msgid "Icon position"
+msgstr ""
+
+#: modules/accordion/Widget.php:219
+#: modules/tabs/Widget.php:251
+msgid "Before the title"
+msgstr ""
+
+#: modules/accordion/Widget.php:223
+msgid "After the title"
+msgstr ""
+
+#: modules/accordion/Widget.php:233
+msgid "Opening speed (ms)"
+msgstr ""
+
+#: modules/accordion/Widget.php:244
+msgid "How long an item takes to slide open, where the browser can animate it. Visitors who ask their device for less motion get none."
+msgstr ""
+
+#: modules/accordion/Widget.php:250
+#: modules/table/Widget.php:228
+msgid "Search box"
+msgstr ""
+
+#: modules/accordion/Widget.php:255
+msgid "Above the items: typing keeps only those whose title or text holds the words, for a long FAQ."
+msgstr ""
+
+#: modules/accordion/Widget.php:261
+msgid "Search box text"
+msgstr ""
+
+#: modules/accordion/Widget.php:263
+#: modules/accordion/Widget.php:374
+msgid "Search the questions"
+msgstr ""
+
+#: modules/accordion/Widget.php:281
+#: modules/accordion/Widget.php:320
+#: modules/before-after/Widget.php:281
+#: modules/button/Widget.php:213
+#: modules/chart/Widget.php:516
+#: modules/comparison/Widget.php:228
+#: modules/comparison/Widget.php:244
+#: modules/comparison/Widget.php:273
+#: modules/comparison/Widget.php:313
+#: modules/comparison/Widget.php:317
+#: modules/counter/Widget.php:359
+#: modules/counter/Widget.php:376
+#: modules/document/Widget.php:358
+#: modules/gallery/Widget.php:517
+#: modules/gallery/Widget.php:534
+#: modules/gallery/Widget.php:545
+#: modules/heading/Widget.php:340
+#: modules/heading/Widget.php:394
+#: modules/info-box/Widget.php:363
+#: modules/info-box/Widget.php:399
+#: modules/info-box/Widget.php:445
+#: modules/info-box/Widget.php:459
+#: modules/post-grid/Widget.php:677
+#: modules/post-grid/Widget.php:754
+#: modules/pricing/Widget.php:426
+#: modules/pricing/Widget.php:508
+#: modules/pricing/Widget.php:537
+#: modules/pricing/Widget.php:541
+#: modules/specs/Widget.php:266
+#: modules/specs/Widget.php:295
+#: modules/specs/Widget.php:348
+#: modules/steps/Widget.php:297
+#: modules/steps/Widget.php:302
+#: modules/steps/Widget.php:307
+#: modules/steps/Widget.php:349
+#: modules/table/Widget.php:336
+#: modules/table/Widget.php:407
+#: modules/table/Widget.php:419
+#: modules/table/Widget.php:450
+#: modules/table/Widget.php:500
+#: modules/tabs/Widget.php:278
+#: modules/tabs/Widget.php:295
+#: modules/team-member/Widget.php:347
+#: modules/team-member/Widget.php:397
+#: modules/testimonials/Widget.php:271
+#: modules/timeline/Widget.php:341
+#: modules/timeline/Widget.php:345
+#: modules/timeline/Widget.php:405
+#: modules/timeline/Widget.php:467
+#: modules/timeline/Widget.php:471
+#: modules/toc/Widget.php:328
+#: modules/toc/Widget.php:365
+msgid "Background"
+msgstr ""
+
+#: modules/accordion/Widget.php:282
+msgid "Background when open"
+msgstr ""
+
+#: modules/accordion/Widget.php:283
+#: modules/button/Widget.php:214
+#: modules/chart/Widget.php:517
+#: modules/chart/Widget.php:585
+#: modules/comparison/Widget.php:229
+#: modules/counter/Widget.php:360
+#: modules/counter/Widget.php:377
+#: modules/document/Widget.php:345
+#: modules/gallery/Widget.php:427
+#: modules/heading/Widget.php:341
+#: modules/info-box/Widget.php:364
+#: modules/info-box/Widget.php:400
+#: modules/info-box/Widget.php:446
+#: modules/post-grid/Widget.php:678
+#: modules/pricing/Widget.php:427
+#: modules/specs/Widget.php:267
+#: modules/steps/Widget.php:298
+#: modules/steps/Widget.php:303
+#: modules/steps/Widget.php:308
+#: modules/table/Widget.php:337
+#: modules/table/Widget.php:501
+#: modules/tabs/Widget.php:296
+#: modules/team-member/Widget.php:348
+#: modules/testimonials/Widget.php:272
+#: modules/timeline/Widget.php:406
+#: modules/toc/Widget.php:329
+msgid "Border colour"
+msgstr ""
+
+#: modules/accordion/Widget.php:284
+#: modules/button/Widget.php:215
+#: modules/counter/Widget.php:361
+#: modules/gallery/Widget.php:428
+#: modules/info-box/Widget.php:365
+#: modules/post-grid/Widget.php:679
+#: modules/pricing/Widget.php:429
+#: modules/steps/Widget.php:291
+#: modules/tabs/Widget.php:297
+#: modules/team-member/Widget.php:349
+#: modules/testimonials/Widget.php:273
+#: modules/timeline/Widget.php:335
+#: modules/timeline/Widget.php:407
+#: modules/toc/Widget.php:330
+msgid "Border width"
+msgstr ""
+
+#: modules/accordion/Widget.php:285
+#: modules/before-after/Widget.php:254
+#: modules/before-after/Widget.php:284
+#: modules/button/Widget.php:216
+#: modules/chart/Widget.php:187
+#: modules/chart/Widget.php:518
+#: modules/comparison/Widget.php:230
+#: modules/counter/Widget.php:362
+#: modules/counter/Widget.php:378
+#: modules/document/Widget.php:346
+#: modules/gallery/Widget.php:426
+#: modules/gallery/Widget.php:520
+#: modules/info-box/Widget.php:366
+#: modules/info-box/Widget.php:403
+#: modules/post-grid/Widget.php:680
+#: modules/post-grid/Widget.php:718
+#: modules/pricing/Widget.php:430
+#: modules/pricing/Widget.php:456
+#: modules/specs/Widget.php:268
+#: modules/specs/Widget.php:300
+#: modules/table/Widget.php:361
+#: modules/tabs/Widget.php:298
+#: modules/team-member/Widget.php:350
+#: modules/team-member/Widget.php:370
+#: modules/testimonials/Widget.php:274
+#: modules/timeline/Widget.php:408
+#: modules/timeline/Widget.php:428
+#: modules/toc/Widget.php:331
+msgid "Corner radius"
+msgstr ""
+
+#: modules/accordion/Widget.php:286
+#: modules/timeline/Widget.php:274
+msgid "Space between items"
+msgstr ""
+
+#: modules/accordion/Widget.php:291
+#: modules/button/Widget.php:222
+#: modules/post-grid/Widget.php:687
+#: modules/tabs/Widget.php:305
+#: modules/team-member/Widget.php:356
+#: modules/testimonials/Widget.php:280
+#: modules/timeline/Widget.php:414
+msgid "Shadow"
+msgstr ""
+
+#: modules/accordion/Widget.php:300
+#: modules/steps/Widget.php:355
+#: modules/timeline/Widget.php:435
+msgid "Titles"
+msgstr ""
+
+#: modules/accordion/Widget.php:305
+#: modules/accordion/Widget.php:319
+#: modules/accordion/Widget.php:332
+#: modules/before-after/Widget.php:280
+#: modules/button/Widget.php:256
+#: modules/comparison/Widget.php:272
+#: modules/comparison/Widget.php:312
+#: modules/comparison/Widget.php:316
+#: modules/counter/Widget.php:375
+#: modules/counter/Widget.php:390
+#: modules/heading/Widget.php:268
+#: modules/heading/Widget.php:297
+#: modules/heading/Widget.php:307
+#: modules/heading/Widget.php:339
+#: modules/heading/Widget.php:352
+#: modules/heading/Widget.php:380
+#: modules/heading/Widget.php:393
+#: modules/heading/Widget.php:405
+#: modules/heading/Widget.php:456
+#: modules/info-box/Widget.php:398
+#: modules/pricing/Widget.php:521
+#: modules/pricing/Widget.php:536
+#: modules/pricing/Widget.php:540
+#: modules/pricing/Widget.php:553
+#: modules/specs/Widget.php:279
+#: modules/specs/Widget.php:311
+#: modules/specs/Widget.php:334
+#: modules/specs/Widget.php:347
+#: modules/steps/Widget.php:296
+#: modules/steps/Widget.php:301
+#: modules/steps/Widget.php:306
+#: modules/steps/Widget.php:335
+#: modules/steps/Widget.php:348
+#: modules/steps/Widget.php:360
+#: modules/steps/Widget.php:373
+#: modules/table/Widget.php:462
+#: modules/tabs/Widget.php:277
+#: modules/tabs/Widget.php:294
+#: modules/timeline/Widget.php:340
+#: modules/timeline/Widget.php:344
+#: modules/timeline/Widget.php:372
+#: modules/timeline/Widget.php:385
+#: modules/timeline/Widget.php:395
+#: modules/timeline/Widget.php:440
+#: modules/timeline/Widget.php:453
+#: modules/timeline/Widget.php:466
+#: modules/timeline/Widget.php:470
+#: modules/toc/Widget.php:343
+#: modules/toc/Widget.php:357
+#: modules/toc/Widget.php:361
+#: modules/toc/Widget.php:364
+msgid "Colour"
+msgstr ""
+
+#: modules/accordion/Widget.php:306
+msgid "Colour when open"
+msgstr ""
+
+#: modules/accordion/Widget.php:307
+msgid "Background on hover, when closed"
+msgstr ""
+
+#: modules/accordion/Widget.php:308
+#: modules/accordion/Widget.php:333
+#: modules/before-after/Widget.php:282
+#: modules/button/Widget.php:217
+#: modules/chart/Widget.php:519
+#: modules/counter/Widget.php:363
+#: modules/info-box/Widget.php:367
+#: modules/post-grid/Widget.php:682
+#: modules/pricing/Widget.php:431
+#: modules/specs/Widget.php:298
+#: modules/tabs/Widget.php:281
+#: modules/tabs/Widget.php:299
+#: modules/team-member/Widget.php:351
+#: modules/testimonials/Widget.php:275
+#: modules/timeline/Widget.php:409
+#: modules/toc/Widget.php:332
+msgid "Padding"
+msgstr ""
+
+#: modules/accordion/Widget.php:321
+#: modules/button/Widget.php:153
+#: modules/button/Widget.php:254
+#: modules/comparison/Widget.php:283
+#: modules/heading/Widget.php:392
+#: modules/specs/Widget.php:312
+#: modules/steps/Widget.php:289
+#: modules/team-member/Widget.php:369
+#: modules/team-member/Widget.php:395
+#: modules/testimonials/Widget.php:325
+#: modules/timeline/Widget.php:333
+#: modules/timeline/Widget.php:463
+msgid "Size"
+msgstr ""
+
+#: modules/accordion/Widget.php:345
+msgid "Add an item in the Content tab, with at least its title."
+msgstr ""
+
+#: modules/accordion/Widget.php:482
+msgid "How long does delivery take?"
+msgstr ""
+
+#: modules/accordion/Widget.php:483
+msgid "Most orders arrive within three working days. You get a tracking link by email as soon as yours leaves us."
+msgstr ""
+
+#: modules/accordion/Widget.php:487
+msgid "Can I change or cancel my order?"
+msgstr ""
+
+#: modules/accordion/Widget.php:488
+msgid "Yes, until it ships. Reply to your order email and tell us what you would like changed."
+msgstr ""
+
+#: modules/accordion/Widget.php:491
+msgid "What if something arrives damaged?"
+msgstr ""
+
+#: modules/accordion/Widget.php:492
+msgid "Send us a photo within 30 days and we will replace it or refund you, whichever you prefer."
+msgstr ""
+
+#: modules/before-after/module.php:12
+msgid "Before/After"
+msgstr ""
+
+#: modules/before-after/module.php:13
+msgid "Two images compared with a slider: drag, hover or click, horizontal or vertical, keyboard accessible."
+msgstr ""
+
+#: modules/before-after/Widget.php:35
+msgid "Original (after image)"
+msgstr ""
+
+#: modules/before-after/Widget.php:82
+#: modules/gallery/Widget.php:77
+#: modules/gallery/Widget.php:82
+#: modules/gallery/Widget.php:422
+#: modules/timeline/Widget.php:423
+msgid "Images"
+msgstr ""
+
+#: modules/before-after/Widget.php:85
+#: modules/before-after/Widget.php:332
+msgid "Before"
+msgstr ""
+
+#: modules/before-after/Widget.php:86
+#: modules/before-after/Widget.php:333
+msgid "After"
+msgstr ""
+
+#. translators: %s: "Before" or "After"
+#: modules/before-after/Widget.php:93
+#, php-format
+msgid "%s image"
+msgstr ""
+
+#: modules/before-after/Widget.php:103
+#: modules/specs/Widget.php:82
+#: modules/steps/Widget.php:89
+msgid "Label"
+msgstr ""
+
+#: modules/before-after/Widget.php:112
+#: modules/table/Data_Control.php:159
+msgid "Alternative text"
+msgstr ""
+
+#: modules/before-after/Widget.php:115
+msgid "Empty uses the alternative text from the media library."
+msgstr ""
+
+#: modules/before-after/Widget.php:123
+#: modules/counter/Widget.php:184
+#: modules/gallery/Widget.php:179
+#: modules/info-box/Widget.php:114
+#: modules/pricing/Widget.php:263
+#: modules/table/Widget.php:145
+#: modules/timeline/Widget.php:195
+msgid "Thumbnail"
+msgstr ""
+
+#: modules/before-after/Widget.php:124
+#: modules/button/Widget.php:158
+#: modules/counter/Widget.php:185
+#: modules/gallery/Widget.php:178
+#: modules/info-box/Widget.php:115
+#: modules/pricing/Widget.php:264
+#: modules/table/Widget.php:146
+#: modules/timeline/Widget.php:196
+msgid "Medium"
+msgstr ""
+
+#: modules/before-after/Widget.php:125
+#: modules/gallery/Widget.php:177
+msgid "Medium large"
+msgstr ""
+
+#: modules/before-after/Widget.php:126
+#: modules/button/Widget.php:159
+#: modules/counter/Widget.php:186
+#: modules/gallery/Widget.php:176
+#: modules/info-box/Widget.php:116
+#: modules/pricing/Widget.php:265
+#: modules/table/Widget.php:147
+#: modules/timeline/Widget.php:197
+msgid "Large"
+msgstr ""
+
+#: modules/before-after/Widget.php:132
+#: modules/counter/Widget.php:187
+#: modules/gallery/Widget.php:180
+#: modules/info-box/Widget.php:117
+#: modules/pricing/Widget.php:266
+#: modules/table/Widget.php:148
+#: modules/timeline/Widget.php:198
+msgid "Full"
+msgstr ""
+
+#: modules/before-after/Widget.php:136
+#: modules/counter/Widget.php:180
+#: modules/gallery/Widget.php:172
+#: modules/info-box/Widget.php:110
+#: modules/pricing/Widget.php:259
+#: modules/timeline/Widget.php:191
+msgid "Image size"
+msgstr ""
+
+#: modules/before-after/Widget.php:152
+#: modules/comparison/templates/comparison.php:34
+msgid "Comparison"
+msgstr ""
+
+#: modules/before-after/Widget.php:157
+msgid "Orientation"
+msgstr ""
+
+#: modules/before-after/Widget.php:161
+msgid "Horizontal (side by side)"
+msgstr ""
+
+#: modules/before-after/Widget.php:162
+msgid "Vertical (top and bottom)"
+msgstr ""
+
+#: modules/before-after/Widget.php:169
+msgid "Move the divider by"
+msgstr ""
+
+#: modules/before-after/Widget.php:173
+msgid "Dragging"
+msgstr ""
+
+#: modules/before-after/Widget.php:174
+msgid "Following the mouse"
+msgstr ""
+
+#: modules/before-after/Widget.php:175
+msgid "Clicking or tapping"
+msgstr ""
+
+#: modules/before-after/Widget.php:182
+msgid "Starting position"
+msgstr ""
+
+#: modules/before-after/Widget.php:204
+msgid "Aspect ratio"
+msgstr ""
+
+#: modules/before-after/Widget.php:213
+#: modules/before-after/Widget.php:274
+#: modules/steps/Widget.php:343
+msgid "Labels"
+msgstr ""
+
+#: modules/before-after/Widget.php:217
+msgid "Always"
+msgstr ""
+
+#: modules/before-after/Widget.php:218
+#: modules/gallery/Widget.php:432
+msgid "On hover"
+msgstr ""
+
+#: modules/before-after/Widget.php:219
+#: modules/post-grid/Widget.php:386
+msgid "Hidden"
+msgstr ""
+
+#: modules/before-after/Widget.php:227
+msgid "Label position"
+msgstr ""
+
+#: modules/before-after/Widget.php:231
+msgid "Top or start"
+msgstr ""
+
+#: modules/before-after/Widget.php:232
+#: modules/info-box/Widget.php:336
+msgid "Middle"
+msgstr ""
+
+#: modules/before-after/Widget.php:233
+msgid "Bottom or end"
+msgstr ""
+
+#: modules/before-after/Widget.php:250
+#: modules/document/Widget.php:340
+msgid "Frame"
+msgstr ""
+
+#: modules/before-after/Widget.php:260
+msgid "Divider and handle"
+msgstr ""
+
+#: modules/before-after/Widget.php:264
+#: modules/specs/Widget.php:297
+msgid "Divider colour"
+msgstr ""
+
+#: modules/before-after/Widget.php:265
+msgid "Divider thickness"
+msgstr ""
+
+#: modules/before-after/Widget.php:266
+msgid "Handle size"
+msgstr ""
+
+#: modules/before-after/Widget.php:267
+msgid "Handle background"
+msgstr ""
+
+#: modules/before-after/Widget.php:268
+msgid "Handle arrows"
+msgstr ""
+
+#: modules/before-after/Widget.php:283
+msgid "Distance from the edge"
+msgstr ""
+
+#: modules/before-after/Widget.php:300
+msgid "Choose a before and an after image in the Content tab."
+msgstr ""
+
+#. translators: 1: before image description, 2: after image description
+#: modules/before-after/Widget.php:355
+#, php-format
+msgid "Compare %1$s with %2$s"
+msgstr ""
+
+#. translators: %d: how much of the before image shows, in percent. Keep "%d" and "%%".
+#: modules/before-after/Widget.php:360
+#, php-format
+msgid "%d%% before"
+msgstr ""
+
+#: modules/button/module.php:12
+#: modules/button/Widget.php:62
+#: modules/button/Widget.php:206
+#: modules/info-box/Widget.php:426
+#: modules/table/Data_Control.php:144
+msgid "Button"
+msgstr ""
+
+#: modules/button/module.php:13
+msgid "A link that looks like a button, with an icon before or after its text, a second line, three sizes and calm hover effects."
+msgstr ""
+
+#: modules/button/templates/button.php:59
+#: modules/post-grid/templates/post-grid.php:31
+#: modules/team-member/templates/team-member.php:41
+#: modules/testimonials/templates/testimonials.php:98
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: modules/button/Widget.php:70
+msgid "Get started"
+msgstr ""
+
+#: modules/button/Widget.php:76
+msgid "Second line"
+msgstr ""
+
+#: modules/button/Widget.php:79
+msgid "Smaller, under the text: a price, a file size, \"Free for 14 days\"."
+msgstr ""
+
+#: modules/button/Widget.php:85
+#: modules/heading/Widget.php:104
+#: modules/info-box/Widget.php:193
+#: modules/info-box/Widget.php:198
+#: modules/post-grid/Widget.php:504
+#: modules/specs/Widget.php:136
+#: modules/steps/Widget.php:138
+#: modules/table/Data_Control.php:145
+#: modules/table/Data_Control.php:151
+#: modules/team-member/Widget.php:189
+#: modules/testimonials/Widget.php:128
+#: modules/timeline/Widget.php:150
+msgid "Link"
+msgstr ""
+
+#: modules/button/Widget.php:90
+msgid "Without a link, it looks like a button but does nothing. Extra attributes: data-, aria-, title, download and hreflang."
+msgstr ""
+
+#: modules/button/Widget.php:110
+#: modules/counter/Widget.php:263
+#: modules/info-box/Widget.php:236
+#: modules/info-box/Widget.php:282
+msgid "Before the text"
+msgstr ""
+
+#: modules/button/Widget.php:114
+#: modules/counter/Widget.php:267
+#: modules/info-box/Widget.php:240
+#: modules/info-box/Widget.php:286
+msgid "After the text"
+msgstr ""
+
+#: modules/button/Widget.php:124
+#: modules/post-grid/Widget.php:621
+msgid "Name for screen readers"
+msgstr ""
+
+#: modules/button/Widget.php:127
+msgid "Needed when the button shows only an icon. With text, leave it empty: screen readers read the text."
+msgstr ""
+
+#: modules/button/Widget.php:133
+msgid "Button ID"
+msgstr ""
+
+#: modules/button/Widget.php:136
+msgid "An id on the link itself, for analytics. Letters, numbers, - and _ only."
+msgstr ""
+
+#: modules/button/Widget.php:148
+#: modules/comparison/Widget.php:156
+#: modules/counter/Widget.php:250
+#: modules/gallery/Widget.php:214
+#: modules/gallery/Widget.php:219
+#: modules/heading/Widget.php:212
+#: modules/info-box/Widget.php:269
+#: modules/post-grid/Widget.php:530
+#: modules/pricing/Widget.php:363
+#: modules/specs/Widget.php:223
+#: modules/specs/Widget.php:228
+#: modules/steps/Widget.php:210
+#: modules/tabs/Widget.php:170
+#: modules/team-member/Widget.php:257
+#: modules/testimonials/Widget.php:202
+#: modules/testimonials/Widget.php:207
+#: modules/timeline/Widget.php:212
+#: modules/timeline/Widget.php:218
+msgid "Layout"
+msgstr ""
+
+#: modules/button/Widget.php:157
+msgid "Small"
+msgstr ""
+
+#: modules/button/Widget.php:167
+#: modules/counter/Widget.php:282
+#: modules/gallery/Widget.php:459
+#: modules/gallery/Widget.php:491
+#: modules/heading/Widget.php:217
+#: modules/info-box/Widget.php:301
+#: modules/post-grid/Widget.php:643
+#: modules/table/Data_Control.php:160
+#: modules/tabs/Widget.php:217
+#: modules/team-member/Widget.php:295
+#: modules/testimonials/Widget.php:173
+msgid "Alignment"
+msgstr ""
+
+#: modules/button/Widget.php:171
+#: modules/chart/Widget.php:255
+#: modules/counter/Widget.php:286
+#: modules/gallery/Widget.php:463
+#: modules/gallery/Widget.php:495
+#: modules/heading/Widget.php:221
+#: modules/info-box/Widget.php:305
+#: modules/post-grid/Widget.php:647
+#: modules/steps/Widget.php:238
+#: modules/table/Data_Control.php:163
+#: modules/table/Widget.php:370
+#: modules/tabs/Widget.php:223
+#: modules/team-member/Widget.php:299
+#: modules/testimonials/Widget.php:177
+#: modules/timeline/Widget.php:254
+msgid "Start"
+msgstr ""
+
+#: modules/button/Widget.php:175
+#: modules/counter/Widget.php:290
+#: modules/gallery/Widget.php:467
+#: modules/gallery/Widget.php:499
+#: modules/heading/Widget.php:225
+#: modules/info-box/Widget.php:309
+#: modules/post-grid/Widget.php:651
+#: modules/steps/Widget.php:242
+#: modules/table/Data_Control.php:164
+#: modules/table/Widget.php:374
+#: modules/tabs/Widget.php:227
+#: modules/team-member/Widget.php:303
+#: modules/testimonials/Widget.php:181
+#: modules/timeline/Widget.php:258
+msgid "Centre"
+msgstr ""
+
+#: modules/button/Widget.php:179
+#: modules/chart/Widget.php:256
+#: modules/counter/Widget.php:294
+#: modules/gallery/Widget.php:471
+#: modules/gallery/Widget.php:503
+#: modules/heading/Widget.php:229
+#: modules/info-box/Widget.php:313
+#: modules/post-grid/Widget.php:655
+#: modules/table/Data_Control.php:165
+#: modules/table/Widget.php:378
+#: modules/tabs/Widget.php:231
+#: modules/timeline/Widget.php:262
+msgid "End"
+msgstr ""
+
+#: modules/button/Widget.php:183
+#: modules/tabs/Widget.php:235
+msgid "Full width"
+msgstr ""
+
+#: modules/button/Widget.php:210
+#: modules/post-grid/Widget.php:738
+#: modules/team-member/Widget.php:384
+msgid "Text typography"
+msgstr ""
+
+#: modules/button/Widget.php:211
+msgid "Second line typography"
+msgstr ""
+
+#: modules/button/Widget.php:212
+#: modules/chart/Widget.php:571
+#: modules/comparison/Widget.php:255
+#: modules/document/Widget.php:357
+#: modules/gallery/Widget.php:454
+#: modules/gallery/Widget.php:516
+#: modules/gallery/Widget.php:533
+#: modules/info-box/Widget.php:444
+#: modules/info-box/Widget.php:458
+#: modules/post-grid/Widget.php:739
+#: modules/post-grid/Widget.php:753
+#: modules/pricing/Widget.php:425
+#: modules/pricing/Widget.php:495
+#: modules/table/Widget.php:406
+#: modules/table/Widget.php:418
+#: modules/table/Widget.php:449
+#: modules/table/Widget.php:499
+#: modules/team-member/Widget.php:385
+msgid "Text colour"
+msgstr ""
+
+#: modules/button/Widget.php:226
+#: modules/info-box/Widget.php:447
+msgid "Text colour on hover"
+msgstr ""
+
+#: modules/button/Widget.php:227
+#: modules/info-box/Widget.php:368
+#: modules/info-box/Widget.php:402
+#: modules/info-box/Widget.php:448
+#: modules/specs/Widget.php:301
+#: modules/team-member/Widget.php:399
+msgid "Background on hover"
+msgstr ""
+
+#: modules/button/Widget.php:228
+#: modules/info-box/Widget.php:369
+#: modules/post-grid/Widget.php:691
+#: modules/pricing/Widget.php:428
+msgid "Border colour on hover"
+msgstr ""
+
+#: modules/button/Widget.php:232
+#: modules/info-box/Widget.php:374
+#: modules/post-grid/Widget.php:696
+#: modules/pricing/Widget.php:435
+msgid "Hover effect"
+msgstr ""
+
+#: modules/button/Widget.php:236
+msgid "Colours only"
+msgstr ""
+
+#: modules/button/Widget.php:237
+#: modules/info-box/Widget.php:379
+#: modules/post-grid/Widget.php:701
+#: modules/pricing/Widget.php:440
+msgid "Lift"
+msgstr ""
+
+#: modules/button/Widget.php:238
+#: modules/info-box/Widget.php:380
+#: modules/post-grid/Widget.php:702
+#: modules/pricing/Widget.php:441
+msgid "Grow"
+msgstr ""
+
+#: modules/button/Widget.php:239
+msgid "Move the icon"
+msgstr ""
+
+#: modules/button/Widget.php:242
+#: modules/info-box/Widget.php:383
+#: modules/post-grid/Widget.php:705
+#: modules/pricing/Widget.php:443
+msgid "Stays still for visitors who ask their device for less motion."
+msgstr ""
+
+#: modules/button/Widget.php:255
+#: modules/counter/Widget.php:379
+#: modules/info-box/Widget.php:404
+msgid "Space to the text"
+msgstr ""
+
+#: modules/button/Widget.php:271
+msgid "Write the button's text, or its name for screen readers when it shows only an icon."
+msgstr ""
+
+#. translators: %d: position of the series.
+#: modules/chart/Data.php:81
+#, php-format
+msgid "Series %d"
+msgstr ""
+
+#: modules/chart/Data_Control.php:64
+#: modules/table/Data_Control.php:95
+msgid "Edit data"
+msgstr ""
+
+#: modules/chart/module.php:12
+#: modules/chart/Widget.php:112
+msgid "Chart"
+msgstr ""
+
+#: modules/chart/module.php:13
+msgid "Bar, line, area, pie, doughnut and radar charts from data you type, paste or import, with an accessible data table."
+msgstr ""
+
+#: modules/chart/templates/chart.php:46
+msgid "Chart data"
+msgstr ""
+
+#: modules/chart/Widget.php:39
+msgid "Bar chart"
+msgstr ""
+
+#: modules/chart/Widget.php:40
+msgid "Line chart"
+msgstr ""
+
+#: modules/chart/Widget.php:41
+msgid "Area chart"
+msgstr ""
+
+#: modules/chart/Widget.php:42
+msgid "Pie chart"
+msgstr ""
+
+#: modules/chart/Widget.php:43
+msgid "Doughnut chart"
+msgstr ""
+
+#: modules/chart/Widget.php:44
+msgid "Radar chart"
+msgstr ""
+
+#: modules/chart/Widget.php:57
+msgid "Quarter"
+msgstr ""
+
+#: modules/chart/Widget.php:58
+msgid "Sales"
+msgstr ""
+
+#: modules/chart/Widget.php:59
+msgid "Costs"
+msgstr ""
+
+#: modules/chart/Widget.php:62
+msgid "Q1"
+msgstr ""
+
+#: modules/chart/Widget.php:63
+msgid "Q2"
+msgstr ""
+
+#: modules/chart/Widget.php:64
+msgid "Q3"
+msgstr ""
+
+#: modules/chart/Widget.php:65
+msgid "Q4"
+msgstr ""
+
+#: modules/chart/Widget.php:99
+#: modules/table/Widget.php:92
+msgid "Data"
+msgstr ""
+
+#: modules/chart/Widget.php:117
+#: modules/document/Widget.php:98
+msgid "Type"
+msgstr ""
+
+#: modules/chart/Widget.php:121
+msgid "Bar"
+msgstr ""
+
+#: modules/chart/Widget.php:122
+msgctxt "chart type"
+msgid "Line"
+msgstr ""
+
+#: modules/chart/Widget.php:123
+msgid "Area"
+msgstr ""
+
+#: modules/chart/Widget.php:124
+msgid "Pie"
+msgstr ""
+
+#: modules/chart/Widget.php:125
+msgid "Doughnut"
+msgstr ""
+
+#: modules/chart/Widget.php:126
+msgid "Radar"
+msgstr ""
+
+#: modules/chart/Widget.php:133
+msgid "Bars"
+msgstr ""
+
+#: modules/chart/Widget.php:137
+#: modules/steps/Widget.php:221
+msgid "Vertical"
+msgstr ""
+
+#: modules/chart/Widget.php:138
+#: modules/steps/Widget.php:220
+#: modules/timeline/Widget.php:226
+msgid "Horizontal"
+msgstr ""
+
+#: modules/chart/Widget.php:146
+#: modules/specs/Widget.php:35
+msgid "Stacked"
+msgstr ""
+
+#: modules/chart/Widget.php:154
+msgid "Smooth lines"
+msgstr ""
+
+#: modules/chart/Widget.php:162
+msgid "Points"
+msgstr ""
+
+#: modules/chart/Widget.php:171
+msgid "Bar width"
+msgstr ""
+
+#: modules/chart/Widget.php:172
+msgid "How much of each label's space its bars fill."
+msgstr ""
+
+#: modules/chart/Widget.php:188
+msgid "Empty: as the design."
+msgstr ""
+
+#: modules/chart/Widget.php:203
+msgid "Hole size"
+msgstr ""
+
+#: modules/chart/Widget.php:222
+msgid "Reverse order"
+msgstr ""
+
+#: modules/chart/Widget.php:223
+msgid "The last label comes first, on the chart and in its data table."
+msgstr ""
+
+#: modules/chart/Widget.php:230
+#: modules/document/Widget.php:233
+#: modules/specs/Widget.php:436
+msgid "Height"
+msgstr ""
+
+#: modules/chart/Widget.php:249
+msgid "Legend"
+msgstr ""
+
+#: modules/chart/Widget.php:253
+#: modules/document/Widget.php:257
+#: modules/info-box/Widget.php:332
+msgid "Top"
+msgstr ""
+
+#: modules/chart/Widget.php:254
+#: modules/document/Widget.php:258
+msgid "Bottom"
+msgstr ""
+
+#: modules/chart/Widget.php:265
+#: modules/chart/Widget.php:573
+msgid "Numbers on the chart"
+msgstr ""
+
+#: modules/chart/Widget.php:266
+msgid "A number that has no room is left out. The tooltip and the data table still have it."
+msgstr ""
+
+#: modules/chart/Widget.php:273
+#: modules/tabs/Widget.php:175
+msgid "Show as"
+msgstr ""
+
+#: modules/chart/Widget.php:277
+#: modules/specs/Widget.php:92
+msgid "Value"
+msgstr ""
+
+#: modules/chart/Widget.php:278
+msgid "Percentage"
+msgstr ""
+
+#: modules/chart/Widget.php:289
+msgid "Tooltips"
+msgstr ""
+
+#: modules/chart/Widget.php:297
+msgid "Animate on first view"
+msgstr ""
+
+#: modules/chart/Widget.php:298
+#: modules/toc/Widget.php:257
+msgid "Off for visitors who ask their device for less motion."
+msgstr ""
+
+#: modules/chart/Widget.php:306
+msgid "Animation length"
+msgstr ""
+
+#: modules/chart/Widget.php:307
+msgid "In milliseconds. Empty: one second."
+msgstr ""
+
+#: modules/chart/Widget.php:330
+msgid "Axes"
+msgstr ""
+
+#: modules/chart/Widget.php:337
+msgid "Labels axis title"
+msgstr ""
+
+#: modules/chart/Widget.php:346
+msgid "Values axis title"
+msgstr ""
+
+#: modules/chart/Widget.php:355
+msgid "Lowest value"
+msgstr ""
+
+#: modules/chart/Widget.php:356
+#: modules/chart/Widget.php:364
+msgid "Empty follows the data."
+msgstr ""
+
+#: modules/chart/Widget.php:363
+msgid "Highest value"
+msgstr ""
+
+#: modules/chart/Widget.php:371
+msgid "Labels along their axis"
+msgstr ""
+
+#: modules/chart/Widget.php:380
+msgid "Numbers along their axis"
+msgstr ""
+
+#: modules/chart/Widget.php:388
+msgid "Grid lines"
+msgstr ""
+
+#: modules/chart/Widget.php:397
+msgid "Lines between labels"
+msgstr ""
+
+#: modules/chart/Widget.php:398
+msgid "Across the chart, one for each label."
+msgstr ""
+
+#: modules/chart/Widget.php:409
+#: modules/table/Widget.php:360
+msgid "Line thickness"
+msgstr ""
+
+#: modules/chart/Widget.php:410
+msgid "Of the grid lines."
+msgstr ""
+
+#: modules/chart/Widget.php:431
+msgid "Number format"
+msgstr ""
+
+#: modules/chart/Widget.php:436
+#: modules/counter/Widget.php:228
+msgid "Thousands separator"
+msgstr ""
+
+#: modules/chart/Widget.php:444
+msgid "Decimals"
+msgstr ""
+
+#: modules/chart/Widget.php:445
+msgid "Empty shows each number as typed."
+msgstr ""
+
+#: modules/chart/Widget.php:454
+#: modules/counter/Widget.php:94
+msgid "Before the number"
+msgstr ""
+
+#: modules/chart/Widget.php:462
+#: modules/counter/Widget.php:103
+#: modules/toc/Widget.php:234
+msgid "After the number"
+msgstr ""
+
+#: modules/chart/Widget.php:476
+msgid "Accessibility"
+msgstr ""
+
+#: modules/chart/Widget.php:481
+msgid "Text summary"
+msgstr ""
+
+#: modules/chart/Widget.php:482
+msgid "What the chart shows, for screen readers. Empty says its type, series and labels."
+msgstr ""
+
+#: modules/chart/Widget.php:491
+#: modules/chart/Widget.php:579
+msgid "Data table"
+msgstr ""
+
+#: modules/chart/Widget.php:495
+#: modules/table/Widget.php:164
+msgid "For screen readers only"
+msgstr ""
+
+#: modules/chart/Widget.php:496
+msgid "Visible, under the chart"
+msgstr ""
+
+#: modules/chart/Widget.php:511
+#: modules/counter/Widget.php:349
+msgid "Card"
+msgstr ""
+
+#: modules/chart/Widget.php:525
+msgid "Colours"
+msgstr ""
+
+#: modules/chart/Widget.php:533
+msgid "Series take these in order, and pie and doughnut slices too. Empty uses the accent first, then colours chosen to stay apart, and they repeat after the last."
+msgstr ""
+
+#. translators: %d: position of the colour.
+#: modules/chart/Widget.php:541
+#, php-format
+msgid "Colour %d"
+msgstr ""
+
+#: modules/chart/Widget.php:550
+msgid "Text and grid"
+msgstr ""
+
+#: modules/chart/Widget.php:572
+msgid "Grid colour"
+msgstr ""
+
+#: modules/chart/Widget.php:616
+msgid "Add numbers with \"Edit data\" in the Content tab."
+msgstr ""
+
+#: modules/chart/Widget.php:622
+msgid "A pie or doughnut shows the first series only."
+msgstr ""
+
+#. translators: %d: number of cells.
+#: modules/chart/Widget.php:627
+#, php-format
+msgid "%d cell isn't a number, so it was left out."
+msgid_plural "%d cells aren't numbers, so they were left out."
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/chart/Widget.php:701
+msgid "Show or hide slices"
+msgstr ""
+
+#: modules/chart/Widget.php:701
+msgid "Show or hide series"
+msgstr ""
+
+#. translators: 1: type of chart, 2: list of series names, 3: first label, 4: last label.
+#: modules/chart/Widget.php:823
+#, php-format
+msgid "%1$s: %2$s, from %3$s to %4$s."
+msgstr ""
+
+#: modules/comparison/Features_Control.php:74
+#: modules/comparison/Features_Control.php:86
+msgid "Edit features"
+msgstr ""
+
+#. translators: %s: number of features.
+#: modules/comparison/Features_Control.php:88
+#, php-format
+msgid "Features: %s"
+msgstr ""
+
+#: modules/comparison/Features_Control.php:89
+#: modules/table/Data_Control.php:110
+msgid "Apply"
+msgstr ""
+
+#: modules/comparison/Features_Control.php:90
+#: modules/table/Data_Control.php:111
+msgid "Cancel"
+msgstr ""
+
+#: modules/comparison/Features_Control.php:91
+#: modules/gallery/templates/gallery.php:119
+#: modules/table/Data_Control.php:112
+msgid "Close"
+msgstr ""
+
+#: modules/comparison/Features_Control.php:92
+msgid "Discard your changes to these features?"
+msgstr ""
+
+#: modules/comparison/Features_Control.php:93
+msgid "Add feature"
+msgstr ""
+
+#: modules/comparison/Features_Control.php:94
+msgid "Add group heading"
+msgstr ""
+
+#: modules/comparison/Features_Control.php:95
+#: modules/table/Data_Control.php:118
+msgid "Delete row"
+msgstr ""
+
+#: modules/comparison/Features_Control.php:96
+msgid "Move up"
+msgstr ""
+
+#: modules/comparison/Features_Control.php:97
+msgid "Move down"
+msgstr ""
+
+#: modules/comparison/Features_Control.php:98
+msgid "Feature"
+msgstr ""
+
+#: modules/comparison/Features_Control.php:99
+#: modules/specs/Widget.php:75
+msgid "Group heading"
+msgstr ""
+
+#: modules/comparison/Features_Control.php:100
+#: modules/table/Widget.php:46
+msgid "Plan"
+msgstr ""
+
+#: modules/comparison/Features_Control.php:101
+#: modules/comparison/templates/comparison.php:19
+msgid "Included"
+msgstr ""
+
+#: modules/comparison/Features_Control.php:102
+#: modules/comparison/templates/comparison.php:20
+msgid "Not included"
+msgstr ""
+
+#: modules/comparison/Features_Control.php:103
+#: modules/comparison/templates/comparison.php:21
+msgid "Not applicable"
+msgstr ""
+
+#: modules/comparison/Features_Control.php:104
+msgid "Empty"
+msgstr ""
+
+#. translators: 1: the feature's name, 2: the plan's name.
+#: modules/comparison/Features_Control.php:106
+#, php-format
+msgid "%1$s, %2$s"
+msgstr ""
+
+#: modules/comparison/Features_Control.php:107
+msgid "Note on the selected cell"
+msgstr ""
+
+#: modules/comparison/Features_Control.php:108
+msgid "Click a cell or press Space to switch between a check, a cross and a dash. Type for text. Paste cells from a spreadsheet: yes and no become checks and crosses."
+msgstr ""
+
+#: modules/comparison/Features_Control.php:109
+msgid "Add plans in the panel first: each one becomes a column here."
+msgstr ""
+
+#. translators: %s: maximum number of rows.
+#: modules/comparison/Features_Control.php:111
+#, php-format
+msgid "A comparison holds up to %s rows."
+msgstr ""
+
+#. translators: %s: number of plans.
+#: modules/comparison/Features_Control.php:113
+#, php-format
+msgid "Only the first %s columns were pasted: add plans in the panel for the rest."
+msgstr ""
+
+#. translators: Words pasted from a spreadsheet that mean a check, separated by commas.
+#: modules/comparison/Features_Control.php:115
+msgid "yes,y,true"
+msgstr ""
+
+#. translators: Words pasted from a spreadsheet that mean a cross, separated by commas.
+#: modules/comparison/Features_Control.php:117
+msgid "no,n,false"
+msgstr ""
+
+#: modules/comparison/module.php:12
+msgid "Comparison Table"
+msgstr ""
+
+#: modules/comparison/module.php:13
+msgid "Plans or products side by side, with checks and crosses per feature, a highlighted plan and a one-plan view on phones."
+msgstr ""
+
+#: modules/comparison/templates/comparison.php:26
+msgid "Plan to show"
+msgstr ""
+
+#: modules/comparison/Widget.php:53
+#: modules/comparison/Widget.php:114
+#: modules/comparison/Widget.php:236
+#: modules/pricing/Widget.php:69
+#: modules/pricing/Widget.php:239
+msgid "Plans"
+msgstr ""
+
+#: modules/comparison/Widget.php:60
+#: modules/document/Widget.php:178
+#: modules/pricing/Widget.php:84
+#: modules/team-member/Widget.php:143
+#: modules/testimonials/Widget.php:91
+msgid "Name"
+msgstr ""
+
+#: modules/comparison/Widget.php:69
+msgid "Price line"
+msgstr ""
+
+#: modules/comparison/Widget.php:78
+#: modules/info-box/Widget.php:208
+#: modules/post-grid/Widget.php:612
+#: modules/pricing/Widget.php:182
+#: modules/table/Widget.php:479
+msgid "Button text"
+msgstr ""
+
+#: modules/comparison/Widget.php:86
+#: modules/pricing/Widget.php:191
+msgid "Button link"
+msgstr ""
+
+#: modules/comparison/Widget.php:96
+#: modules/pricing/Widget.php:221
+msgid "Highlight this plan"
+msgstr ""
+
+#: modules/comparison/Widget.php:104
+#: modules/info-box/Widget.php:176
+#: modules/info-box/Widget.php:454
+#: modules/pricing/Widget.php:229
+msgid "Badge"
+msgstr ""
+
+#: modules/comparison/Widget.php:107
+#: modules/pricing/Widget.php:232
+msgid "A short label above the name, such as \"Most popular\"."
+msgstr ""
+
+#. translators: %s: maximum number of plans.
+#: modules/comparison/Widget.php:120
+#, php-format
+msgid "Up to %s plans show."
+msgstr ""
+
+#: modules/comparison/Widget.php:127
+#: modules/comparison/Widget.php:250
+#: modules/pricing/Widget.php:171
+#: modules/pricing/Widget.php:490
+msgid "Features"
+msgstr ""
+
+#: modules/comparison/Widget.php:140
+msgid "Description for screen readers"
+msgstr ""
+
+#: modules/comparison/Widget.php:161
+#: modules/counter/Widget.php:144
+#: modules/info-box/Widget.php:74
+#: modules/post-grid/Widget.php:162
+msgid "Show"
+msgstr ""
+
+#: modules/comparison/Widget.php:166
+msgid "Every plan"
+msgstr ""
+
+#: modules/comparison/Widget.php:167
+msgid "One plan at a time"
+msgstr ""
+
+#: modules/comparison/Widget.php:174
+msgid "When every plan doesn't fit, the table scrolls sideways."
+msgstr ""
+
+#: modules/comparison/Widget.php:180
+msgid "Check icon"
+msgstr ""
+
+#: modules/comparison/Widget.php:190
+msgid "Cross icon"
+msgstr ""
+
+#: modules/comparison/Widget.php:199
+msgid "Dash icon"
+msgstr ""
+
+#: modules/comparison/Widget.php:224
+#: modules/specs/Widget.php:34
+#: modules/table/module.php:12
+#: modules/table/templates/table.php:180
+#: modules/table/Widget.php:332
+msgid "Table"
+msgstr ""
+
+#: modules/comparison/Widget.php:240
+#: modules/pricing/Widget.php:467
+#: modules/team-member/Widget.php:380
+#: modules/testimonials/Widget.php:308
+msgid "Name typography"
+msgstr ""
+
+#: modules/comparison/Widget.php:241
+#: modules/pricing/Widget.php:468
+#: modules/team-member/Widget.php:381
+#: modules/testimonials/Widget.php:309
+msgid "Name colour"
+msgstr ""
+
+#: modules/comparison/Widget.php:242
+#: modules/pricing/Widget.php:480
+msgid "Price typography"
+msgstr ""
+
+#: modules/comparison/Widget.php:243
+#: modules/pricing/Widget.php:481
+msgid "Price colour"
+msgstr ""
+
+#: modules/comparison/Widget.php:256
+msgid "Row background"
+msgstr ""
+
+#: modules/comparison/Widget.php:257
+#: modules/specs/Widget.php:296
+#: modules/table/Widget.php:420
+msgid "Every other row's background"
+msgstr ""
+
+#: modules/comparison/Widget.php:258
+#: modules/table/Widget.php:421
+msgid "Row background on hover"
+msgstr ""
+
+#: modules/comparison/Widget.php:259
+#: modules/table/Widget.php:359
+msgid "Line colour"
+msgstr ""
+
+#: modules/comparison/Widget.php:260
+msgid "Width of the features column"
+msgstr ""
+
+#: modules/comparison/Widget.php:261
+#: modules/table/Widget.php:362
+msgid "Cell padding"
+msgstr ""
+
+#: modules/comparison/Widget.php:267
+#: modules/specs/Widget.php:274
+msgid "Group headings"
+msgstr ""
+
+#: modules/comparison/Widget.php:279
+msgid "Checks and crosses"
+msgstr ""
+
+#: modules/comparison/Widget.php:284
+#: modules/specs/Widget.php:322
+msgid "Check colour"
+msgstr ""
+
+#: modules/comparison/Widget.php:285
+#: modules/specs/Widget.php:324
+msgid "Cross colour"
+msgstr ""
+
+#: modules/comparison/Widget.php:286
+msgid "Dash colour"
+msgstr ""
+
+#: modules/comparison/Widget.php:293
+#: modules/pricing/Widget.php:504
+msgid "Highlighted plan"
+msgstr ""
+
+#: modules/comparison/Widget.php:297
+#: modules/table/Widget.php:433
+msgid "Column background"
+msgstr ""
+
+#: modules/comparison/Widget.php:298
+#: modules/pricing/Widget.php:509
+msgid "Badge text colour"
+msgstr ""
+
+#: modules/comparison/Widget.php:305
+#: modules/pricing/Widget.php:529
+msgid "Buttons"
+msgstr ""
+
+#: modules/comparison/Widget.php:311
+#: modules/pricing/Widget.php:535
+#: modules/steps/Widget.php:295
+#: modules/timeline/Widget.php:339
+#: modules/timeline/Widget.php:465
+#: modules/toc/Widget.php:356
+msgid "Normal"
+msgstr ""
+
+#: modules/comparison/Widget.php:315
+#: modules/pricing/Widget.php:539
+#: modules/steps/Widget.php:300
+#: modules/timeline/Widget.php:343
+#: modules/timeline/Widget.php:469
+#: modules/toc/Widget.php:360
+msgid "Hover"
+msgstr ""
+
+#: modules/comparison/Widget.php:332
+msgid "Add plans and features in the Content tab."
+msgstr ""
+
+#: modules/comparison/Widget.php:431
+#: modules/pricing/Widget.php:804
+msgid "Basic"
+msgstr ""
+
+#: modules/comparison/Widget.php:432
+msgid "$9 a month"
+msgstr ""
+
+#: modules/comparison/Widget.php:433
+#: modules/pricing/Widget.php:811
+msgid "Choose Basic"
+msgstr ""
+
+#: modules/comparison/Widget.php:438
+#: modules/pricing/Widget.php:815
+msgid "Plus"
+msgstr ""
+
+#: modules/comparison/Widget.php:439
+msgid "$19 a month"
+msgstr ""
+
+#: modules/comparison/Widget.php:440
+#: modules/pricing/Widget.php:822
+msgid "Choose Plus"
+msgstr ""
+
+#: modules/comparison/Widget.php:443
+#: modules/pricing/Widget.php:825
+msgid "Most popular"
+msgstr ""
+
+#. translators: %s: a number of gigabytes.
+#: modules/comparison/Widget.php:447
+#: modules/pricing/Widget.php:828
+#: modules/table/Widget.php:52
+msgid "Team"
+msgstr ""
+
+#: modules/comparison/Widget.php:448
+msgid "$49 a month"
+msgstr ""
+
+#: modules/comparison/Widget.php:449
+#: modules/pricing/Widget.php:835
+msgid "Choose Team"
+msgstr ""
+
+#: modules/comparison/Widget.php:482
+msgid "Getting started"
+msgstr ""
+
+#: modules/comparison/Widget.php:485
+msgid "Users"
+msgstr ""
+
+#: modules/comparison/Widget.php:485
+msgid "Any number"
+msgstr ""
+
+#: modules/comparison/Widget.php:486
+msgid "Guided setup"
+msgstr ""
+
+#: modules/comparison/Widget.php:488
+msgid "Support"
+msgstr ""
+
+#: modules/comparison/Widget.php:491
+msgid "Email"
+msgstr ""
+
+#: modules/comparison/Widget.php:492
+#: modules/table/Data_Control.php:180
+msgid "Phone"
+msgstr ""
+
+#: modules/counter/module.php:12
+#: modules/counter/Widget.php:78
+msgid "Counter"
+msgstr ""
+
+#: modules/counter/module.php:13
+msgid "A number that counts up when it comes into view, with an icon and a title, and the right number for everyone who can't watch it count."
+msgstr ""
+
+#: modules/counter/Widget.php:83
+#: modules/counter/Widget.php:385
+#: modules/steps/Widget.php:35
+#: modules/table/Data_Control.php:141
+#: modules/table/Data_Control.php:171
+#: modules/timeline/Widget.php:48
+msgid "Number"
+msgstr ""
+
+#: modules/counter/Widget.php:88
+msgid "Decimals count too: 4.8 counts to 4.8."
+msgstr ""
+
+#: modules/counter/Widget.php:117
+msgid "Projects delivered"
+msgstr ""
+
+#: modules/counter/Widget.php:135
+#: modules/heading/Widget.php:136
+#: modules/heading/Widget.php:347
+#: modules/info-box/Widget.php:166
+#: modules/pricing/Widget.php:93
+#: modules/steps/Widget.php:99
+#: modules/timeline/Widget.php:112
+msgid "Description"
+msgstr ""
+
+#: modules/counter/Widget.php:149
+#: modules/counter/Widget.php:170
+#: modules/info-box/Widget.php:79
+#: modules/info-box/Widget.php:100
+#: modules/post-grid/Widget.php:341
+#: modules/post-grid/Widget.php:713
+#: modules/pricing/Widget.php:76
+#: modules/pricing/Widget.php:451
+#: modules/steps/Widget.php:37
+#: modules/steps/Widget.php:129
+#: modules/table/Data_Control.php:143
+#: modules/timeline/Widget.php:120
+msgid "Image"
+msgstr ""
+
+#: modules/counter/Widget.php:150
+#: modules/gallery/Widget.php:376
+#: modules/gallery/Widget.php:436
+#: modules/info-box/Widget.php:81
+#: modules/post-grid/Widget.php:570
+msgid "Nothing"
+msgstr ""
+
+#: modules/counter/Widget.php:173
+#: modules/info-box/Widget.php:103
+msgid "Its alternative text comes from the media library. Leave that empty when the title already says it all."
+msgstr ""
+
+#: modules/counter/Widget.php:201
+msgid "Counting"
+msgstr ""
+
+#: modules/counter/Widget.php:206
+msgid "Count from"
+msgstr ""
+
+#: modules/counter/Widget.php:216
+msgid "Duration (seconds)"
+msgstr ""
+
+#: modules/counter/Widget.php:222
+msgid "It counts once, when it comes into view, and slows down at the end. Visitors who ask their device for less motion see the number straight away."
+msgstr ""
+
+#: modules/counter/Widget.php:232
+msgid "As the site's language"
+msgstr ""
+
+#: modules/counter/Widget.php:233
+msgid "Comma: 1,250.5"
+msgstr ""
+
+#: modules/counter/Widget.php:234
+msgid "Dot: 1.250,5"
+msgstr ""
+
+#: modules/counter/Widget.php:235
+msgid "Space: 1 250"
+msgstr ""
+
+#: modules/counter/Widget.php:236
+msgid "Apostrophe: 1’250.5"
+msgstr ""
+
+#: modules/counter/Widget.php:237
+msgid "None: 1250"
+msgstr ""
+
+#: modules/counter/Widget.php:255
+#: modules/counter/Widget.php:369
+#: modules/info-box/Widget.php:274
+msgid "Icon or image"
+msgstr ""
+
+#: modules/counter/Widget.php:259
+#: modules/info-box/Widget.php:278
+msgid "Above"
+msgstr ""
+
+#: modules/counter/Widget.php:315
+msgid "Above the number"
+msgstr ""
+
+#: modules/counter/Widget.php:319
+msgid "Below the number"
+msgstr ""
+
+#: modules/counter/Widget.php:330
+msgid "Space between the number and the text"
+msgstr ""
+
+#: modules/counter/Widget.php:342
+#: modules/info-box/Widget.php:359
+#: modules/toc/Widget.php:324
+msgid "Box"
+msgstr ""
+
+#: modules/counter/Widget.php:353
+#: modules/heading/Widget.php:296
+#: modules/heading/Widget.php:332
+#: modules/info-box/Widget.php:437
+#: modules/table/Widget.php:346
+msgid "As the design"
+msgstr ""
+
+#: modules/counter/Widget.php:354
+msgid "None: the number on the section"
+msgstr ""
+
+#: modules/counter/Widget.php:373
+#: modules/heading/Widget.php:381
+#: modules/info-box/Widget.php:395
+#: modules/steps/Widget.php:290
+#: modules/table/Widget.php:482
+#: modules/tabs/Widget.php:283
+#: modules/timeline/Widget.php:334
+msgid "Icon size"
+msgstr ""
+
+#: modules/counter/Widget.php:374
+#: modules/info-box/Widget.php:396
+#: modules/table/Widget.php:483
+msgid "Image width"
+msgstr ""
+
+#: modules/counter/Widget.php:391
+msgid "Before and after colour"
+msgstr ""
+
+#: modules/counter/Widget.php:392
+msgid "Before and after size"
+msgstr ""
+
+#: modules/counter/Widget.php:396
+msgid "Raise them"
+msgstr ""
+
+#: modules/counter/Widget.php:399
+msgid "Smaller and level with the top of the number, as in $9⁹⁹ or 98%."
+msgstr ""
+
+#: modules/counter/Widget.php:412
+#: modules/info-box/Widget.php:416
+#: modules/post-grid/Widget.php:733
+#: modules/testimonials/Widget.php:293
+msgid "Title typography"
+msgstr ""
+
+#: modules/counter/Widget.php:413
+#: modules/info-box/Widget.php:417
+#: modules/post-grid/Widget.php:734
+#: modules/testimonials/Widget.php:294
+msgid "Title colour"
+msgstr ""
+
+#: modules/counter/Widget.php:414
+#: modules/info-box/Widget.php:419
+#: modules/pricing/Widget.php:469
+msgid "Description typography"
+msgstr ""
+
+#: modules/counter/Widget.php:415
+#: modules/info-box/Widget.php:420
+#: modules/pricing/Widget.php:470
+msgid "Description colour"
+msgstr ""
+
+#: modules/counter/Widget.php:428
+msgid "Enter a number in the Content tab."
+msgstr ""
+
+#: modules/document/module.php:12
+msgid "Document Viewer"
+msgstr ""
+
+#: modules/document/module.php:13
+msgid "A PDF readable on the page, sharp on any screen, with pages, zoom and full screen, and a plain link when it can't be shown."
+msgstr ""
+
+#: modules/document/templates/document.php:40
+#: modules/post-grid/templates/post-grid.php:112
+msgid "Previous page"
+msgstr ""
+
+#: modules/document/templates/document.php:42
+msgid "Page"
+msgstr ""
+
+#: modules/document/templates/document.php:46
+#: modules/post-grid/templates/post-grid.php:114
+msgid "Next page"
+msgstr ""
+
+#. translators: 1: name of the document, 2: file size.
+#: modules/document/templates/document.php:52
+#, php-format
+msgid "Download the PDF: %1$s (%2$s)"
+msgstr ""
+
+#. translators: %s: name of the document.
+#: modules/document/templates/document.php:54
+#, php-format
+msgid "Download the PDF: %s"
+msgstr ""
+
+#. translators: %s: name of the document.
+#: modules/document/templates/document.php:62
+#, php-format
+msgid "Open the document: %s"
+msgstr ""
+
+#. translators: 1: name of the document, 2: file size.
+#: modules/document/templates/document.php:65
+#, php-format
+msgid "Download the file: %1$s (%2$s)"
+msgstr ""
+
+#. translators: %s: name of the document.
+#: modules/document/templates/document.php:67
+#, php-format
+msgid "Download the file: %s"
+msgstr ""
+
+#: modules/document/templates/document.php:85
+#: modules/document/templates/document.php:131
+msgid "Pages and contents"
+msgstr ""
+
+#: modules/document/templates/document.php:90
+msgid "Zoom out"
+msgstr ""
+
+#: modules/document/templates/document.php:92
+msgid "Zoom"
+msgstr ""
+
+#: modules/document/templates/document.php:100
+msgid "Zoom in"
+msgstr ""
+
+#: modules/document/templates/document.php:105
+#: modules/table/templates/table.php:170
+msgid "Search"
+msgstr ""
+
+#: modules/document/templates/document.php:108
+msgid "Download"
+msgstr ""
+
+#: modules/document/templates/document.php:111
+msgid "Print"
+msgstr ""
+
+#: modules/document/templates/document.php:114
+msgid "Full screen"
+msgstr ""
+
+#: modules/document/templates/document.php:122
+msgid "Search the document"
+msgstr ""
+
+#: modules/document/templates/document.php:124
+msgid "Previous match"
+msgstr ""
+
+#: modules/document/templates/document.php:125
+msgid "Next match"
+msgstr ""
+
+#: modules/document/templates/document.php:126
+msgid "Close search"
+msgstr ""
+
+#: modules/document/templates/document.php:133
+#: modules/document/Widget.php:220
+#: modules/post-grid/Widget.php:167
+msgid "Pages"
+msgstr ""
+
+#: modules/document/templates/document.php:134
+#: modules/toc/Widget.php:89
+msgid "Contents"
+msgstr ""
+
+#: modules/document/Widget.php:51
+msgid "Fit width"
+msgstr ""
+
+#: modules/document/Widget.php:52
+msgid "Fit page"
+msgstr ""
+
+#. translators: %d: zoom level in percent.
+#: modules/document/Widget.php:56
+#, php-format
+msgid "%d%%"
+msgstr ""
+
+#: modules/document/Widget.php:93
+#: modules/document/Widget.php:427
+msgid "Document"
+msgstr ""
+
+#: modules/document/Widget.php:102
+#: modules/document/Widget.php:125
+msgid "PDF"
+msgstr ""
+
+#: modules/document/Widget.php:103
+msgid "Word, Excel or PowerPoint"
+msgstr ""
+
+#: modules/document/Widget.php:104
+msgid "Google Docs, Sheets or Slides"
+msgstr ""
+
+#: modules/document/Widget.php:106
+msgid "PDFs are drawn on your site. Other documents are shown by Microsoft's or Google's online viewer: the file must be public, and visitors' browsers connect to that company."
+msgstr ""
+
+#: modules/document/Widget.php:112
+msgid "Source"
+msgstr ""
+
+#: modules/document/Widget.php:116
+msgid "Media library"
+msgstr ""
+
+#: modules/document/Widget.php:117
+msgid "Address"
+msgstr ""
+
+#: modules/document/Widget.php:138
+msgid "File"
+msgstr ""
+
+#: modules/document/Widget.php:151
+msgid "Address of the file"
+msgstr ""
+
+#: modules/document/Widget.php:156
+msgid "A PDF on another site shows only if that site allows it. The editor says so when it doesn't."
+msgstr ""
+
+#: modules/document/Widget.php:166
+msgid "Link to the document"
+msgstr ""
+
+#: modules/document/Widget.php:171
+msgid "Its Share link, shared with anyone who has the link."
+msgstr ""
+
+#: modules/document/Widget.php:182
+msgid "Read out by screen readers, and used in the link to the file. Empty uses the file's own title."
+msgstr ""
+
+#: modules/document/Widget.php:194
+#: modules/gallery/Widget.php:540
+msgid "Viewer"
+msgstr ""
+
+#: modules/document/Widget.php:199
+msgid "Starting page"
+msgstr ""
+
+#: modules/document/Widget.php:210
+msgid "Starting zoom"
+msgstr ""
+
+#: modules/document/Widget.php:224
+msgid "One at a time"
+msgstr ""
+
+#: modules/document/Widget.php:225
+msgid "One under another"
+msgstr ""
+
+#: modules/document/Widget.php:246
+msgid "The toolbar included, for a PDF. Kept free before the file loads, so the page doesn't move."
+msgstr ""
+
+#: modules/document/Widget.php:253
+#: modules/document/Widget.php:352
+msgid "Toolbar"
+msgstr ""
+
+#: modules/document/Widget.php:259
+msgid "Top, with page buttons below"
+msgstr ""
+
+#: modules/document/Widget.php:269
+msgid "Pages and contents button"
+msgstr ""
+
+#: modules/document/Widget.php:272
+msgid "A side panel of page thumbnails, and the document's own contents when it has them. Not shown on narrow screens."
+msgstr ""
+
+#: modules/document/Widget.php:282
+msgid "Search button"
+msgstr ""
+
+#: modules/document/Widget.php:294
+msgid "Download button"
+msgstr ""
+
+#: modules/document/Widget.php:297
+msgid "Turning it off hides the button only. It doesn't protect the file: anyone who can view it can save it."
+msgstr ""
+
+#: modules/document/Widget.php:307
+msgid "Print button"
+msgstr ""
+
+#: modules/document/Widget.php:319
+msgid "Full screen button"
+msgstr ""
+
+#: modules/document/Widget.php:322
+msgid "Shown only in browsers that allow it. iPhones don't."
+msgstr ""
+
+#: modules/document/Widget.php:344
+msgid "Background behind the page"
+msgstr ""
+
+#: modules/document/Widget.php:386
+msgid "Choose a PDF in the Content tab."
+msgstr ""
+
+#: modules/document/Widget.php:387
+msgid "Choose a Word, Excel or PowerPoint file in the Content tab."
+msgstr ""
+
+#: modules/document/Widget.php:388
+msgid "Paste the Share link of a Google Doc, Sheet or Slides file in the Content tab."
+msgstr ""
+
+#. translators: 1: page number, 2: number of pages.
+#: modules/document/Widget.php:471
+#, php-format
+msgid "Page %1$s of %2$s"
+msgstr ""
+
+#. translators: %s: zoom level in percent.
+#: modules/document/Widget.php:473
+#, php-format
+msgid "%s%%"
+msgstr ""
+
+#. translators: %s: page number.
+#: modules/document/Widget.php:475
+#, php-format
+msgid "Go to page %s"
+msgstr ""
+
+#. translators: 1: number of the match, 2: number of matches.
+#: modules/document/Widget.php:477
+#, php-format
+msgctxt "the search match of how many"
+msgid "%1$s of %2$s"
+msgstr ""
+
+#: modules/document/Widget.php:478
+msgid "Not found"
+msgstr ""
+
+#: modules/document/Widget.php:479
+msgid "Searching…"
+msgstr ""
+
+#: modules/document/Widget.php:480
+msgid "This PDF couldn't be shown here. A file on another site shows only if that site allows it, and a damaged or password-protected file can't be shown. Visitors get the link to the file instead."
+msgstr ""
+
+#: modules/gallery/Media_Link.php:46
+msgid "Gallery link"
+msgstr ""
+
+#: modules/gallery/Media_Link.php:49
+msgid "Where this image leads in a Clean Addons gallery set to each image's own link."
+msgstr ""
+
+#: modules/gallery/module.php:12
+msgid "Gallery"
+msgstr ""
+
+#: modules/gallery/module.php:13
+msgid "Photos in a grid, masonry or justified rows, with filters, captions and a viewer that opens them full size."
+msgstr ""
+
+#: modules/gallery/templates/gallery.php:29
+msgid "Filter the images"
+msgstr ""
+
+#. translators: 1: the image's place in the gallery, 2: how many images it has.
+#: modules/gallery/templates/gallery.php:44
+#, php-format
+msgid "Image %1$s of %2$s"
+msgstr ""
+
+#: modules/gallery/templates/gallery.php:107
+msgid "Image viewer"
+msgstr ""
+
+#. translators: 1: the image shown, 2: how many there are.
+#: modules/gallery/templates/gallery.php:115
+#, php-format
+msgctxt "the image shown of how many"
+msgid "%1$s of %2$s"
+msgstr ""
+
+#: modules/gallery/templates/gallery.php:117
+msgid "Previous image"
+msgstr ""
+
+#: modules/gallery/templates/gallery.php:118
+msgid "Next image"
+msgstr ""
+
+#: modules/gallery/Widget.php:86
+msgid "One set"
+msgstr ""
+
+#: modules/gallery/Widget.php:87
+msgid "Groups, with filters"
+msgstr ""
+
+#: modules/gallery/Widget.php:94
+#: modules/gallery/Widget.php:116
+msgid "Add images"
+msgstr ""
+
+#: modules/gallery/Widget.php:106
+msgid "Filter name"
+msgstr ""
+
+#: modules/gallery/Widget.php:110
+msgid "The button that shows only these images. Empty: they show under the first filter only."
+msgstr ""
+
+#: modules/gallery/Widget.php:125
+msgid "Shown first"
+msgstr ""
+
+#: modules/gallery/Widget.php:128
+msgid "This group's filter is chosen as the page opens, rather than the first filter."
+msgstr ""
+
+#: modules/gallery/Widget.php:134
+msgid "Groups"
+msgstr ""
+
+#: modules/gallery/Widget.php:139
+msgid "Interiors"
+msgstr ""
+
+#: modules/gallery/Widget.php:140
+msgid "Gardens"
+msgstr ""
+
+#: modules/gallery/Widget.php:148
+msgid "Label of the filter for every image"
+msgstr ""
+
+#: modules/gallery/Widget.php:150
+#: modules/table/Widget.php:348
+msgid "All"
+msgstr ""
+
+#: modules/gallery/Widget.php:152
+msgid "Empty: no such filter, and the first group shows first, unless another is set to."
+msgstr ""
+
+#: modules/gallery/Widget.php:159
+#: modules/post-grid/Widget.php:257
+#: modules/table/Widget.php:212
+msgid "Order"
+msgstr ""
+
+#: modules/gallery/Widget.php:163
+msgid "As added"
+msgstr ""
+
+#: modules/gallery/Widget.php:164
+#: modules/post-grid/Widget.php:249
+msgid "Random"
+msgstr ""
+
+#: modules/gallery/Widget.php:182
+msgid "The largest the browser loads; it picks a smaller one for small screens."
+msgstr ""
+
+#: modules/gallery/Widget.php:188
+msgid "Images shown at first"
+msgstr ""
+
+#: modules/gallery/Widget.php:192
+msgid "The rest come with a \"Show more\" button, as many again each time. Empty: all of them."
+msgstr ""
+
+#: modules/gallery/Widget.php:198
+msgid "Button label"
+msgstr ""
+
+#: modules/gallery/Widget.php:200
+#: modules/gallery/Widget.php:603
+#: modules/specs/Widget.php:179
+#: modules/specs/Widget.php:200
+#: modules/specs/Widget.php:341
+#: modules/specs/Widget.php:392
+msgid "Show more"
+msgstr ""
+
+#: modules/gallery/Widget.php:223
+msgid "Grid: same shape"
+msgstr ""
+
+#: modules/gallery/Widget.php:224
+msgid "Masonry: columns, each image whole"
+msgstr ""
+
+#: modules/gallery/Widget.php:225
+msgid "Justified: rows, each image whole"
+msgstr ""
+
+#: modules/gallery/Widget.php:232
+msgid "Columns"
+msgstr ""
+
+#: modules/gallery/Widget.php:245
+#: modules/steps/Widget.php:273
+#: modules/timeline/Widget.php:317
+msgid "Shape"
+msgstr ""
+
+#: modules/gallery/Widget.php:249
+#: modules/post-grid/Widget.php:362
+#: modules/steps/Widget.php:279
+#: modules/team-member/Widget.php:279
+#: modules/timeline/Widget.php:323
+msgid "Square"
+msgstr ""
+
+#: modules/gallery/Widget.php:250
+msgid "Landscape, 4:3"
+msgstr ""
+
+#: modules/gallery/Widget.php:251
+msgid "Landscape, 3:2"
+msgstr ""
+
+#: modules/gallery/Widget.php:252
+msgid "Wide, 16:9"
+msgstr ""
+
+#: modules/gallery/Widget.php:253
+msgid "Portrait, 3:4"
+msgstr ""
+
+#: modules/gallery/Widget.php:254
+msgid "Portrait, 2:3"
+msgstr ""
+
+#: modules/gallery/Widget.php:265
+msgid "Images are cropped to it, from the middle."
+msgstr ""
+
+#: modules/gallery/Widget.php:272
+msgid "Row height"
+msgstr ""
+
+#: modules/gallery/Widget.php:294
+msgid "Rows grow from it to fill the width, so each is a little taller."
+msgstr ""
+
+#: modules/gallery/Widget.php:301
+msgid "Last row"
+msgstr ""
+
+#: modules/gallery/Widget.php:305
+msgid "At its height, from the start"
+msgstr ""
+
+#: modules/gallery/Widget.php:306
+msgid "Filling the width"
+msgstr ""
+
+#: modules/gallery/Widget.php:311
+msgid "Space between images"
+msgstr ""
+
+#: modules/gallery/Widget.php:321
+#: modules/gallery/Widget.php:448
+msgid "Captions"
+msgstr ""
+
+#: modules/gallery/Widget.php:326
+#: modules/table/Widget.php:120
+#: modules/table/Widget.php:456
+msgid "Caption"
+msgstr ""
+
+#: modules/gallery/Widget.php:331
+msgid "The image's caption"
+msgstr ""
+
+#: modules/gallery/Widget.php:332
+msgid "The image's title"
+msgstr ""
+
+#: modules/gallery/Widget.php:333
+msgid "The image's alternative text"
+msgstr ""
+
+#: modules/gallery/Widget.php:334
+msgid "The image's description"
+msgstr ""
+
+#: modules/gallery/Widget.php:336
+msgid "As written in the media library."
+msgstr ""
+
+#: modules/gallery/Widget.php:342
+msgid "Where"
+msgstr ""
+
+#: modules/gallery/Widget.php:346
+msgid "Below the image"
+msgstr ""
+
+#: modules/gallery/Widget.php:347
+#: modules/post-grid/Widget.php:385
+msgid "Over the image"
+msgstr ""
+
+#: modules/gallery/Widget.php:348
+msgid "Over it, on hover and focus"
+msgstr ""
+
+#: modules/gallery/Widget.php:350
+msgid "On touch screens, which can't hover, captions on hover always show."
+msgstr ""
+
+#: modules/gallery/Widget.php:363
+msgid "Opening an image"
+msgstr ""
+
+#: modules/gallery/Widget.php:368
+msgid "A click opens"
+msgstr ""
+
+#: modules/gallery/Widget.php:372
+msgid "The image, in this gallery's viewer"
+msgstr ""
+
+#: modules/gallery/Widget.php:373
+msgid "The image, in Elementor's lightbox"
+msgstr ""
+
+#: modules/gallery/Widget.php:374
+msgid "The image file"
+msgstr ""
+
+#: modules/gallery/Widget.php:375
+msgid "Each image's own link"
+msgstr ""
+
+#: modules/gallery/Widget.php:378
+msgid "Elementor's lightbox looks as set in Site Settings, like other images on the site. Each image's own link is set in the media library: its Gallery link, in its details. An image without one has no link."
+msgstr ""
+
+#: modules/gallery/Widget.php:384
+#: modules/table/Data_Control.php:154
+msgid "Open in a new tab"
+msgstr ""
+
+#: modules/gallery/Widget.php:394
+msgid "Caption in the viewer"
+msgstr ""
+
+#: modules/gallery/Widget.php:398
+msgid "The one chosen under Captions, or the image's caption when none is."
+msgstr ""
+
+#: modules/gallery/Widget.php:405
+msgid "Image count, \"3 of 12\""
+msgstr ""
+
+#: modules/gallery/Widget.php:437
+msgid "A slight zoom"
+msgstr ""
+
+#: modules/gallery/Widget.php:438
+msgid "A slight shade"
+msgstr ""
+
+#: modules/gallery/Widget.php:455
+msgid "Background over the image"
+msgstr ""
+
+#: modules/gallery/Widget.php:483
+msgid "Filters"
+msgstr ""
+
+#: modules/gallery/Widget.php:518
+msgid "Chosen filter's text colour"
+msgstr ""
+
+#: modules/gallery/Widget.php:519
+msgid "Chosen filter's background"
+msgstr ""
+
+#: modules/gallery/Widget.php:521
+msgid "Space below the filters"
+msgstr ""
+
+#: modules/gallery/Widget.php:527
+msgid "\"Show more\" button"
+msgstr ""
+
+#: modules/gallery/Widget.php:546
+msgid "Text and buttons"
+msgstr ""
+
+#: modules/gallery/Widget.php:572
+msgid "Add images in the Content tab."
+msgstr ""
+
+#: modules/heading/module.php:12
+#: modules/heading/Widget.php:66
+msgid "Heading"
+msgstr ""
+
+#: modules/heading/module.php:13
+msgid "A title with highlighted words, a small line above it, a description, a separator, an icon and a large word behind, in colour, gradient or outline."
+msgstr ""
+
+#: modules/heading/Widget.php:75
+msgid "Write your heading here"
+msgstr ""
+
+#: modules/heading/Widget.php:76
+msgid "A new line here starts a new line in the title."
+msgstr ""
+
+#: modules/heading/Widget.php:82
+#: modules/heading/Widget.php:285
+msgid "Highlighted words"
+msgstr ""
+
+#: modules/heading/Widget.php:86
+msgid "heading"
+msgstr ""
+
+#: modules/heading/Widget.php:87
+msgid "Words of the title to set apart, as they appear in it. For more than one place, put each on its own line."
+msgstr ""
+
+#: modules/heading/Widget.php:95
+msgid "Tag"
+msgstr ""
+
+#: modules/heading/Widget.php:120
+msgid "Around the title"
+msgstr ""
+
+#: modules/heading/Widget.php:125
+#: modules/heading/Widget.php:321
+msgid "Text above"
+msgstr ""
+
+#: modules/heading/Widget.php:129
+msgid "Our services"
+msgstr ""
+
+#: modules/heading/Widget.php:130
+msgid "A short line above the title, grouped with it."
+msgstr ""
+
+#: modules/heading/Widget.php:154
+#: modules/heading/Widget.php:359
+msgid "Separator"
+msgstr ""
+
+#: modules/heading/Widget.php:159
+msgctxt "heading separator"
+msgid "Line"
+msgstr ""
+
+#: modules/heading/Widget.php:160
+msgid "Line with an icon"
+msgstr ""
+
+#: modules/heading/Widget.php:161
+msgid "Line beside the title"
+msgstr ""
+
+#: modules/heading/Widget.php:169
+msgid "Separator icon"
+msgstr ""
+
+#: modules/heading/Widget.php:182
+msgid "Separator position"
+msgstr ""
+
+#: modules/heading/Widget.php:186
+msgid "Above everything"
+msgstr ""
+
+#: modules/heading/Widget.php:187
+msgid "Below the title"
+msgstr ""
+
+#: modules/heading/Widget.php:188
+msgid "Below everything"
+msgstr ""
+
+#: modules/heading/Widget.php:196
+#: modules/heading/Widget.php:400
+msgid "Large text behind"
+msgstr ""
+
+#: modules/heading/Widget.php:200
+msgid "A large faint word behind the heading. Decoration only: screen readers skip it."
+msgstr ""
+
+#: modules/heading/Widget.php:241
+#: modules/info-box/Widget.php:347
+msgid "Space between parts"
+msgstr ""
+
+#: modules/heading/Widget.php:261
+msgid "Fill"
+msgstr ""
+
+#: modules/heading/Widget.php:270
+msgid "Outline thickness"
+msgstr ""
+
+#: modules/heading/Widget.php:271
+#: modules/steps/Widget.php:361
+#: modules/timeline/Widget.php:441
+msgid "Link colour on hover"
+msgstr ""
+
+#: modules/heading/Widget.php:276
+msgid "Text shadow"
+msgstr ""
+
+#: modules/heading/Widget.php:292
+#: modules/heading/Widget.php:328
+#: modules/info-box/Widget.php:433
+#: modules/steps/Widget.php:323
+#: modules/timeline/Widget.php:360
+msgid "Style"
+msgstr ""
+
+#: modules/heading/Widget.php:298
+msgid "Underline"
+msgstr ""
+
+#: modules/heading/Widget.php:299
+msgid "Band behind"
+msgstr ""
+
+#: modules/heading/Widget.php:301
+#: modules/heading/Widget.php:457
+msgid "Gradient"
+msgstr ""
+
+#: modules/heading/Widget.php:308
+msgid "Band colour"
+msgstr ""
+
+#: modules/heading/Widget.php:309
+msgid "Underline colour"
+msgstr ""
+
+#: modules/heading/Widget.php:333
+msgid "Plain text"
+msgstr ""
+
+#: modules/heading/Widget.php:353
+msgid "Maximum width"
+msgstr ""
+
+#: modules/heading/Widget.php:363
+#: modules/pricing/Widget.php:455
+#: modules/specs/Widget.php:430
+#: modules/timeline/Widget.php:427
+msgid "Width"
+msgstr ""
+
+#: modules/heading/Widget.php:364
+#: modules/steps/Widget.php:336
+#: modules/timeline/Widget.php:373
+msgid "Thickness"
+msgstr ""
+
+#: modules/heading/Widget.php:368
+msgid "Line style"
+msgstr ""
+
+#: modules/heading/Widget.php:373
+#: modules/steps/Widget.php:328
+#: modules/timeline/Widget.php:365
+msgid "Dashed"
+msgstr ""
+
+#: modules/heading/Widget.php:374
+#: modules/steps/Widget.php:329
+#: modules/timeline/Widget.php:366
+msgid "Dotted"
+msgstr ""
+
+#: modules/heading/Widget.php:375
+msgid "Double"
+msgstr ""
+
+#: modules/heading/Widget.php:382
+#: modules/table/Widget.php:481
+#: modules/team-member/Widget.php:396
+msgid "Icon colour"
+msgstr ""
+
+#: modules/heading/Widget.php:418
+msgid "Gradient start"
+msgstr ""
+
+#: modules/heading/Widget.php:419
+msgid "Gradient end"
+msgstr ""
+
+#: modules/heading/Widget.php:434
+msgid "Gradient angle"
+msgstr ""
+
+#: modules/heading/Widget.php:470
+msgid "Write a title in the Content tab."
+msgstr ""
+
+#: modules/info-box/module.php:12
+msgid "Info Box"
+msgstr ""
+
+#: modules/info-box/module.php:13
+msgid "An icon, image or number with a title, a description and a link or button, above or beside, in a card that can link as a whole."
+msgstr ""
+
+#: modules/info-box/Widget.php:69
+msgid "Info box"
+msgstr ""
+
+#: modules/info-box/Widget.php:80
+#: modules/info-box/Widget.php:125
+msgid "Number or short text"
+msgstr ""
+
+#: modules/info-box/Widget.php:135
+msgid "Text above the title"
+msgstr ""
+
+#: modules/info-box/Widget.php:149
+msgid "Quick to set up"
+msgstr ""
+
+#: modules/info-box/Widget.php:170
+msgid "Say in a sentence or two what this is and why it matters to your visitor."
+msgstr ""
+
+#: modules/info-box/Widget.php:179
+msgid "New"
+msgstr ""
+
+#: modules/info-box/Widget.php:180
+msgid "A short label in the top corner."
+msgstr ""
+
+#: modules/info-box/Widget.php:211
+msgid "Learn more"
+msgstr ""
+
+#: modules/info-box/Widget.php:212
+msgid "Shows with a link. Without text, the title is the link."
+msgstr ""
+
+#: modules/info-box/Widget.php:218
+msgid "Button icon"
+msgstr ""
+
+#: modules/info-box/Widget.php:230
+msgid "Button icon position"
+msgstr ""
+
+#: modules/info-box/Widget.php:254
+msgid "Whole box clickable"
+msgstr ""
+
+#: modules/info-box/Widget.php:257
+msgid "A click anywhere on the box follows the link. Keyboards and screen readers still meet one link, on the title."
+msgstr ""
+
+#: modules/info-box/Widget.php:328
+msgid "Icon or image beside the text"
+msgstr ""
+
+#: modules/info-box/Widget.php:391
+msgid "Icon, image or number"
+msgstr ""
+
+#: modules/info-box/Widget.php:401
+#: modules/specs/Widget.php:335
+msgid "Colour on hover"
+msgstr ""
+
+#: modules/info-box/Widget.php:414
+msgid "Line above typography"
+msgstr ""
+
+#: modules/info-box/Widget.php:415
+msgid "Text above colour"
+msgstr ""
+
+#: modules/info-box/Widget.php:418
+#: modules/post-grid/Widget.php:735
+msgid "Title colour on hover"
+msgstr ""
+
+#: modules/info-box/Widget.php:438
+msgid "Text link"
+msgstr ""
+
+#: modules/info-box/Widget.php:472
+msgid "Write a title or a description in the Content tab."
+msgstr ""
+
+#: modules/post-grid/module.php:12
+msgid "Post Grid"
+msgstr ""
+
+#: modules/post-grid/module.php:13
+msgid "Your latest posts or pages as cards, with their image, category, date and a few lines, and numbered pages or a \"Load more\" button."
+msgstr ""
+
+#: modules/post-grid/Post_Choices.php:112
+#: modules/post-grid/Widget.php:1109
+#: src/Editor/Saved_Templates.php:68
+msgid "(no title)"
+msgstr ""
+
+#. translators: %s: a page's title.
+#: modules/post-grid/Post_Choices.php:115
+#, php-format
+msgid "%s (page)"
+msgstr ""
+
+#: modules/post-grid/Post_Picker.php:69
+msgid "Type to search posts and pages"
+msgstr ""
+
+#: modules/post-grid/Post_Picker.php:70
+msgid "Loading…"
+msgstr ""
+
+#. translators: %s: a post's number (id).
+#: modules/post-grid/Post_Picker.php:72
+#, php-format
+msgid "Post %s, no longer published"
+msgstr ""
+
+#. translators: %s: the link's name.
+#: modules/post-grid/templates/post-grid.php:46
+#: modules/team-member/Widget.php:505
+#, php-format
+msgid "%s (opens in a new tab)"
+msgstr ""
+
+#. translators: %s: page number.
+#: modules/post-grid/templates/post-grid.php:106
+#: modules/table/Widget.php:588
+#, php-format
+msgid "Page %s"
+msgstr ""
+
+#. translators: 1: the page now shown, 2: how many pages there are.
+#: modules/post-grid/templates/post-grid.php:147
+#, php-format
+msgid "Page %1$s of %2$s."
+msgstr ""
+
+#: modules/post-grid/templates/post-grid.php:149
+msgid "That's all of them."
+msgstr ""
+
+#: modules/post-grid/Widget.php:157
+#: modules/post-grid/Widget.php:166
+#: src/Registry/Categories.php:49
+msgid "Posts"
+msgstr ""
+
+#: modules/post-grid/Widget.php:168
+msgid "Chosen by hand"
+msgstr ""
+
+#: modules/post-grid/Widget.php:169
+msgid "The page's own list"
+msgstr ""
+
+#: modules/post-grid/Widget.php:176
+msgid "Posts and pages"
+msgstr ""
+
+#: modules/post-grid/Widget.php:178
+msgid "Shown in the order chosen."
+msgstr ""
+
+#: modules/post-grid/Widget.php:186
+msgid "For an archive or search results template: the posts that page lists, on its own pages. Here in the editor, your latest posts stand in."
+msgstr ""
+
+#: modules/post-grid/Widget.php:194
+#: modules/post-grid/Widget.php:397
+msgid "Categories"
+msgstr ""
+
+#: modules/post-grid/Widget.php:199
+msgid "Posts in any of them. Empty: every category."
+msgstr ""
+
+#: modules/post-grid/Widget.php:206
+#: modules/post-grid/Widget.php:398
+msgid "Tags"
+msgstr ""
+
+#: modules/post-grid/Widget.php:211
+msgid "Posts with any of them, and in a chosen category if there are any."
+msgstr ""
+
+#: modules/post-grid/Widget.php:218
+msgid "Authors"
+msgstr ""
+
+#: modules/post-grid/Widget.php:229
+msgid "Posts per page"
+msgstr ""
+
+#: modules/post-grid/Widget.php:240
+msgid "Order by"
+msgstr ""
+
+#: modules/post-grid/Widget.php:244
+#: modules/post-grid/Widget.php:456
+msgid "Date published"
+msgstr ""
+
+#: modules/post-grid/Widget.php:245
+#: modules/post-grid/Widget.php:457
+msgid "Date updated"
+msgstr ""
+
+#: modules/post-grid/Widget.php:247
+msgid "Number of comments"
+msgstr ""
+
+#: modules/post-grid/Widget.php:248
+msgid "Page order"
+msgstr ""
+
+#: modules/post-grid/Widget.php:261
+msgid "Newest, or Z to A, first"
+msgstr ""
+
+#: modules/post-grid/Widget.php:262
+msgid "Oldest, or A to Z, first"
+msgstr ""
+
+#: modules/post-grid/Widget.php:273
+msgid "Skip the first"
+msgstr ""
+
+#: modules/post-grid/Widget.php:278
+msgid "For instance 1, under a grid that already shows the newest post."
+msgstr ""
+
+#: modules/post-grid/Widget.php:285
+msgid "Leave out"
+msgstr ""
+
+#: modules/post-grid/Widget.php:287
+msgid "Posts or pages this grid never shows."
+msgstr ""
+
+#: modules/post-grid/Widget.php:294
+msgid "Leave out the post being read"
+msgstr ""
+
+#: modules/post-grid/Widget.php:297
+msgid "On a post or page, this grid doesn't list it again."
+msgstr ""
+
+#: modules/post-grid/Widget.php:304
+msgid "Only posts with a featured image"
+msgstr ""
+
+#: modules/post-grid/Widget.php:312
+msgid "When there are none"
+msgstr ""
+
+#: modules/post-grid/Widget.php:314
+#: modules/post-grid/Widget.php:879
+msgid "Nothing to show yet."
+msgstr ""
+
+#: modules/post-grid/Widget.php:316
+msgid "Shown to visitors when no post matches. Empty shows nothing."
+msgstr ""
+
+#: modules/post-grid/Widget.php:328
+#: modules/post-grid/Widget.php:673
+#: modules/pricing/Widget.php:421
+#: modules/specs/Widget.php:36
+#: modules/specs/Widget.php:262
+#: modules/team-member/Widget.php:343
+#: modules/testimonials/Widget.php:267
+#: modules/timeline/Widget.php:401
+msgid "Cards"
+msgstr ""
+
+#: modules/post-grid/Widget.php:333
+msgid "Featured image"
+msgstr ""
+
+#: modules/post-grid/Widget.php:345
+msgid "Above the text"
+msgstr ""
+
+#: modules/post-grid/Widget.php:346
+msgid "Beside the text"
+msgstr ""
+
+#: modules/post-grid/Widget.php:348
+msgid "Beside the text, it moves above it once a card is too narrow."
+msgstr ""
+
+#: modules/post-grid/Widget.php:355
+msgid "Image shape"
+msgstr ""
+
+#: modules/post-grid/Widget.php:359
+msgid "Landscape (3:2)"
+msgstr ""
+
+#: modules/post-grid/Widget.php:360
+msgid "Wide (16:9)"
+msgstr ""
+
+#: modules/post-grid/Widget.php:361
+#: modules/team-member/Widget.php:281
+msgid "Landscape (4:3)"
+msgstr ""
+
+#: modules/post-grid/Widget.php:363
+#: modules/team-member/Widget.php:280
+msgid "Portrait (4:5)"
+msgstr ""
+
+#: modules/post-grid/Widget.php:373
+msgid "Every image is cropped to it, so the cards stay aligned. Posts without one get a quiet tile of the same shape."
+msgstr ""
+
+#: modules/post-grid/Widget.php:380
+msgid "Category"
+msgstr ""
+
+#: modules/post-grid/Widget.php:384
+#: modules/tabs/Widget.php:255
+msgid "Above the title"
+msgstr ""
+
+#: modules/post-grid/Widget.php:393
+msgid "Taken from"
+msgstr ""
+
+#: modules/post-grid/Widget.php:424
+msgid "One level below the heading above the grid."
+msgstr ""
+
+#: modules/post-grid/Widget.php:431
+msgid "How many lines for a title"
+msgstr ""
+
+#: modules/post-grid/Widget.php:442
+msgid "A longer title ends with \"…\" on screen. Screen readers still read all of it. Empty shows every line."
+msgstr ""
+
+#: modules/post-grid/Widget.php:449
+msgid "Details under the title"
+msgstr ""
+
+#: modules/post-grid/Widget.php:455
+#: modules/testimonials/Widget.php:304
+msgid "Author"
+msgstr ""
+
+#: modules/post-grid/Widget.php:458
+msgid "Comments"
+msgstr ""
+
+#: modules/post-grid/Widget.php:459
+msgid "Reading time"
+msgstr ""
+
+#: modules/post-grid/Widget.php:461
+msgid "In the order picked."
+msgstr ""
+
+#: modules/post-grid/Widget.php:467
+msgid "Show excerpt"
+msgstr ""
+
+#: modules/post-grid/Widget.php:475
+msgid "How many words"
+msgstr ""
+
+#: modules/post-grid/Widget.php:480
+msgid "The post's own excerpt when it has one, cut to this length."
+msgstr ""
+
+#: modules/post-grid/Widget.php:487
+msgid "\"Read more\""
+msgstr ""
+
+#: modules/post-grid/Widget.php:495
+msgid "Its text"
+msgstr ""
+
+#: modules/post-grid/Widget.php:497
+#: modules/post-grid/Widget.php:874
+msgid "Read more"
+msgstr ""
+
+#: modules/post-grid/Widget.php:508
+msgid "The whole card"
+msgstr ""
+
+#: modules/post-grid/Widget.php:509
+msgid "Image, title and \"Read more\""
+msgstr ""
+
+#: modules/post-grid/Widget.php:511
+msgid "Either way, the keyboard and screen readers find one link per post, named by its title."
+msgstr ""
+
+#: modules/post-grid/Widget.php:517
+msgid "Open posts in a new tab"
+msgstr ""
+
+#: modules/post-grid/Widget.php:535
+#: modules/team-member/Widget.php:318
+#: modules/testimonials/Widget.php:219
+msgid "Cards side by side"
+msgstr ""
+
+#: modules/post-grid/Widget.php:551
+#: modules/specs/Widget.php:299
+#: modules/team-member/Widget.php:332
+#: modules/testimonials/Widget.php:233
+msgid "Space between cards"
+msgstr ""
+
+#: modules/post-grid/Widget.php:561
+#: modules/post-grid/Widget.php:623
+#: modules/post-grid/Widget.php:878
+msgid "More posts"
+msgstr ""
+
+#: modules/post-grid/Widget.php:566
+msgid "After the cards"
+msgstr ""
+
+#: modules/post-grid/Widget.php:571
+msgid "Numbered pages"
+msgstr ""
+
+#: modules/post-grid/Widget.php:572
+msgid "\"Load more\" button"
+msgstr ""
+
+#: modules/post-grid/Widget.php:580
+#: modules/specs/Widget.php:330
+#: modules/toc/Widget.php:350
+msgid "Links"
+msgstr ""
+
+#: modules/post-grid/Widget.php:584
+msgid "Linkless"
+msgstr ""
+
+#: modules/post-grid/Widget.php:585
+msgid "With links"
+msgstr ""
+
+#: modules/post-grid/Widget.php:591
+msgid "Pages change in place, with no links and no new addresses. Best for related posts, or a page with several grids."
+msgstr ""
+
+#: modules/post-grid/Widget.php:592
+msgid "Each page is a link search engines can follow (/page/2/). Best for a blog, category, tag or search page. Only one grid on a page can use links; use Linkless for the others."
+msgstr ""
+
+#: modules/post-grid/Widget.php:593
+msgid "Posts are added in place, with no link."
+msgstr ""
+
+#: modules/post-grid/Widget.php:594
+msgid "Posts are added in place, with a link to the next page underneath for search engines. Best for a blog or archive page. Only one grid on a page can use links; use Linkless for the others."
+msgstr ""
+
+#: modules/post-grid/Widget.php:614
+#: modules/post-grid/Widget.php:876
+msgid "Load more"
+msgstr ""
+
+#: modules/post-grid/Widget.php:624
+msgid "The page numbers are a navigation landmark; give each grid on a page its own name."
+msgstr ""
+
+#: modules/post-grid/Widget.php:631
+msgid "Most pages"
+msgstr ""
+
+#: modules/post-grid/Widget.php:636
+msgid "0 for all of them."
+msgstr ""
+
+#: modules/post-grid/Widget.php:719
+msgid "Width beside the text"
+msgstr ""
+
+#: modules/post-grid/Widget.php:720
+msgid "Tile without an image"
+msgstr ""
+
+#: modules/post-grid/Widget.php:726
+msgid "Category, title and text"
+msgstr ""
+
+#: modules/post-grid/Widget.php:730
+msgid "Category typography"
+msgstr ""
+
+#: modules/post-grid/Widget.php:731
+msgid "Category colour"
+msgstr ""
+
+#: modules/post-grid/Widget.php:732
+msgid "Category background"
+msgstr ""
+
+#: modules/post-grid/Widget.php:736
+msgid "Details typography"
+msgstr ""
+
+#: modules/post-grid/Widget.php:737
+msgid "Details colour"
+msgstr ""
+
+#: modules/post-grid/Widget.php:740
+msgid "\"Read more\" typography"
+msgstr ""
+
+#: modules/post-grid/Widget.php:741
+msgid "\"Read more\" colour"
+msgstr ""
+
+#: modules/post-grid/Widget.php:747
+msgid "Page numbers and button"
+msgstr ""
+
+#: modules/post-grid/Widget.php:752
+msgid "Typography"
+msgstr ""
+
+#: modules/post-grid/Widget.php:755
+msgid "Current page and button text"
+msgstr ""
+
+#: modules/post-grid/Widget.php:756
+msgid "Current page and button background"
+msgstr ""
+
+#: modules/post-grid/Widget.php:791
+msgid "No posts match the choices in the Content tab."
+msgstr ""
+
+#. translators: %s: an author's name.
+#: modules/post-grid/Widget.php:1191
+#, php-format
+msgid "By %s"
+msgstr ""
+
+#. translators: %s: a date.
+#: modules/post-grid/Widget.php:1197
+#, php-format
+msgid "Updated %s"
+msgstr ""
+
+#. translators: %s: minutes it takes to read a post.
+#: modules/post-grid/Widget.php:1203
+#, php-format
+msgid "%s min read"
+msgid_plural "%s min read"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of comments.
+#: modules/post-grid/Widget.php:1209
+#, php-format
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: how many posts "Load more" added.
+#: modules/post-grid/Widget.php:1358
+#, php-format
+msgid "%d more post shown."
+msgid_plural "%d more posts shown."
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/pricing/module.php:12
+msgid "Pricing Table"
+msgstr ""
+
+#: modules/pricing/module.php:13
+msgid "Several plans side by side, with a monthly/yearly switch, badges and aligned features on equal-height cards."
+msgstr ""
+
+#: modules/pricing/templates/pricing.php:25
+msgid "Billing period"
+msgstr ""
+
+#: modules/pricing/templates/pricing.php:68
+msgid "Original price:"
+msgstr ""
+
+#: modules/pricing/templates/pricing.php:83
+msgid "Included:"
+msgstr ""
+
+#: modules/pricing/templates/pricing.php:83
+msgid "Not included:"
+msgstr ""
+
+#: modules/pricing/Widget.php:102
+#: modules/pricing/Widget.php:110
+#: modules/pricing/Widget.php:145
+#: modules/pricing/Widget.php:476
+msgid "Price"
+msgstr ""
+
+#: modules/pricing/Widget.php:113
+msgid "A number takes the currency. Words, such as \"Free\", stay as they are."
+msgstr ""
+
+#: modules/pricing/Widget.php:119
+#: modules/pricing/Widget.php:154
+msgid "Period label"
+msgstr ""
+
+#: modules/pricing/Widget.php:122
+#: modules/pricing/Widget.php:800
+msgid "a month"
+msgstr ""
+
+#: modules/pricing/Widget.php:128
+#: modules/pricing/Widget.php:163
+msgid "Original price"
+msgstr ""
+
+#: modules/pricing/Widget.php:131
+msgid "Shown struck through."
+msgstr ""
+
+#: modules/pricing/Widget.php:137
+msgid "Price in the second billing period"
+msgstr ""
+
+#: modules/pricing/Widget.php:148
+msgid "Used with the billing switch. Empty keeps the price above in both periods."
+msgstr ""
+
+#: modules/pricing/Widget.php:157
+#: modules/pricing/Widget.php:801
+msgid "a year"
+msgstr ""
+
+#: modules/pricing/Widget.php:176
+msgid "One per line. Start a line with a minus (-) for a feature that isn't included."
+msgstr ""
+
+#: modules/pricing/Widget.php:201
+msgid "Button link in the second period"
+msgstr ""
+
+#: modules/pricing/Widget.php:206
+msgid "Empty keeps the link above in both periods."
+msgstr ""
+
+#: modules/pricing/Widget.php:212
+#: modules/pricing/Widget.php:547
+msgid "Text under the button"
+msgstr ""
+
+#: modules/pricing/Widget.php:215
+msgid "A short line, such as \"No card needed\"."
+msgstr ""
+
+#: modules/pricing/Widget.php:249
+#: modules/team-member/Widget.php:212
+msgid "Name tag"
+msgstr ""
+
+#: modules/pricing/Widget.php:268
+msgid "For the plans that have an image."
+msgstr ""
+
+#: modules/pricing/Widget.php:280
+msgid "Billing"
+msgstr ""
+
+#: modules/pricing/Widget.php:285
+#: modules/pricing/Widget.php:516
+msgid "Billing switch"
+msgstr ""
+
+#: modules/pricing/Widget.php:288
+msgid "Lets visitors switch every plan between two periods at once."
+msgstr ""
+
+#: modules/pricing/Widget.php:295
+#: modules/pricing/Widget.php:327
+msgid "First period"
+msgstr ""
+
+#: modules/pricing/Widget.php:297
+msgid "Monthly"
+msgstr ""
+
+#: modules/pricing/Widget.php:304
+#: modules/pricing/Widget.php:328
+msgid "Second period"
+msgstr ""
+
+#: modules/pricing/Widget.php:306
+msgid "Yearly"
+msgstr ""
+
+#: modules/pricing/Widget.php:313
+msgid "Label for the second period"
+msgstr ""
+
+#: modules/pricing/Widget.php:315
+msgid "Save 20%"
+msgstr ""
+
+#: modules/pricing/Widget.php:316
+msgid "What the page says. It isn't worked out from the prices."
+msgstr ""
+
+#: modules/pricing/Widget.php:323
+msgid "Selected at first"
+msgstr ""
+
+#: modules/pricing/Widget.php:336
+msgid "Currency"
+msgstr ""
+
+#: modules/pricing/Widget.php:345
+msgid "Currency position"
+msgstr ""
+
+#: modules/pricing/Widget.php:349
+msgid "Before the price"
+msgstr ""
+
+#: modules/pricing/Widget.php:350
+msgid "After the price"
+msgstr ""
+
+#: modules/pricing/Widget.php:368
+msgid "Plans in a row"
+msgstr ""
+
+#: modules/pricing/Widget.php:373
+msgid "As many as fit"
+msgstr ""
+
+#: modules/pricing/Widget.php:382
+msgid "Space between plans"
+msgstr ""
+
+#: modules/pricing/Widget.php:386
+msgid "Included icon"
+msgstr ""
+
+#: modules/pricing/Widget.php:396
+msgid "Not included icon"
+msgstr ""
+
+#: modules/pricing/Widget.php:457
+#: modules/steps/Widget.php:362
+#: modules/timeline/Widget.php:429
+#: modules/timeline/Widget.php:442
+#: modules/toc/Widget.php:344
+msgid "Space below"
+msgstr ""
+
+#: modules/pricing/Widget.php:463
+msgid "Name and description"
+msgstr ""
+
+#: modules/pricing/Widget.php:482
+msgid "Period typography"
+msgstr ""
+
+#: modules/pricing/Widget.php:483
+msgid "Period colour"
+msgstr ""
+
+#: modules/pricing/Widget.php:484
+msgid "Original price colour"
+msgstr ""
+
+#: modules/pricing/Widget.php:496
+msgid "Included icon colour"
+msgstr ""
+
+#: modules/pricing/Widget.php:497
+msgid "Not included icon colour"
+msgstr ""
+
+#: modules/pricing/Widget.php:498
+msgid "Space between features"
+msgstr ""
+
+#: modules/pricing/Widget.php:522
+#: modules/tabs/Widget.php:279
+msgid "Colour when chosen"
+msgstr ""
+
+#: modules/pricing/Widget.php:523
+#: modules/tabs/Widget.php:280
+msgid "Background when chosen"
+msgstr ""
+
+#: modules/pricing/Widget.php:533
+msgid "Button typography"
+msgstr ""
+
+#: modules/pricing/Widget.php:552
+msgid "Note typography"
+msgstr ""
+
+#: modules/pricing/Widget.php:566
+msgid "Add plans in the Content tab."
+msgstr ""
+
+#: modules/pricing/Widget.php:805
+msgid "For getting started."
+msgstr ""
+
+#: modules/pricing/Widget.php:810
+msgid ""
+"One user\n"
+"Email support\n"
+"- Guided setup\n"
+"- Phone support"
+msgstr ""
+
+#: modules/pricing/Widget.php:816
+msgid "For growing teams."
+msgstr ""
+
+#: modules/pricing/Widget.php:821
+msgid ""
+"Five users\n"
+"Email support\n"
+"Guided setup\n"
+"- Phone support"
+msgstr ""
+
+#: modules/pricing/Widget.php:829
+msgid "For whole companies."
+msgstr ""
+
+#: modules/pricing/Widget.php:834
+msgid ""
+"Any number of users\n"
+"Email support\n"
+"Guided setup\n"
+"Phone support"
+msgstr ""
+
+#: modules/specs/module.php:12
+msgid "Specs List"
+msgstr ""
+
+#: modules/specs/module.php:13
+msgid "Specifications as grouped label and value rows, with units, icons and notes."
+msgstr ""
+
+#: modules/specs/templates/specs.php:19
+msgid "Yes"
+msgstr ""
+
+#: modules/specs/templates/specs.php:20
+msgid "No"
+msgstr ""
+
+#: modules/specs/Widget.php:63
+msgid "Specifications"
+msgstr ""
+
+#: modules/specs/Widget.php:70
+msgid "Row type"
+msgstr ""
+
+#: modules/specs/Widget.php:74
+msgid "Specification"
+msgstr ""
+
+#: modules/specs/Widget.php:102
+msgid "Unit"
+msgstr ""
+
+#: modules/specs/Widget.php:111
+msgid "Note"
+msgstr ""
+
+#: modules/specs/Widget.php:121
+msgid "Yes or no"
+msgstr ""
+
+#: modules/specs/Widget.php:125
+msgid "Neither"
+msgstr ""
+
+#: modules/specs/Widget.php:126
+msgid "Yes: a check"
+msgstr ""
+
+#: modules/specs/Widget.php:127
+msgid "No: a cross"
+msgstr ""
+
+#: modules/specs/Widget.php:129
+msgid "Shown before the value, or alone when there is none."
+msgstr ""
+
+#: modules/specs/Widget.php:141
+msgid "Makes the value a link, or the label when there is no value."
+msgstr ""
+
+#: modules/specs/Widget.php:158
+#: modules/specs/Widget.php:286
+#: modules/table/Widget.php:413
+msgid "Rows"
+msgstr ""
+
+#: modules/specs/Widget.php:169
+msgid "Group heading tag"
+msgstr ""
+
+#: modules/specs/Widget.php:188
+msgid "Rows shown"
+msgstr ""
+
+#: modules/specs/Widget.php:198
+msgid "Show more text"
+msgstr ""
+
+#: modules/specs/Widget.php:207
+msgid "Show less text"
+msgstr ""
+
+#: modules/specs/Widget.php:209
+#: modules/specs/Widget.php:393
+msgid "Show less"
+msgstr ""
+
+#: modules/specs/Widget.php:237
+msgid "Columns of groups"
+msgstr ""
+
+#: modules/specs/Widget.php:250
+msgid "Label column width"
+msgstr ""
+
+#: modules/specs/Widget.php:280
+msgid "Space between groups"
+msgstr ""
+
+#: modules/specs/Widget.php:290
+#: modules/timeline/Widget.php:384
+msgid "Label typography"
+msgstr ""
+
+#: modules/specs/Widget.php:291
+msgid "Label colour"
+msgstr ""
+
+#: modules/specs/Widget.php:292
+msgid "Value typography"
+msgstr ""
+
+#: modules/specs/Widget.php:293
+msgid "Value colour"
+msgstr ""
+
+#: modules/specs/Widget.php:294
+msgid "Note colour"
+msgstr ""
+
+#: modules/specs/Widget.php:307
+#: modules/tabs/Widget.php:245
+msgid "Icons"
+msgstr ""
+
+#: modules/specs/Widget.php:318
+msgid "Yes and no"
+msgstr ""
+
+#: modules/specs/Widget.php:323
+msgid "Check background"
+msgstr ""
+
+#: modules/specs/Widget.php:360
+msgid "Add rows in the Content tab."
+msgstr ""
+
+#: modules/specs/Widget.php:426
+msgid "Dimensions"
+msgstr ""
+
+#: modules/specs/Widget.php:432
+#: modules/specs/Widget.php:438
+msgctxt "unit: centimetres"
+msgid "cm"
+msgstr ""
+
+#: modules/specs/Widget.php:442
+msgid "Weight"
+msgstr ""
+
+#: modules/specs/Widget.php:444
+msgctxt "unit: kilograms"
+msgid "kg"
+msgstr ""
+
+#: modules/specs/Widget.php:445
+msgid "Without packaging"
+msgstr ""
+
+#: modules/steps/module.php:12
+#: modules/steps/Widget.php:73
+#: modules/steps/Widget.php:150
+msgid "Steps"
+msgstr ""
+
+#: modules/steps/module.php:13
+msgid "A process in numbered steps, vertical or horizontal per screen size, with connector lines."
+msgstr ""
+
+#: modules/steps/Widget.php:92
+msgid "Week 1"
+msgstr ""
+
+#: modules/steps/Widget.php:93
+msgid "A short tag above the title, such as a duration."
+msgstr ""
+
+#: modules/steps/Widget.php:107
+#: modules/timeline/Widget.php:128
+#: modules/toc/Widget.php:366
+msgid "Marker"
+msgstr ""
+
+#: modules/steps/Widget.php:143
+#: modules/timeline/Widget.php:155
+msgid "Makes the title a link."
+msgstr ""
+
+#: modules/steps/Widget.php:171
+#: modules/toc/Widget.php:225
+#: modules/toc/Widget.php:358
+msgid "Numbers"
+msgstr ""
+
+#: modules/steps/Widget.php:183
+msgid "Start at"
+msgstr ""
+
+#: modules/steps/Widget.php:192
+msgid "Highlighted step"
+msgstr ""
+
+#: modules/steps/Widget.php:196
+msgid "Marks one step as the current one, by its place in the list (1 is the first). Empty for none."
+msgstr ""
+
+#: modules/steps/Widget.php:215
+msgid "Direction"
+msgstr ""
+
+#: modules/steps/Widget.php:233
+msgid "Alignment when horizontal"
+msgstr ""
+
+#: modules/steps/Widget.php:253
+msgid "Space between steps"
+msgstr ""
+
+#: modules/steps/Widget.php:254
+msgid "Space after the marker"
+msgstr ""
+
+#: modules/steps/Widget.php:266
+#: modules/timeline/Widget.php:310
+msgid "Markers"
+msgstr ""
+
+#: modules/steps/Widget.php:277
+#: modules/timeline/Widget.php:321
+msgid "Circle"
+msgstr ""
+
+#: modules/steps/Widget.php:278
+#: modules/timeline/Widget.php:322
+msgid "Rounded square"
+msgstr ""
+
+#: modules/steps/Widget.php:305
+msgid "Highlighted"
+msgstr ""
+
+#: modules/steps/Widget.php:316
+#: modules/timeline/Widget.php:353
+msgid "Connector"
+msgstr ""
+
+#: modules/steps/Widget.php:337
+#: modules/timeline/Widget.php:374
+msgid "Space around markers"
+msgstr ""
+
+#: modules/steps/Widget.php:368
+#: modules/timeline/Widget.php:448
+msgid "Descriptions"
+msgstr ""
+
+#: modules/steps/Widget.php:385
+msgid "Add steps in the Content tab."
+msgstr ""
+
+#: modules/steps/Widget.php:512
+msgid "Tell us what you need"
+msgstr ""
+
+#: modules/steps/Widget.php:513
+msgid "A short call or a message is enough to get started."
+msgstr ""
+
+#: modules/steps/Widget.php:516
+msgid "Get a clear plan"
+msgstr ""
+
+#: modules/steps/Widget.php:517
+msgid "You receive the steps, the timing and the price in writing."
+msgstr ""
+
+#: modules/steps/Widget.php:520
+msgid "See it come together"
+msgstr ""
+
+#: modules/steps/Widget.php:521
+msgid "You follow the progress at every stage until it is done."
+msgstr ""
+
+#: modules/table/Data_Control.php:107
+msgid "Edit table data"
+msgstr ""
+
+#. translators: 1: number of columns, 2: number of rows.
+#: modules/table/Data_Control.php:109
+#, php-format
+msgid "Columns: %1$s · Rows: %2$s"
+msgstr ""
+
+#: modules/table/Data_Control.php:113
+msgid "Discard your changes to this table?"
+msgstr ""
+
+#: modules/table/Data_Control.php:114
+msgid "Import"
+msgstr ""
+
+#: modules/table/Data_Control.php:115
+msgid "Export CSV"
+msgstr ""
+
+#: modules/table/Data_Control.php:116
+msgid "Add row"
+msgstr ""
+
+#: modules/table/Data_Control.php:117
+msgid "Add column"
+msgstr ""
+
+#: modules/table/Data_Control.php:119
+msgid "Delete column"
+msgstr ""
+
+#: modules/table/Data_Control.php:120
+msgid "Move row up"
+msgstr ""
+
+#: modules/table/Data_Control.php:121
+msgid "Move row down"
+msgstr ""
+
+#: modules/table/Data_Control.php:122
+msgid "Move column left"
+msgstr ""
+
+#: modules/table/Data_Control.php:123
+msgid "Move column right"
+msgstr ""
+
+#: modules/table/Data_Control.php:124
+msgid "Merge cells"
+msgstr ""
+
+#: modules/table/Data_Control.php:125
+msgid "Split cell"
+msgstr ""
+
+#: modules/table/Data_Control.php:126
+msgid "Split the merged cells first: this row or column is part of one."
+msgstr ""
+
+#. translators: 1: maximum rows, 2: maximum columns.
+#: modules/table/Data_Control.php:128
+#, php-format
+msgid "A table holds up to %1$s rows and %2$s columns."
+msgstr ""
+
+#: modules/table/Data_Control.php:129
+#: modules/table/Widget.php:401
+msgid "Header"
+msgstr ""
+
+#. translators: 1: row number, 2: column letter.
+#: modules/table/Data_Control.php:131
+#, php-format
+msgid "Row %1$s, column %2$s"
+msgstr ""
+
+#. translators: %s: column letter.
+#: modules/table/Data_Control.php:133
+#, php-format
+msgid "Header, column %s"
+msgstr ""
+
+#: modules/table/Data_Control.php:134
+msgid "Selected cell"
+msgstr ""
+
+#. translators: %s: column letter.
+#: modules/table/Data_Control.php:136
+#, php-format
+msgid "Column %s"
+msgstr ""
+
+#: modules/table/Data_Control.php:137
+msgid "Cell type"
+msgstr ""
+
+#: modules/table/Data_Control.php:140
+msgid "Rich text"
+msgstr ""
+
+#: modules/table/Data_Control.php:148
+msgid "Text and HTML"
+msgstr ""
+
+#: modules/table/Data_Control.php:149
+msgid "Bold"
+msgstr ""
+
+#: modules/table/Data_Control.php:150
+msgid "Italic"
+msgstr ""
+
+#: modules/table/Data_Control.php:152
+msgid "Link address"
+msgstr ""
+
+#: modules/table/Data_Control.php:153
+msgid "Address (URL)"
+msgstr ""
+
+#: modules/table/Data_Control.php:155
+msgid "Choose icon"
+msgstr ""
+
+#: modules/table/Data_Control.php:156
+msgid "What it means (for screen readers)"
+msgstr ""
+
+#: modules/table/Data_Control.php:157
+msgid "Choose image"
+msgstr ""
+
+#: modules/table/Data_Control.php:158
+msgid "Remove image"
+msgstr ""
+
+#: modules/table/Data_Control.php:162
+msgid "As the table"
+msgstr ""
+
+#: modules/table/Data_Control.php:167
+msgid "Sort as"
+msgstr ""
+
+#: modules/table/Data_Control.php:169
+msgid "Automatic"
+msgstr ""
+
+#: modules/table/Data_Control.php:172
+msgid "Date (month first)"
+msgstr ""
+
+#: modules/table/Data_Control.php:173
+msgid "Date (day first)"
+msgstr ""
+
+#: modules/table/Data_Control.php:174
+msgid "Not sortable"
+msgstr ""
+
+#: modules/table/Data_Control.php:176
+msgid "Hide on"
+msgstr ""
+
+#: modules/table/Data_Control.php:178
+msgid "Desktop"
+msgstr ""
+
+#: modules/table/Data_Control.php:179
+msgid "Tablet"
+msgstr ""
+
+#: modules/table/Data_Control.php:182
+msgid "Width (such as 120px or 20%)"
+msgstr ""
+
+#: modules/table/Data_Control.php:183
+msgid "Import data"
+msgstr ""
+
+#: modules/table/Data_Control.php:184
+msgid "The import replaces the rows in this editor. It keeps no link to the source."
+msgstr ""
+
+#: modules/table/Data_Control.php:185
+msgid "Paste CSV, or cells from a spreadsheet"
+msgstr ""
+
+#: modules/table/Data_Control.php:186
+msgid "Read pasted data"
+msgstr ""
+
+#: modules/table/Data_Control.php:187
+msgid "Excel, CSV or JSON file"
+msgstr ""
+
+#: modules/table/Data_Control.php:188
+msgid "Address of a CSV or JSON file, or a Google Sheet published as CSV"
+msgstr ""
+
+#: modules/table/Data_Control.php:189
+msgid "Fetch"
+msgstr ""
+
+#: modules/table/Data_Control.php:190
+msgid "Fetching…"
+msgstr ""
+
+#: modules/table/Data_Control.php:191
+msgid "The first row is the header"
+msgstr ""
+
+#. translators: 1: number of rows, 2: number of columns.
+#: modules/table/Data_Control.php:193
+#, php-format
+msgid "Found %1$s rows and %2$s columns."
+msgstr ""
+
+#. translators: 1: maximum rows, 2: maximum columns.
+#: modules/table/Data_Control.php:195
+#, php-format
+msgid "Only the first %1$s rows and %2$s columns will be imported."
+msgstr ""
+
+#: modules/table/Data_Control.php:196
+msgid "Replace the table with this data"
+msgstr ""
+
+#: modules/table/Data_Control.php:197
+msgid "Back to the table"
+msgstr ""
+
+#: modules/table/Data_Control.php:198
+msgid "No rows could be read from this."
+msgstr ""
+
+#: modules/table/Data_Control.php:199
+#: modules/table/Import.php:99
+msgid "This file is larger than 2 MB."
+msgstr ""
+
+#: modules/table/Data_Control.php:200
+msgid "This Excel file is larger than 10 MB."
+msgstr ""
+
+#: modules/table/Data_Control.php:201
+msgid "This Excel file could not be read. Saving it as CSV may help."
+msgstr ""
+
+#: modules/table/Data_Control.php:202
+msgid "This file has a password or uses the old .xls format. Save it as .xlsx or CSV first."
+msgstr ""
+
+#: modules/table/Data_Control.php:203
+msgid "Reading…"
+msgstr ""
+
+#: modules/table/Data_Control.php:204
+msgid "Sheet"
+msgstr ""
+
+#: modules/table/Data_Control.php:205
+msgid "The address could not be fetched."
+msgstr ""
+
+#: modules/table/Data_Control.php:207
+msgid "Edit chart data"
+msgstr ""
+
+#: modules/table/Data_Control.php:208
+msgid "The first column holds the labels. Each other column is a series, with its name in the header."
+msgstr ""
+
+#. translators: 1: number of series, 2: number of labels.
+#: modules/table/Data_Control.php:210
+#, php-format
+msgid "Series: %1$s · Labels: %2$s"
+msgstr ""
+
+#: modules/table/Data_Control.php:211
+msgid "Discard your changes to this chart?"
+msgstr ""
+
+#: modules/table/Data_Control.php:212
+msgid "Replace the chart's data with this"
+msgstr ""
+
+#: modules/table/Data_Control.php:213
+msgid "Back to the data"
+msgstr ""
+
+#: modules/table/Import.php:68
+msgid "Enter an address that starts with http:// or https://."
+msgstr ""
+
+#: modules/table/Import.php:82
+msgid "This address could not be reached. It must be public, on the usual web ports."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: modules/table/Import.php:87
+#, php-format
+msgid "This address answered with an error (%d)."
+msgstr ""
+
+#: modules/table/Import.php:94
+msgid "This address doesn't return CSV or JSON. For a Google Sheet, use File > Share > Publish to web, and choose CSV."
+msgstr ""
+
+#: modules/table/Import.php:104
+msgid "No rows could be read from this address."
+msgstr ""
+
+#: modules/table/module.php:13
+msgid "Data tables edited like a spreadsheet: import, sorting, search, pagination and responsive layouts."
+msgstr ""
+
+#: modules/table/templates/table.php:154
+#: modules/table/Widget.php:242
+msgid "Rows per page"
+msgstr ""
+
+#: modules/table/Widget.php:47
+msgid "Seats"
+msgstr ""
+
+#: modules/table/Widget.php:48
+msgid "Storage"
+msgstr ""
+
+#: modules/table/Widget.php:51
+msgid "Starter"
+msgstr ""
+
+#. translators: %s: a number of gigabytes.
+#: modules/table/Widget.php:51
+#: modules/table/Widget.php:52
+#, php-format
+msgid "%s GB"
+msgstr ""
+
+#. translators: %s: a number of gigabytes.
+#: modules/table/Widget.php:53
+msgid "Business"
+msgstr ""
+
+#. translators: %s: a number of terabytes.
+#: modules/table/Widget.php:53
+#, php-format
+msgid "%s TB"
+msgstr ""
+
+#: modules/table/Widget.php:62
+msgid "Add rows with \"Edit data\" in the Content tab."
+msgstr ""
+
+#: modules/table/Widget.php:104
+msgid "First column is a header"
+msgstr ""
+
+#: modules/table/Widget.php:105
+msgid "For tables where each row is named by its first cell."
+msgstr ""
+
+#: modules/table/Widget.php:112
+msgid "Last row is a footer"
+msgstr ""
+
+#: modules/table/Widget.php:113
+msgid "For totals: it stays at the end, outside sorting, search and pages."
+msgstr ""
+
+#: modules/table/Widget.php:121
+msgid "Says what the table shows."
+msgstr ""
+
+#: modules/table/Widget.php:131
+msgid "Show the caption"
+msgstr ""
+
+#: modules/table/Widget.php:141
+msgid "Image size in cells"
+msgstr ""
+
+#: modules/table/Widget.php:162
+msgid "Above the table"
+msgstr ""
+
+#: modules/table/Widget.php:163
+msgid "Below the table"
+msgstr ""
+
+#: modules/table/Widget.php:176
+msgid "First column"
+msgstr ""
+
+#: modules/table/Widget.php:177
+msgid "Last column"
+msgstr ""
+
+#: modules/table/Widget.php:178
+msgid "Even columns"
+msgstr ""
+
+#: modules/table/Widget.php:179
+msgid "Odd columns"
+msgstr ""
+
+#: modules/table/Widget.php:189
+msgid "Sorting, search and pages"
+msgstr ""
+
+#: modules/table/Widget.php:194
+msgid "Sorting"
+msgstr ""
+
+#: modules/table/Widget.php:201
+msgid "Sorted at first by column"
+msgstr ""
+
+#: modules/table/Widget.php:202
+msgid "Its number, counting from the first column (1). Empty: in the order typed."
+msgstr ""
+
+#: modules/table/Widget.php:216
+msgid "Ascending"
+msgstr ""
+
+#: modules/table/Widget.php:217
+msgid "Descending"
+msgstr ""
+
+#: modules/table/Widget.php:235
+msgid "Pagination"
+msgstr ""
+
+#: modules/table/Widget.php:253
+msgid "Visitors choose rows per page"
+msgstr ""
+
+#: modules/table/Widget.php:254
+msgid "Adds a menu with 10, 25, 50 and 100."
+msgstr ""
+
+#: modules/table/Widget.php:262
+msgid "Row count"
+msgstr ""
+
+#: modules/table/Widget.php:263
+msgid "Such as \"Showing 1–10 of 48\"."
+msgstr ""
+
+#: modules/table/Widget.php:277
+#: modules/toc/Widget.php:249
+msgid "Scrolling"
+msgstr ""
+
+#: modules/table/Widget.php:299
+msgid "Sticky header"
+msgstr ""
+
+#: modules/table/Widget.php:300
+msgid "Keeps the header row in view while the page scrolls."
+msgstr ""
+
+#: modules/table/Widget.php:308
+#: modules/toc/Widget.php:300
+msgid "Distance from the top"
+msgstr ""
+
+#: modules/table/Widget.php:341
+msgid "Lines"
+msgstr ""
+
+#: modules/table/Widget.php:347
+msgid "Between rows"
+msgstr ""
+
+#: modules/table/Widget.php:366
+msgid "Text alignment"
+msgstr ""
+
+#: modules/table/Widget.php:422
+msgid "Row text on hover"
+msgstr ""
+
+#: modules/table/Widget.php:426
+msgid "Column colour"
+msgstr ""
+
+#: modules/table/Widget.php:434
+msgid "Column text"
+msgstr ""
+
+#: modules/table/Widget.php:443
+msgid "Footer"
+msgstr ""
+
+#: modules/table/Widget.php:473
+msgid "Links, buttons, icons, images"
+msgstr ""
+
+#: modules/table/Widget.php:477
+msgid "Link colour"
+msgstr ""
+
+#: modules/table/Widget.php:478
+msgid "Button background"
+msgstr ""
+
+#: modules/table/Widget.php:480
+msgid "Button corner radius"
+msgstr ""
+
+#: modules/table/Widget.php:494
+msgid "Search and pages"
+msgstr ""
+
+#: modules/table/Widget.php:502
+msgid "Current page background"
+msgstr ""
+
+#: modules/table/Widget.php:503
+msgid "Current page text"
+msgstr ""
+
+#. translators: 1: first row shown, 2: last row shown, 3: number of rows.
+#: modules/table/Widget.php:579
+#, php-format
+msgid "Showing %1$s–%2$s of %3$s"
+msgstr ""
+
+#: modules/table/Widget.php:580
+msgid "No matching rows"
+msgstr ""
+
+#. translators: %s: column name.
+#: modules/table/Widget.php:582
+#, php-format
+msgid "Sorted by %s, ascending"
+msgstr ""
+
+#. translators: %s: column name.
+#: modules/table/Widget.php:584
+#, php-format
+msgid "Sorted by %s, descending"
+msgstr ""
+
+#: modules/table/Widget.php:585
+msgid "Previous"
+msgstr ""
+
+#: modules/table/Widget.php:586
+msgid "Next"
+msgstr ""
+
+#: modules/tabs/module.php:12
+#: modules/tabs/Widget.php:75
+#: modules/tabs/Widget.php:141
+#: modules/tabs/Widget.php:180
+#: modules/tabs/Widget.php:194
+#: modules/tabs/Widget.php:272
+msgid "Tabs"
+msgstr ""
+
+#: modules/tabs/module.php:13
+msgid "Content in tabs, above or beside it, that becomes an accordion on phones."
+msgstr ""
+
+#: modules/tabs/Widget.php:124
+msgid "Any template from Templates > Saved Templates, so the tab can hold any widgets."
+msgstr ""
+
+#: modules/tabs/Widget.php:133
+msgctxt "an example link name, lowercase, no spaces"
+msgid "delivery"
+msgstr ""
+
+#: modules/tabs/Widget.php:134
+msgid "A link ending in #delivery opens this tab, and choosing the tab puts it in the address, to share. Letters, numbers and hyphens."
+msgstr ""
+
+#: modules/tabs/Widget.php:151
+msgid "Open first"
+msgstr ""
+
+#: modules/tabs/Widget.php:157
+msgid "Which tab shows when the page loads, counting from 1. A link to a tab's link name opens that one instead."
+msgstr ""
+
+#: modules/tabs/Widget.php:181
+msgid "An accordion"
+msgstr ""
+
+#: modules/tabs/Widget.php:188
+msgid "As an accordion, each title sits above its own content, which suits a narrow screen. Phones get one unless you choose otherwise."
+msgstr ""
+
+#: modules/tabs/Widget.php:200
+msgid "Above the content"
+msgstr ""
+
+#: modules/tabs/Widget.php:204
+msgid "Beside it, first"
+msgstr ""
+
+#: modules/tabs/Widget.php:208
+msgid "Beside it, last"
+msgstr ""
+
+#: modules/tabs/Widget.php:259
+msgid "For tabs that have an icon, chosen with their title."
+msgstr ""
+
+#: modules/tabs/Widget.php:282
+msgid "Space between tabs"
+msgstr ""
+
+#: modules/tabs/Widget.php:300
+msgid "Space from the tabs"
+msgstr ""
+
+#: modules/tabs/Widget.php:320
+msgid "Add a tab in the Content tab, with at least its title."
+msgstr ""
+
+#: modules/tabs/Widget.php:411
+msgid "Overview"
+msgstr ""
+
+#: modules/tabs/Widget.php:412
+msgid "What it is and who it's for, in a few lines. Each tab holds text or a saved template."
+msgstr ""
+
+#: modules/tabs/Widget.php:415
+msgid "Details"
+msgstr ""
+
+#: modules/tabs/Widget.php:416
+msgid "Sizes, materials and everything else a careful reader looks for."
+msgstr ""
+
+#: modules/tabs/Widget.php:419
+msgid "Delivery"
+msgstr ""
+
+#: modules/tabs/Widget.php:420
+msgid "How long it takes, what it costs, and how to send it back."
+msgstr ""
+
+#: modules/team-member/module.php:12
+msgid "Team Member"
+msgstr ""
+
+#: modules/team-member/module.php:13
+msgid "The people behind a site, one or a whole team, with photos, roles, a few lines about each and their profile links."
+msgstr ""
+
+#: modules/team-member/Widget.php:136
+#: modules/team-member/Widget.php:201
+msgid "People"
+msgstr ""
+
+#: modules/team-member/Widget.php:152
+msgid "Role"
+msgstr ""
+
+#: modules/team-member/Widget.php:161
+#: modules/team-member/Widget.php:262
+#: modules/team-member/Widget.php:365
+#: modules/testimonials/Widget.php:109
+#: modules/testimonials/Widget.php:161
+msgid "Photo"
+msgstr ""
+
+#: modules/team-member/Widget.php:169
+msgid "About them"
+msgstr ""
+
+#: modules/team-member/Widget.php:178
+#: modules/team-member/Widget.php:391
+msgid "Profile links"
+msgstr ""
+
+#: modules/team-member/Widget.php:183
+msgid "One per line: a profile address, an email address or a phone number. The icon follows the site."
+msgstr ""
+
+#: modules/team-member/Widget.php:194
+msgid "Makes the name a link, such as to their own page."
+msgstr ""
+
+#: modules/team-member/Widget.php:221
+msgid "Paragraph"
+msgstr ""
+
+#: modules/team-member/Widget.php:225
+msgid "A heading lets visitors jump from one person to the next."
+msgstr ""
+
+#: modules/team-member/Widget.php:231
+msgid "Email and phone as text"
+msgstr ""
+
+#: modules/team-member/Widget.php:235
+msgid "Shows the address and number themselves, as in a staff directory, above the other links."
+msgstr ""
+
+#: modules/team-member/Widget.php:241
+msgid "Open profile links in a new tab"
+msgstr ""
+
+#: modules/team-member/Widget.php:266
+msgid "Above the name"
+msgstr ""
+
+#: modules/team-member/Widget.php:267
+msgid "Across the top of the card"
+msgstr ""
+
+#: modules/team-member/Widget.php:268
+#: modules/testimonials/Widget.php:165
+msgid "Beside the name"
+msgstr ""
+
+#: modules/team-member/Widget.php:275
+msgid "Photo shape"
+msgstr ""
+
+#: modules/team-member/Widget.php:312
+msgid "Centred by default with the photo above, from the start beside it."
+msgstr ""
+
+#: modules/team-member/Widget.php:376
+msgid "Name, role and text"
+msgstr ""
+
+#: modules/team-member/Widget.php:382
+#: modules/testimonials/Widget.php:310
+msgid "Role typography"
+msgstr ""
+
+#: modules/team-member/Widget.php:383
+#: modules/testimonials/Widget.php:311
+msgid "Role colour"
+msgstr ""
+
+#: modules/team-member/Widget.php:398
+msgid "Icon colour on hover"
+msgstr ""
+
+#: modules/team-member/Widget.php:411
+msgid "Add a person in the Content tab, with at least their name."
+msgstr ""
+
+#. translators: %s: a person's name.
+#: modules/team-member/Widget.php:535
+#, php-format
+msgid "Email %s"
+msgstr ""
+
+#. translators: %s: a person's name.
+#: modules/team-member/Widget.php:545
+#, php-format
+msgid "Call %s"
+msgstr ""
+
+#. translators: 1: a person's name, 2: a site, such as LinkedIn or example.com.
+#: modules/team-member/Widget.php:565
+#, php-format
+msgid "%1$s on %2$s"
+msgstr ""
+
+#: modules/team-member/Widget.php:694
+#: modules/testimonials/Widget.php:497
+msgid "Sam Carter"
+msgstr ""
+
+#: modules/team-member/Widget.php:695
+#: modules/testimonials/Widget.php:510
+msgid "Founder"
+msgstr ""
+
+#: modules/team-member/Widget.php:696
+msgid "Started the studio after ten years building sites for local shops."
+msgstr ""
+
+#: modules/team-member/Widget.php:700
+#: modules/testimonials/Widget.php:503
+msgid "Alex Morgan"
+msgstr ""
+
+#: modules/team-member/Widget.php:701
+msgid "Head of design"
+msgstr ""
+
+#: modules/team-member/Widget.php:702
+msgid "Turns rough ideas into calm, clear pages."
+msgstr ""
+
+#: modules/team-member/Widget.php:706
+#: modules/testimonials/Widget.php:509
+msgid "Jordan Lee"
+msgstr ""
+
+#: modules/team-member/Widget.php:707
+msgid "Lead developer"
+msgstr ""
+
+#: modules/team-member/Widget.php:708
+msgid "Keeps every site quick, tested and readable by everyone."
+msgstr ""
+
+#: modules/testimonials/module.php:12
+#: modules/testimonials/templates/testimonials.php:30
+#: modules/testimonials/templates/testimonials.php:43
+#: modules/testimonials/Widget.php:65
+#: modules/testimonials/Widget.php:140
+msgid "Testimonials"
+msgstr ""
+
+#: modules/testimonials/module.php:13
+msgid "What customers say, as cards in a grid or a carousel, with photos, roles and star ratings."
+msgstr ""
+
+#: modules/testimonials/templates/testimonials.php:30
+msgid "carousel"
+msgstr ""
+
+#: modules/testimonials/templates/testimonials.php:35
+msgid "Previous testimonial"
+msgstr ""
+
+#: modules/testimonials/templates/testimonials.php:38
+msgid "Next testimonial"
+msgstr ""
+
+#. translators: 1: the card's number, 2: how many there are.
+#: modules/testimonials/templates/testimonials.php:51
+msgid "slide"
+msgstr ""
+
+#. translators: 1: the card's number, 2: how many there are.
+#: modules/testimonials/templates/testimonials.php:51
+#, php-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#. translators: 1: the card's number, 2: how many there are.
+#: modules/testimonials/templates/testimonials.php:118
+#, php-format
+msgid "Show testimonial %1$d of %2$d"
+msgstr ""
+
+#: modules/testimonials/Widget.php:76
+msgid "Optional: a few words above the quote, such as their verdict."
+msgstr ""
+
+#: modules/testimonials/Widget.php:82
+msgid "What they said"
+msgstr ""
+
+#: modules/testimonials/Widget.php:100
+msgid "Role or company"
+msgstr ""
+
+#: modules/testimonials/Widget.php:117
+#: modules/testimonials/Widget.php:319
+msgid "Rating"
+msgstr ""
+
+#: modules/testimonials/Widget.php:122
+msgid "Stars out of 5; halves allowed. Empty for none."
+msgstr ""
+
+#: modules/testimonials/Widget.php:133
+msgid "Makes the name a link, such as to the original review."
+msgstr ""
+
+#: modules/testimonials/Widget.php:151
+msgid "Quotation mark"
+msgstr ""
+
+#: modules/testimonials/Widget.php:166
+msgid "Above the quote"
+msgstr ""
+
+#: modules/testimonials/Widget.php:211
+msgid "Grid"
+msgstr ""
+
+#: modules/testimonials/Widget.php:212
+msgid "Carousel"
+msgstr ""
+
+#: modules/testimonials/Widget.php:239
+#: modules/timeline/Widget.php:459
+msgid "Arrows"
+msgstr ""
+
+#: modules/testimonials/Widget.php:250
+msgid "Dots"
+msgstr ""
+
+#: modules/testimonials/Widget.php:289
+msgid "Quote"
+msgstr ""
+
+#: modules/testimonials/Widget.php:295
+msgid "Quote typography"
+msgstr ""
+
+#: modules/testimonials/Widget.php:296
+msgid "Quote colour"
+msgstr ""
+
+#: modules/testimonials/Widget.php:297
+msgid "Quotation mark colour"
+msgstr ""
+
+#: modules/testimonials/Widget.php:298
+msgid "Quotation mark size"
+msgstr ""
+
+#: modules/testimonials/Widget.php:312
+msgid "Photo size"
+msgstr ""
+
+#: modules/testimonials/Widget.php:313
+msgid "Photo corner radius"
+msgstr ""
+
+#: modules/testimonials/Widget.php:323
+msgid "Star colour"
+msgstr ""
+
+#: modules/testimonials/Widget.php:324
+msgid "Empty star colour"
+msgstr ""
+
+#: modules/testimonials/Widget.php:331
+msgid "Arrows and dots"
+msgstr ""
+
+#: modules/testimonials/Widget.php:336
+msgid "Arrow colour"
+msgstr ""
+
+#: modules/testimonials/Widget.php:337
+msgid "Arrow background"
+msgstr ""
+
+#: modules/testimonials/Widget.php:338
+msgid "Dot colour"
+msgstr ""
+
+#: modules/testimonials/Widget.php:339
+msgid "Current dot colour"
+msgstr ""
+
+#: modules/testimonials/Widget.php:351
+msgid "Add a testimonial in the Content tab: what they said, and their name."
+msgstr ""
+
+#. translators: %s: a rating such as 4 or 4.5.
+#: modules/testimonials/Widget.php:425
+#, php-format
+msgid "Rated %s out of 5"
+msgstr ""
+
+#: modules/testimonials/Widget.php:496
+msgid "They listened first, then built exactly what we needed. Our bookings doubled in the first month."
+msgstr ""
+
+#: modules/testimonials/Widget.php:498
+msgid "Owner, a small bakery"
+msgstr ""
+
+#: modules/testimonials/Widget.php:502
+msgid "Clear answers, on time, every time."
+msgstr ""
+
+#: modules/testimonials/Widget.php:504
+msgid "Head of marketing"
+msgstr ""
+
+#: modules/testimonials/Widget.php:508
+msgid "The new site is quick, easy to update, and our customers find what they want without calling us."
+msgstr ""
+
+#: modules/timeline/module.php:12
+#: modules/timeline/templates/timeline.php:30
+msgid "Timeline"
+msgstr ""
+
+#: modules/timeline/module.php:13
+msgid "A story in order: alternating, one-sided or horizontal per screen size, with images, icons and a colour per item."
+msgstr ""
+
+#: modules/timeline/templates/timeline.php:23
+msgid "Previous items"
+msgstr ""
+
+#: modules/timeline/templates/timeline.php:26
+msgid "Next items"
+msgstr ""
+
+#: modules/timeline/Widget.php:47
+msgid "Dot"
+msgstr ""
+
+#: modules/timeline/Widget.php:84
+msgid "Date or label"
+msgstr ""
+
+#: modules/timeline/Widget.php:93
+#: modules/timeline/Widget.php:389
+msgid "Second label"
+msgstr ""
+
+#: modules/timeline/Widget.php:97
+msgid "A smaller line under the date, such as a place."
+msgstr ""
+
+#: modules/timeline/Widget.php:161
+msgid "Item colour"
+msgstr ""
+
+#: modules/timeline/Widget.php:163
+msgid "For this item's marker, label and connector."
+msgstr ""
+
+#: modules/timeline/Widget.php:223
+msgid "Alternating"
+msgstr ""
+
+#: modules/timeline/Widget.php:224
+msgid "One side, line first"
+msgstr ""
+
+#: modules/timeline/Widget.php:225
+msgid "One side, line last"
+msgstr ""
+
+#: modules/timeline/Widget.php:237
+msgid "Item width when horizontal"
+msgstr ""
+
+#: modules/timeline/Widget.php:241
+msgid "Equal height cards when horizontal"
+msgstr ""
+
+#: modules/timeline/Widget.php:250
+msgid "Content alignment"
+msgstr ""
+
+#: modules/timeline/Widget.php:275
+msgid "Space around the marker"
+msgstr ""
+
+#: modules/timeline/Widget.php:279
+msgid "Reveal on scroll"
+msgstr ""
+
+#: modules/timeline/Widget.php:284
+msgid "Fade in"
+msgstr ""
+
+#: modules/timeline/Widget.php:285
+msgid "Slide in"
+msgstr ""
+
+#: modules/timeline/Widget.php:288
+msgid "Plays on the published page, not while editing. Stays still for visitors who ask their device for less motion."
+msgstr ""
+
+#: modules/timeline/Widget.php:380
+msgid "Dates and labels"
+msgstr ""
+
+#: modules/timeline/Widget.php:394
+msgid "Second label typography"
+msgstr ""
+
+#: modules/timeline/Widget.php:485
+msgid "Add items in the Content tab."
+msgstr ""
+
+#: modules/timeline/Widget.php:609
+msgid "Spring"
+msgstr ""
+
+#: modules/timeline/Widget.php:610
+msgid "It starts with an idea"
+msgstr ""
+
+#: modules/timeline/Widget.php:611
+msgid "Say what happened, and why it mattered."
+msgstr ""
+
+#: modules/timeline/Widget.php:614
+msgid "Summer"
+msgstr ""
+
+#: modules/timeline/Widget.php:615
+msgid "The first real step"
+msgstr ""
+
+#: modules/timeline/Widget.php:616
+msgid "Each item can have an image, an icon and its own colour."
+msgstr ""
+
+#: modules/timeline/Widget.php:619
+msgid "Autumn"
+msgstr ""
+
+#: modules/timeline/Widget.php:620
+msgid "Where things stand today"
+msgstr ""
+
+#: modules/timeline/Widget.php:621
+msgid "Choose a layout per screen size in the Layout section."
+msgstr ""
+
+#: modules/toc/module.php:12
+msgid "Table of Contents"
+msgstr ""
+
+#: modules/toc/module.php:13
+msgid "A table of contents built from the page's headings: nested or flat, numbered, collapsible, with smooth scrolling and the current section highlighted."
+msgstr ""
+
+#: modules/toc/Widget.php:82
+#: modules/toc/Widget.php:419
+msgid "Table of contents"
+msgstr ""
+
+#: modules/toc/Widget.php:109
+msgid "Show/hide toggle"
+msgstr ""
+
+#: modules/toc/Widget.php:112
+msgid "The title becomes a button that shows or hides the list."
+msgstr ""
+
+#: modules/toc/Widget.php:118
+msgid "At first"
+msgstr ""
+
+#: modules/toc/Widget.php:134
+msgid "Headings"
+msgstr ""
+
+#: modules/toc/Widget.php:139
+msgid "From"
+msgstr ""
+
+#: modules/toc/Widget.php:148
+msgid "To"
+msgstr ""
+
+#: modules/toc/Widget.php:157
+msgid "Look in"
+msgstr ""
+
+#: modules/toc/Widget.php:160
+msgid "A CSS selector, such as .post-content. Empty: the page's main content."
+msgstr ""
+
+#: modules/toc/Widget.php:167
+msgid "Skip headings with this text"
+msgstr ""
+
+#: modules/toc/Widget.php:170
+msgid "One per line. * stands for any text, as in \"Step *\". Letter case doesn't matter."
+msgstr ""
+
+#: modules/toc/Widget.php:176
+msgid "Skip headings inside"
+msgstr ""
+
+#: modules/toc/Widget.php:179
+msgid "A CSS selector. Headings with the class clad-toc-skip, and those in the header, footer and sidebars, are always skipped."
+msgstr ""
+
+#: modules/toc/Widget.php:185
+msgid "Show with at least"
+msgstr ""
+
+#: modules/toc/Widget.php:189
+msgid "Headings. With fewer, the table of contents doesn't show."
+msgstr ""
+
+#: modules/toc/Widget.php:201
+msgid "List"
+msgstr ""
+
+#: modules/toc/Widget.php:206
+msgid "Nest sub-headings"
+msgstr ""
+
+#: modules/toc/Widget.php:209
+msgid "Off: one flat list."
+msgstr ""
+
+#: modules/toc/Widget.php:215
+msgid "Fold sub-headings"
+msgstr ""
+
+#: modules/toc/Widget.php:218
+msgid "Sub-headings show only under the current section, or while the keyboard is on their heading, so a long list stays short. Needs the current section highlighted."
+msgstr ""
+
+#: modules/toc/Widget.php:254
+msgid "Smooth scrolling"
+msgstr ""
+
+#: modules/toc/Widget.php:260
+msgid "Space above the heading"
+msgstr ""
+
+#: modules/toc/Widget.php:265
+msgid "Use the height of a sticky header, so it doesn't cover the heading."
+msgstr ""
+
+#: modules/toc/Widget.php:272
+msgid "Update the address"
+msgstr ""
+
+#: modules/toc/Widget.php:275
+msgid "Adds the heading's anchor to the address, so the section can be shared."
+msgstr ""
+
+#: modules/toc/Widget.php:282
+msgid "Highlight the current section"
+msgstr ""
+
+#: modules/toc/Widget.php:290
+msgid "Sticky"
+msgstr ""
+
+#: modules/toc/Widget.php:293
+msgid "Stays in view while its column scrolls past, as in a sidebar."
+msgstr ""
+
+#: modules/toc/Widget.php:363
+msgid "Current"
+msgstr ""
+
+#: modules/toc/Widget.php:369
+msgid "Space between links"
+msgstr ""
+
+#: modules/toc/Widget.php:370
+msgid "Indent per level"
+msgstr ""
+
+#: modules/toc/Widget.php:395
+msgid "Open"
+msgstr ""
+
+#: modules/toc/Widget.php:396
+msgid "Closed"
+msgstr ""
+
+#: modules/toc/Widget.php:397
+msgid "Closed on phones, open elsewhere"
+msgstr ""
+
+#: modules/toc/Widget.php:426
+msgid "No headings to list yet. Add headings to the page, or check the levels and exclusions in the Content tab."
+msgstr ""
+
+#: src/Admin/Rest.php:117
+msgid "Other"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:110
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:149
+msgid "The settings screen has not been built yet."
+msgstr ""
+
+#: src/Design/Style_Controls.php:63
+#: src/Design/Style_Controls.php:71
+msgid "Design"
+msgstr ""
+
+#: src/Design/Style_Controls.php:82
+msgid "Colour scheme"
+msgstr ""
+
+#: src/Design/Style_Controls.php:86
+msgid "Light"
+msgstr ""
+
+#: src/Design/Style_Controls.php:87
+msgid "Dark"
+msgstr ""
+
+#: src/Design/Style_Controls.php:90
+msgid "Dark suits a dark section or a dark site."
+msgstr ""
+
+#: src/Design/Style_Controls.php:93
+msgid "Accent colour"
+msgstr ""
+
+#: src/Editor/Saved_Templates.php:53
+msgid "Choose a template"
+msgstr ""
+
+#. translators: 1: a template's title, 2: its id.
+#: src/Editor/Saved_Templates.php:70
+#, php-format
+msgid "%1$s (#%2$d)"
+msgstr ""
+
+#: src/Notices.php:21
+msgid "Clean Addons for Elementor needs Elementor. Install and activate Elementor to use its widgets."
+msgstr ""
+
+#. translators: %s: minimum Elementor version, e.g. 3.30.0
+#: src/Notices.php:31
+#, php-format
+msgid "Clean Addons for Elementor needs Elementor %s or newer. Update Elementor to use its widgets."
+msgstr ""
+
+#: src/Registry/Categories.php:44
+msgid "Buttons and boxes"
+msgstr ""
+
+#: src/Registry/Categories.php:45
+msgid "Data and lists"
+msgstr ""
+
+#: src/Registry/Categories.php:46
+msgid "People and trust"
+msgstr ""
+
+#: src/Registry/Categories.php:47
+msgid "Interactive"
+msgstr ""
+
+#: src/Registry/Categories.php:48
+msgid "Media"
+msgstr ""
+
+#: src/Registry/Categories.php:50
+msgid "Navigation"
+msgstr ""
+
+#: src/Registry/Categories.php:51
+msgid "Forms"
+msgstr ""
+
+#: src/Registry/Categories.php:52
+msgid "Social and contact"
+msgstr ""
+
+#: src/Registry/Categories.php:53
+msgid "WooCommerce"
+msgstr ""
+
+#: src/Registry/Categories.php:54
+msgid "Site parts"
+msgstr ""
+
+#: src/Registry/Categories.php:55
+msgid "Extensions"
+msgstr ""
+
+#: src/Registry/Categories.php:84
+msgid "Clean Addons: Site"
+msgstr ""
+
+#: assets/admin/build/settings.js:1
+msgid "Switch off the widgets you don’t use. A switched-off widget loads nothing, in the editor or on your pages."
+msgstr ""
+
+#: assets/admin/build/settings.js:1
+msgid "Search widgets"
+msgstr ""
+
+#: assets/admin/build/settings.js:1
+msgid "Turn on shown"
+msgstr ""
+
+#: assets/admin/build/settings.js:1
+msgid "Turn all on"
+msgstr ""
+
+#: assets/admin/build/settings.js:1
+msgid "Turn off shown"
+msgstr ""
+
+#: assets/admin/build/settings.js:1
+msgid "Turn all off"
+msgstr ""
+
+#: assets/admin/build/settings.js:1
+msgid "Saved."
+msgstr ""
+
+#: assets/admin/build/settings.js:1
+msgid "No widgets match your search."
+msgstr ""
+
+#. translators: 1: widgets switched on, 2: widgets in this group
+#: assets/admin/build/settings.js:2
+#, js-format
+msgid "%1$d of %2$d on"
+msgstr ""
+
+#: assets/editor/reset.js:16
+msgid "Reset to default"
+msgstr ""

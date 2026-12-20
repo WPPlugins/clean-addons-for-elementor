@@ -1,0 +1,366 @@
+/* Timeline (docs/widgets/timeline.md), in the design language (spec §3.7): raised cards with their own colours,
+   markers and labels in tints of the accent, and a quiet connector. The tokens come from design.css.
+
+   One stylesheet draws every layout. The widget's Layout control writes a set of custom properties
+   per breakpoint, for the columns and for which column and row each part takes. The connector's
+   position and length are sums weighted by --clad-timeline-x (1 when horizontal) and
+   --clad-timeline-at (where the line sits across the item: 0 start, 0.5 middle, 1 end). Without
+   the control (no generated CSS yet), the fallbacks give the line-first layout, which fits any width. */
+
+/* Lengths the connector is computed from, resolved once on the list, so a marker with its own font
+   size still lines up with its connector. */
+@property --clad-timeline-m {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 32px;
+}
+
+@property --clad-timeline-g {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 32px;
+}
+
+@property --clad-timeline-lw {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 2px;
+}
+
+@property --clad-timeline-lg {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 4px;
+}
+
+.clad-timeline__items {
+	--clad-timeline-m: var(--clad-timeline-marker-size, 2em);
+	--clad-timeline-g: var(--clad-timeline-gap, 2em);
+	--clad-timeline-lw: var(--clad-timeline-line-width, 2px);
+	--clad-timeline-lg: var(--clad-timeline-line-gap, 0.25em);
+	display: grid;
+	grid-auto-columns: var(--clad-timeline-auto, minmax(0, 1fr));
+	grid-auto-flow: var(--clad-timeline-flow, row);
+	gap: var(--clad-timeline-g);
+	--clad-timeline-room-now: calc(var(--clad-timeline-x, 0) * var(--clad-timeline-room, 1em));
+	margin: 0;
+	/* The bottom has more room: the cards' shadow falls downward. */
+	padding: var(--clad-timeline-room-now) var(--clad-timeline-room-now) calc(2.25 * var(--clad-timeline-room-now));
+	scroll-padding-inline: var(--clad-timeline-room-now);
+	overflow-x: var(--clad-timeline-overflow, visible);
+	list-style: none;
+	scroll-snap-type: var(--clad-timeline-snap, none);
+	scrollbar-width: thin;
+}
+
+.clad-timeline__items > .clad-timeline__item {
+	position: relative;
+	display: grid;
+	grid-template-columns: var(--clad-timeline-cols, auto minmax(0, 1fr));
+	grid-template-rows: var(--clad-timeline-rows, none);
+	grid-auto-rows: auto;
+	align-content: start;
+	gap: 0.5em var(--clad-timeline-marker-gap, 1em);
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	scroll-snap-align: start;
+}
+
+/* The connector runs from this marker to the next one. */
+.clad-timeline__items > .clad-timeline__item:not(:last-child)::after {
+	--clad-timeline-x-now: var(--clad-timeline-x, 0);
+	--clad-timeline-len: calc(100% + var(--clad-timeline-g) - var(--clad-timeline-m) - 2 * var(--clad-timeline-lg));
+	content: "";
+	position: absolute;
+	box-sizing: content-box;
+	inset-block-start: calc((1 - var(--clad-timeline-x-now)) * (var(--clad-timeline-m) + var(--clad-timeline-lg)) + var(--clad-timeline-x-now) * (var(--clad-timeline-m) - var(--clad-timeline-lw)) / 2);
+	inset-inline-start: calc(var(--clad-timeline-x-now) * (var(--clad-timeline-m) + var(--clad-timeline-lg)) + (1 - var(--clad-timeline-x-now)) * (var(--clad-timeline-at, 0) * 100% + (1 - 2 * var(--clad-timeline-at, 0)) * var(--clad-timeline-m) / 2 - var(--clad-timeline-lw) / 2));
+	inline-size: calc(var(--clad-timeline-x-now) * var(--clad-timeline-len));
+	block-size: calc((1 - var(--clad-timeline-x-now)) * var(--clad-timeline-len));
+	border: 0 var(--clad-timeline-line-style, solid) var(--clad-timeline-item-color, var(--clad-timeline-line-color, var(--clad-line)));
+	border-block-start-width: calc(var(--clad-timeline-x-now) * var(--clad-timeline-lw));
+	border-inline-start-width: calc((1 - var(--clad-timeline-x-now)) * var(--clad-timeline-lw));
+	pointer-events: none;
+}
+
+.clad-timeline__marker {
+	--clad-timeline-marker-now: var(--clad-timeline-item-color, var(--clad-timeline-marker-color, var(--clad-accent)));
+	box-sizing: border-box;
+	display: flex;
+	grid-column: var(--clad-timeline-marker-col, 1);
+	grid-row: var(--clad-timeline-marker-row, 1 / span 2);
+	align-items: center;
+	justify-content: center;
+	align-self: start;
+	inline-size: var(--clad-timeline-m);
+	block-size: var(--clad-timeline-m);
+	overflow: hidden;
+	border: var(--clad-timeline-marker-border-width, 0) solid var(--clad-timeline-marker-now);
+	border-radius: var(--clad-timeline-marker-radius, 50%);
+	background: var(--clad-timeline-marker-bg, color-mix(in srgb, var(--clad-timeline-marker-now) 14%, transparent));
+	color: var(--clad-timeline-marker-now);
+	font-weight: 700;
+	line-height: 1;
+	transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.clad-timeline__item:hover .clad-timeline__marker,
+.clad-timeline__item:focus-within .clad-timeline__marker {
+	--clad-timeline-marker-now: var(--clad-timeline-marker-hover-color, var(--clad-timeline-item-color, var(--clad-timeline-marker-color, var(--clad-accent))));
+	background: var(--clad-timeline-marker-hover-bg, var(--clad-timeline-marker-bg, color-mix(in srgb, var(--clad-timeline-marker-now) 24%, transparent)));
+}
+
+/* The dot is the marker's middle, so its box stays the same size as the others and lines still meet. */
+.clad-timeline__marker--dot {
+	border-color: transparent;
+}
+
+.clad-timeline__marker--dot::before {
+	content: "";
+	inline-size: 42%;
+	block-size: 42%;
+	border-radius: inherit;
+	background: currentColor;
+}
+
+.clad-timeline__marker svg {
+	width: var(--clad-timeline-icon-size, 1em);
+	height: var(--clad-timeline-icon-size, 1em);
+	fill: currentColor;
+}
+
+.clad-timeline__marker i {
+	font-size: var(--clad-timeline-icon-size, 1em);
+}
+
+/* The first line of a label is centred on its marker. */
+.clad-timeline .clad-timeline__label {
+	grid-column: var(--clad-timeline-label-odd, 2);
+	grid-row: var(--clad-timeline-label-row, 1);
+	min-block-size: calc((1 - var(--clad-timeline-x, 0)) * var(--clad-timeline-m));
+	margin: 0;
+	padding-block-start: max(0px, calc((1 - var(--clad-timeline-x, 0)) * (var(--clad-timeline-m) - 1lh - 0.6em) / 2));
+	color: var(--clad-timeline-item-color, var(--clad-timeline-label-color, var(--clad-accent-ink)));
+	font-weight: 600;
+	text-align: var(--clad-timeline-align-odd, start);
+}
+
+/* The label is a pill in a tint of its own colour. */
+.clad-timeline__tag {
+	display: inline-block;
+	padding: 0.3em 0.9em;
+	border-radius: var(--clad-pill);
+	background: color-mix(in srgb, currentColor 12%, var(--clad-surface));
+}
+
+.clad-timeline__sublabel {
+	display: block;
+	margin-block-start: 0.35em;
+	color: var(--clad-timeline-sublabel-color, var(--clad-ink-soft));
+	font-size: 0.85em;
+	font-weight: 400;
+}
+
+.clad-timeline__item:nth-child(even) .clad-timeline__label {
+	grid-column: var(--clad-timeline-label-even, 2);
+	text-align: var(--clad-timeline-align-even, start);
+}
+
+.clad-timeline__card {
+	box-sizing: border-box;
+	grid-column: var(--clad-timeline-odd, 2);
+	grid-row: var(--clad-timeline-card-row, 2);
+	min-width: 0;
+	padding: var(--clad-timeline-card-padding, 1.5em);
+	border: var(--clad-timeline-card-border-width, 1px) solid var(--clad-timeline-card-border, var(--clad-line));
+	border-radius: var(--clad-timeline-card-radius, var(--clad-radius));
+	background: var(--clad-timeline-card-bg, var(--clad-surface));
+	color: var(--clad-ink);
+	box-shadow: var(--clad-shadow);
+	text-align: var(--clad-timeline-card-align, start);
+}
+
+.clad-timeline__item:nth-child(even) .clad-timeline__card {
+	grid-column: var(--clad-timeline-even, 2);
+}
+
+.clad-timeline .clad-timeline__image {
+	display: block;
+	width: var(--clad-timeline-image-width, auto);
+	max-width: 100%;
+	height: auto;
+	margin-block-end: var(--clad-timeline-image-gap, 0.75em);
+	margin-inline: var(--clad-timeline-image-start, 0) var(--clad-timeline-image-end, auto);
+	--clad-img-radius: var(--clad-timeline-image-radius, var(--clad-radius-sm));
+}
+
+.clad-timeline .clad-timeline__image:last-child {
+	margin-block-end: 0;
+}
+
+/* The tag says what a title is to the page, and themes size tags very differently, so the title's
+   size follows the text around it until the Style tab says otherwise. */
+.clad-timeline .clad-timeline__title {
+	margin: 0 0 var(--clad-timeline-title-gap, 0.35em);
+	color: var(--clad-timeline-title-color, inherit);
+	font-size: 1.15em;
+	font-weight: 600;
+}
+
+.clad-timeline__title:last-child {
+	--clad-timeline-title-gap: 0;
+}
+
+.clad-timeline__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.clad-timeline__title a:hover {
+	color: var(--clad-timeline-title-hover-color, inherit);
+	text-decoration: underline;
+}
+
+.clad-timeline__title a:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.clad-timeline__text {
+	color: var(--clad-timeline-text-color, var(--clad-ink-soft));
+}
+
+/* Links in a description stand out by more than colour (WCAG 1.4.1), whatever the theme does. */
+.clad-timeline__text a {
+	text-decoration: underline;
+}
+
+.clad-timeline__text > :first-child {
+	margin-block-start: 0;
+}
+
+.clad-timeline__text > :last-child {
+	margin-block-end: 0;
+}
+
+/* The horizontal layout's arrows. The script shows them when there's something to scroll. */
+.clad-timeline__nav {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.5em;
+	margin-block-end: 0.75em;
+}
+
+.clad-timeline__nav[hidden] {
+	display: none;
+}
+
+.clad-timeline .clad-timeline__arrow,
+.clad-timeline .clad-timeline__arrow:is(:hover, :focus) {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: var(--clad-timeline-arrow-size, 2.75rem);
+	block-size: var(--clad-timeline-arrow-size, 2.75rem);
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--clad-timeline-arrow-bg, var(--clad-surface));
+	color: var(--clad-timeline-arrow-color, var(--clad-ink));
+	box-shadow: var(--clad-ring);
+	cursor: pointer;
+}
+
+.clad-timeline .clad-timeline__arrow:hover {
+	background: var(--clad-timeline-arrow-hover-bg, var(--clad-tint));
+	color: var(--clad-timeline-arrow-hover-color, var(--clad-accent-ink));
+}
+
+.clad-timeline .clad-timeline__arrow:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.clad-timeline .clad-timeline__arrow[aria-disabled="true"] {
+	opacity: 0.4;
+	cursor: default;
+}
+
+.clad-timeline__arrow svg {
+	width: 1.25em;
+	height: 1.25em;
+}
+
+.clad-timeline__arrow:dir(rtl) svg {
+	transform: scaleX(-1);
+}
+
+.clad-timeline__items:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+/* The reveal. Only the script adds this class, so without it nothing is ever hidden. */
+.clad-timeline.is-revealing .clad-timeline__item {
+	transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.clad-timeline.is-revealing .clad-timeline__item:not(.is-seen) {
+	opacity: 0;
+}
+
+.clad-timeline.is-revealing[data-reveal="slide"] .clad-timeline__item:not(.is-seen) {
+	transform: translateY(1.5em);
+}
+
+.clad-empty {
+	margin: 0;
+	padding: 1em;
+	border: 1px dashed currentColor;
+	opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.clad-timeline__marker {
+		transition: none;
+	}
+}
+
+/* Paper can't scroll, and needs every item: the line-first layout, whatever the screen shows. */
+@media print {
+	.clad-timeline {
+		--clad-timeline-x: 0;
+		--clad-timeline-flow: row;
+		--clad-timeline-auto: minmax(0, 1fr);
+		--clad-timeline-overflow: visible;
+		--clad-timeline-snap: none;
+		--clad-timeline-rows: none;
+		--clad-timeline-at: 0;
+		--clad-timeline-cols: auto minmax(0, 1fr);
+		--clad-timeline-marker-col: 1;
+		--clad-timeline-marker-row: 1 / span 2;
+		--clad-timeline-odd: 2;
+		--clad-timeline-even: 2;
+		--clad-timeline-label-odd: 2;
+		--clad-timeline-label-even: 2;
+		--clad-timeline-label-row: 1;
+		--clad-timeline-card-row: 2;
+		--clad-timeline-align-odd: var(--clad-timeline-card-align, start);
+		--clad-timeline-align-even: var(--clad-timeline-card-align, start);
+	}
+
+	.clad-timeline__nav {
+		display: none;
+	}
+
+	.clad-timeline__items > .clad-timeline__item {
+		break-inside: avoid;
+	}
+
+	.clad-timeline.is-revealing .clad-timeline__item:not(.is-seen) {
+		opacity: 1;
+		transform: none;
+	}
+}

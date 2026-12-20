@@ -1,0 +1,25 @@
+/* Specs list, Solid design (spec §3.7): flat filled shapes. Cards in a pale tint of the accent with no
+   border (a small lift in the light scheme), each group's heading a band in the accent, rows told apart by a deeper tint
+   instead of lines, a solid "Show more", and checks in a solid circle. Loaded after specs.css,
+   only where the design is chosen. It changes tokens only, on .clad-specs itself, so the Style tab
+   still wins and no other widget in Solid is touched. */
+.clad-design-solid .clad-specs {
+	--clad-shadow: var(--clad-solid-lift);
+	--clad-radius: 1rem;
+	--clad-specs-d-card: color-mix(in srgb, var(--clad-accent) 7%, var(--clad-surface));
+	--clad-specs-d-edge: transparent;
+	--clad-specs-d-head: var(--clad-accent);
+	--clad-specs-d-head-ink: var(--clad-on-accent);
+	--clad-specs-d-head-lw: 0px;
+	--clad-specs-d-rule-w: 0px;
+	--clad-specs-d-stripe: color-mix(in srgb, var(--clad-accent) 13%, var(--clad-surface));
+	--clad-specs-d-btn: var(--clad-accent);
+	--clad-specs-d-btn-hover: color-mix(in srgb, var(--clad-accent) 85%, #000);
+	--clad-specs-d-btn-ink: var(--clad-on-accent);
+	--clad-specs-d-yes: var(--clad-on-accent);
+	--clad-specs-d-yes-bg: var(--clad-accent);
+}
+
+.clad-scheme-dark.clad-design-solid .clad-specs {
+	--clad-specs-d-stripe: color-mix(in srgb, var(--clad-accent) 15%, var(--clad-surface));
+}

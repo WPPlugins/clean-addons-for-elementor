@@ -1,0 +1,19 @@
+/* Team member, Solid design (spec §3.7): flat filled panels. Cards in a pale tint of the accent with
+   no border (a small lift in the light scheme), larger corners, profile links filled with the accent. Loaded after
+   team-member.css, only where the design is chosen. It changes tokens only, on .clad-team itself, so
+   the Style tab still wins. */
+.clad-design-solid .clad-team {
+	--clad-team-d-bg: color-mix(in srgb, var(--clad-accent) 7%, var(--clad-surface));
+	--clad-team-d-line: transparent;
+	--clad-team-d-shadow: var(--clad-solid-lift);
+	--clad-team-d-radius: 1rem;
+	--clad-team-d-cover-radius: 0.75rem;
+	--clad-team-d-link: var(--clad-accent);
+	--clad-team-d-link-ink: var(--clad-on-accent);
+	--clad-team-d-link-hover: color-mix(in srgb, var(--clad-accent) 85%, #000);
+	--clad-team-d-link-hover-ink: var(--clad-on-accent);
+}
+
+.clad-scheme-dark.clad-design-solid .clad-team {
+	--clad-team-d-bg: color-mix(in srgb, var(--clad-accent) 14%, var(--clad-surface));
+}

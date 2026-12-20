@@ -1,0 +1,225 @@
+/* Counter (docs/widgets/counter.md), in the design language (spec §3.7). This is Soft, the default:
+   a white card with a thin border and a soft shadow, the icon on a pale tint of the accent, the
+   number in the accent. Fonts come from the theme. counter-outline.css and counter-solid.css change
+   only the --clad-counter-d-* tokens below, so a Style control's own property always wins.
+
+   The Layout controls set the direction (--clad-counter-flow) and what aligns the icon: the
+   alignment above the text, the middle beside it (--clad-counter-cross). */
+.clad-counter {
+	--clad-counter-d-bg: var(--clad-surface);
+	--clad-counter-d-line: var(--clad-line);
+	--clad-counter-d-shadow: var(--clad-shadow);
+	--clad-counter-d-radius: var(--clad-radius);
+	--clad-counter-d-padding: 1.75em 1.5em;
+	--clad-counter-d-media: var(--clad-tint);
+	--clad-counter-d-media-ink: var(--clad-accent-ink);
+	--clad-counter-d-media-line: transparent;
+	--clad-counter-d-media-radius: var(--clad-radius-sm);
+	--clad-counter-d-number: var(--clad-accent-ink);
+	--clad-counter-d-affix: var(--clad-accent-ink);
+	display: flex;
+	flex-direction: var(--clad-counter-flow, column);
+	/* Beside a narrow card's icon, the text drops below it rather than squeeze. */
+	flex-wrap: wrap;
+	align-items: var(--clad-counter-cross, var(--clad-counter-items, center));
+	/* Above the text, the parts start at the top, so icons and numbers line up across a row of cards. */
+	justify-content: var(--clad-counter-main, flex-start);
+	gap: var(--clad-counter-media-gap, 1em);
+	block-size: 100%;
+	padding: var(--clad-counter-padding, var(--clad-counter-d-padding));
+	border: var(--clad-counter-line-width, 1px) solid var(--clad-counter-line, var(--clad-counter-d-line));
+	border-radius: var(--clad-counter-radius, var(--clad-counter-d-radius));
+	background: var(--clad-counter-bg, var(--clad-counter-d-bg));
+	color: var(--clad-ink);
+	box-shadow: var(--clad-counter-d-shadow);
+	text-align: var(--clad-counter-align, center);
+	/* Whole words: a title beside the icon wraps between words rather than inside one. */
+	overflow-wrap: break-word;
+	container-type: inline-size;
+}
+
+/* Without Elementor's lean markup there's a wrapper between the widget and the box. */
+.elementor-widget-clad-counter > .elementor-widget-container {
+	block-size: 100%;
+}
+
+/* A grid column never grows to fit a card: a long word wraps inside it instead. */
+.elementor-widget-clad-counter {
+	min-inline-size: 0;
+}
+
+/* No card: the number straight on the section, in the scheme's colours. */
+.clad-counter-box-none .clad-counter {
+	--clad-counter-d-bg: transparent;
+	--clad-counter-d-line: transparent;
+	--clad-counter-d-shadow: none;
+	--clad-counter-d-padding: 0;
+}
+
+.clad-counter__media {
+	box-sizing: border-box;
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--clad-counter-media-line, var(--clad-counter-d-media-line));
+	border-radius: var(--clad-counter-media-radius, var(--clad-counter-d-media-radius));
+	background: var(--clad-counter-media-bg, var(--clad-counter-d-media));
+	color: var(--clad-counter-media-color, var(--clad-counter-d-media-ink));
+	line-height: 1;
+}
+
+/* The tile grows with the icon, a little over twice its size. */
+.clad-counter__media--icon {
+	inline-size: 2.25em;
+	block-size: 2.25em;
+	font-size: var(--clad-counter-icon, 1.375em);
+}
+
+.clad-counter__media--icon i,
+.clad-counter__media--icon svg {
+	inline-size: 1em;
+	block-size: 1em;
+	font-size: 1em;
+	line-height: 1;
+	text-align: center;
+	fill: currentColor;
+}
+
+/* An image shows as it is: no frame or tint. */
+.clad-counter .clad-counter__media--image {
+	inline-size: var(--clad-counter-image, 4em);
+	max-inline-size: 100%;
+	overflow: hidden;
+	border: 0;
+	background: none;
+}
+
+.clad-counter .clad-counter__media--image img {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: auto;
+}
+
+.clad-counter__body {
+	display: flex;
+	flex: var(--clad-counter-body, 0 1 auto);
+	flex-direction: column;
+	align-items: var(--clad-counter-items, center);
+	gap: var(--clad-counter-gap, 0.35em);
+	/* Never wider than the card, so a word too long for it wraps inside it. */
+	min-inline-size: 0;
+	max-inline-size: 100%;
+}
+
+/* The number grows with the card up to its full size, the same in every card of a row; a figure
+   too long for its card shrinks to fit, from its count of characters (--clad-counter-chars). */
+.clad-counter .clad-counter__number {
+	order: 0;
+	margin: 0;
+	color: var(--clad-counter-number-color, var(--clad-counter-d-number));
+	font-size: min(clamp(1.75em, 18cqi, 2.75em), 100cqi / (var(--clad-counter-chars, 6) * 0.62));
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+.clad-counter__affix {
+	color: var(--clad-counter-affix-color, var(--clad-counter-number-color, var(--clad-counter-d-affix)));
+	font-size: var(--clad-counter-affix-size, 1em);
+}
+
+.clad-counter-raised-yes .clad-counter__affix {
+	font-size: var(--clad-counter-affix-size, 0.55em);
+	vertical-align: 0.65em;
+}
+
+/* The value: the final number and the count in one grid cell, as wide as the wider, digits all the
+   same width and the count kept to the right, so the figures stay put while it counts. The count
+   and the room it may need are hidden until the script plays. */
+.clad-counter__value {
+	display: inline-grid;
+	direction: ltr;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	unicode-bidi: isolate;
+}
+
+.clad-counter__value > span {
+	grid-area: 1 / 1;
+	justify-self: end;
+}
+
+.clad-counter__count,
+.clad-counter__room {
+	visibility: hidden;
+}
+
+/* With a script and motion welcome, the count shows from the first paint until it's done. If the
+   script never comes, the number shows after five seconds anyway. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+	.clad-counter__value:not(.is-done) > .clad-counter__final {
+		opacity: 0;
+		animation: clad-counter-show 0s 5s forwards;
+	}
+
+	.clad-counter__value:not(.is-done) > .clad-counter__count {
+		visibility: visible;
+		animation: clad-counter-hide 0s 5s forwards;
+	}
+
+	.clad-counter__value.is-ready > span {
+		animation: none;
+	}
+}
+
+@keyframes clad-counter-show {
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes clad-counter-hide {
+	to {
+		visibility: hidden;
+	}
+}
+
+.clad-counter .clad-counter__title {
+	order: var(--clad-counter-title-order, 0);
+	margin: 0;
+	color: var(--clad-counter-title-color, var(--clad-ink));
+	font-size: 1.05em;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.clad-counter__text {
+	color: var(--clad-counter-text-color, var(--clad-ink-soft));
+	font-size: 0.9375em;
+}
+
+.clad-counter__text > :first-child {
+	margin-block-start: 0;
+}
+
+.clad-counter__text > :last-child {
+	margin-block-end: 0;
+}
+
+/* Links in a description stand out by more than colour (WCAG 1.4.1), whatever the theme does. */
+.clad-counter .clad-counter__text a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+/* Print shows the number itself. */
+@media print {
+	.clad-counter .clad-counter__value > .clad-counter__final {
+		opacity: 1;
+	}
+
+	.clad-counter .clad-counter__value > .clad-counter__count {
+		visibility: hidden;
+	}
+}

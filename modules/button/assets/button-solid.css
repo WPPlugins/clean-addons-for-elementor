@@ -1,0 +1,13 @@
+/* Button, Solid design (spec §3.7): filled with the accent. The accent with white text, medium
+   corners, a deeper shade of the accent on hover. Loaded after button.css, only where the design
+   is chosen. It changes tokens only, on .clad-btn itself, so the Style tab still wins. */
+.clad-design-solid .clad-btn {
+	--clad-btn-d-bg: var(--clad-accent);
+	--clad-btn-d-ink: var(--clad-on-accent);
+	--clad-btn-d-line: var(--clad-accent);
+	--clad-btn-d-hover-bg: color-mix(in srgb, var(--clad-accent) 85%, #000);
+	--clad-btn-d-hover-ink: var(--clad-on-accent);
+	--clad-btn-d-hover-line: color-mix(in srgb, var(--clad-accent) 85%, #000);
+	--clad-btn-d-radius: 0.75rem;
+	--clad-btn-d-shadow-up: none;
+}

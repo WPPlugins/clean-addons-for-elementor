@@ -1,0 +1,29 @@
+/* Gallery, Outline design (spec §3.7): drawn with lines. Each image framed in a thin line with a
+   narrow mat and small corners; filters and the button outlined, the chosen filter's line and text
+   in the accent; the viewer's buttons outlined. Loaded after gallery.css, only where the design is
+   chosen. It changes tokens only, on .clad-gallery itself, so the Style tab still wins. */
+.clad-design-outline .clad-gallery {
+	--clad-gallery-d-radius: 0.5rem;
+	--clad-gallery-d-line: var(--clad-line);
+	--clad-gallery-d-line-width: 1px;
+	--clad-gallery-d-mat: 0.3125rem;
+	--clad-gallery-d-ground: var(--clad-surface);
+	--clad-gallery-d-filter-ink: var(--clad-ink);
+	--clad-gallery-d-filter-line: var(--clad-line);
+	--clad-gallery-d-filter-hover: transparent;
+	--clad-gallery-d-filter-now-ink: var(--clad-accent-ink);
+	--clad-gallery-d-filter-now-bg: transparent;
+	--clad-gallery-d-filter-now-line: var(--clad-accent);
+	--clad-gallery-d-filter-radius: 0.5rem;
+	--clad-gallery-d-more-ink: var(--clad-ink);
+	--clad-gallery-d-more-bg: transparent;
+	--clad-gallery-d-more-line: var(--clad-line);
+	--clad-gallery-d-button-bg: transparent;
+}
+
+.clad-scheme-dark.clad-design-outline .clad-gallery {
+	--clad-gallery-d-line: rgb(255 255 255 / 22%);
+	--clad-gallery-d-filter-line: rgb(255 255 255 / 22%);
+	--clad-gallery-d-more-line: rgb(255 255 255 / 22%);
+	--clad-gallery-d-filter-now-line: var(--clad-accent-ink);
+}

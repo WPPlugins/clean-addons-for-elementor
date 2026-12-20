@@ -1,0 +1,22 @@
+/* Counter, Solid design (spec §3.7): a flat filled panel. The card in a pale tint of the accent with
+   no border (a small lift in the light scheme), the icon on the accent, the number in the accent. Loaded after counter.css,
+   only where the design is chosen. It changes tokens only, on .clad-counter itself, so the Style
+   tab still wins. */
+.clad-design-solid .clad-counter {
+	--clad-counter-d-bg: color-mix(in srgb, var(--clad-accent) 7%, var(--clad-surface));
+	--clad-counter-d-line: transparent;
+	--clad-counter-d-shadow: var(--clad-solid-lift);
+	--clad-counter-d-radius: 1rem;
+	--clad-counter-d-media: var(--clad-accent);
+	--clad-counter-d-media-ink: var(--clad-on-accent);
+}
+
+.clad-scheme-dark.clad-design-solid .clad-counter {
+	--clad-counter-d-bg: color-mix(in srgb, var(--clad-accent) 14%, var(--clad-surface));
+}
+
+/* No card stays no card: this file loads after counter.css, so its card would otherwise come back. */
+.clad-design-solid.clad-counter-box-none .clad-counter {
+	--clad-counter-d-bg: transparent;
+	--clad-counter-d-shadow: none;
+}
